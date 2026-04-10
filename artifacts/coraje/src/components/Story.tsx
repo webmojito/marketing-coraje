@@ -14,7 +14,7 @@ export function Story() {
   const [spainOpen, setSpainOpen] = useState(false);
   const [jessicaOpen, setJessicaOpen] = useState(false);
   return (
-    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-16 md:py-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
+    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="pt-8 pb-16 md:pt-12 md:pb-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Label */}
