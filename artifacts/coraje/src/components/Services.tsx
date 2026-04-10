@@ -1,6 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const b2bServices = [
   {
@@ -106,9 +106,9 @@ export function Services() {
                     <CardTitle className="text-xl font-bold">{service.title}</CardTitle>
                     <CardDescription className="text-primary font-medium italic mt-2">{service.tagline}</CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="flex flex-col h-full">
                     <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                    <ul className="space-y-3">
+                    <ul className="space-y-3 flex-1">
                       {service.items.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
                           <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
@@ -116,6 +116,15 @@ export function Services() {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-6 pt-4 border-t border-border">
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-3 transition-all duration-200 group"
+                      >
+                        Parliamone
+                        <ArrowRight className="w-4 h-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
+                      </a>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
