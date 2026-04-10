@@ -166,17 +166,32 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               )}
             </div>
 
-            {/* Case Study + Referenze */}
-            {simpleNavItems.slice(1).map(item => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === item.id ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
-                data-testid={`nav-link-${item.id}`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {/* Case Study — hover arancione */}
+            <button
+              onClick={() => scrollTo('case-study')}
+              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
+              style={{ color: activeSection === 'case-study' ? '#FF5E00' : '' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.color = '#FF5E00';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.08)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : '';
+                (e.currentTarget as HTMLElement).style.background = '';
+              }}
+              data-testid="nav-link-case-study"
+            >
+              Case Study
+            </button>
+
+            {/* Referenze */}
+            <button
+              onClick={() => scrollTo('cases')}
+              className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === 'cases' ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
+              data-testid="nav-link-cases"
+            >
+              Referenze
+            </button>
           </div>
 
           {/* CTA */}
