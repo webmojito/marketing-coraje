@@ -1,19 +1,24 @@
 import { useState } from 'react';
 
-function pronounceCoraje() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance('coraje');
-    utter.lang = 'es-ES';
-    utter.rate = 0.85;
-    window.speechSynthesis.speak(utter);
-  }
-}
-
 export function Story() {
   const [spainOpen, setSpainOpen] = useState(false);
   const [jessicaOpen, setJessicaOpen] = useState(false);
   const [pronunciaOpen, setPronunciaOpen] = useState(false);
+  const [speakerActive, setSpeakerActive] = useState(false);
+
+  function pronounceCoraje() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance('coraje');
+      utter.lang = 'es-ES';
+      utter.rate = 0.85;
+      utter.onstart = () => setSpeakerActive(true);
+      utter.onend = () => setSpeakerActive(false);
+      utter.onerror = () => setSpeakerActive(false);
+      setSpeakerActive(true);
+      window.speechSynthesis.speak(utter);
+    }
+  }
   return (
     <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="pt-8 pb-16 md:pt-12 md:pb-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
@@ -23,7 +28,7 @@ export function Story() {
 
         {/* Headline */}
         <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-12" data-testid="story-title">
-          Non è un acronimo.<br className="hidden md:block" />
+          Non è un acronimo.<br />
           <span className="gradient-text">È una storia.</span>
         </h2>
         {/* CORAJE card — same style as Co·ra / JE */}
@@ -60,12 +65,24 @@ export function Story() {
                   <button
                     onClick={pronounceCoraje}
                     title="Ascolta la pronuncia in spagnolo"
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
+                    className="inline-flex items-center justify-center w-7 h-7 rounded-full transition-all shrink-0"
+                    style={{
+                      border: speakerActive ? '1px solid rgba(255,0,122,0.7)' : '1px solid rgba(157,0,255,0.35)',
+                      background: speakerActive ? 'rgba(255,0,122,0.12)' : 'rgba(157,0,255,0.06)',
+                      boxShadow: speakerActive ? '0 0 14px rgba(255,0,122,0.5), 0 0 28px rgba(157,0,255,0.25)' : 'none',
+                      transition: 'all 0.25s ease',
+                    }}
                   >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
+                      <defs>
+                        <linearGradient id="speakerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#FF007A" />
+                          <stop offset="100%" stopColor="#9D00FF" />
+                        </linearGradient>
+                      </defs>
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="url(#speakerGrad)" fill="none"/>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="url(#speakerGrad)"/>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="url(#speakerGrad)"/>
                     </svg>
                   </button>
                 </div>

@@ -169,7 +169,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[100dvh] pt-20 flex items-center justify-center bg-black relative overflow-hidden"
+      className="min-h-[88dvh] md:min-h-[100dvh] pt-16 md:pt-20 pb-10 md:pb-0 flex items-center justify-center bg-black relative overflow-hidden"
       style={{ perspective: '1200px' }}
     >
       {/* Starfield */}
@@ -221,7 +221,7 @@ export function Hero() {
         {/* Headline - scramble decode effect */}
         <h1
           className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
-          style={{ fontSize:'clamp(1.6rem,4vw,4rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
+          style={{ fontSize:'clamp(1.6rem,7vw,4rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
         >
           {words.map((w, i) => (
             <Fragment key={i}>
@@ -232,7 +232,7 @@ export function Hero() {
         </h1>
 
         {/* CTA */}
-        <div style={{ transform:`translateZ(80px) translate(${btnMag.x}px,${btnMag.y}px)`, transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)', marginTop:'2.5rem' }}>
+        <div style={{ transform:`translateZ(80px) translate(${btnMag.x}px,${btnMag.y}px)`, transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)', marginTop:'clamp(1.25rem, 4vw, 2.5rem)' }}>
           <Button
             ref={btnRef}
             size="lg"
