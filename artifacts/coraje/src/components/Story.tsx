@@ -29,12 +29,11 @@ export function Story() {
         {/* CORAJE card — same style as Co·ra / JE */}
         <div
           className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10"
-          style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)' }}
         >
           <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
           <div className="p-6">
-            <p className="text-white font-semibold mb-1">Un nome spagnolo, un cuore italiano.</p>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">La convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.</p>
+            <p className="text-foreground font-semibold mb-1">Un nome spagnolo, un cuore italiano.</p>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">La convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.</p>
             <button
               onClick={() => setPronunciaOpen(o => !o)}
               className="flex items-center gap-1.5 text-xs font-semibold transition-all"
@@ -57,11 +56,11 @@ export function Story() {
                   CORAJE
                 </p>
                 <div className="flex items-center gap-2">
-                  <span className="text-gray-400 text-xs font-mono tracking-widest">/ ko · ˈra · xe /</span>
+                  <span className="text-muted-foreground text-xs font-mono tracking-widest">/ ko · ˈra · xe /</span>
                   <button
                     onClick={pronounceCoraje}
                     title="Ascolta la pronuncia in spagnolo"
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-white/20 bg-white/5 hover:border-primary/50 text-gray-400 hover:text-primary transition-all shrink-0"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -70,7 +69,7 @@ export function Story() {
                     </svg>
                   </button>
                 </div>
-                <div className="space-y-2 text-gray-400 text-sm leading-relaxed">
+                <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
                   <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
                   <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
                 </div>
