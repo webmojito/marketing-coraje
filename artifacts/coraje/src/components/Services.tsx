@@ -355,8 +355,16 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
               ].map(({ label, Icon }, i) => (
                 <div
                   key={label}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:bg-muted/70 cursor-default anim-scale-in"
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-300 cursor-default anim-scale-in"
                   style={{ animationDelay: `${0.24 + i * 0.07}s` }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = c.border;
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${c.shadow}`;
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = '';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '';
+                  }}
                 >
                   <span
                     className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -410,8 +418,16 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 ].map(({ label, Icon }, i) => (
                   <div
                     key={label}
-                    className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:bg-muted/70 cursor-default anim-scale-in"
+                    className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-300 cursor-default anim-scale-in"
                     style={{ animationDelay: `${0.12 + i * 0.06}s` }}
+                    onMouseEnter={e => {
+                      (e.currentTarget as HTMLElement).style.borderColor = c.border;
+                      (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${c.shadow}`;
+                    }}
+                    onMouseLeave={e => {
+                      (e.currentTarget as HTMLElement).style.borderColor = '';
+                      (e.currentTarget as HTMLElement).style.boxShadow = '';
+                    }}
                   >
                     <span
                       className="w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-200"
