@@ -34,6 +34,7 @@ export function Navbar() {
   const navItems = [
     { id: 'story', label: 'Perché CoraJE?' },
     { id: 'services', label: 'Servizi' },
+    { id: 'case-study', label: 'Case Study' },
     { id: 'cases', label: 'Referenze' },
   ];
 
