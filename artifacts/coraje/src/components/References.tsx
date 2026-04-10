@@ -4,40 +4,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const references = [
   {
     id: 1,
-    name: "Nome Cognome",
-    role: "Sales Director",
-    company: "Azienda S.r.l.",
-    relation: "Cliente diretto",
-    text: "Jessica ha trasformato completamente il nostro approccio alla lead generation. In pochi mesi abbiamo visto un aumento concreto delle opportunità qualificate nel funnel commerciale. Non solo strategia sulla carta, ma esecuzione vera, misurabile, con numeri reali.",
-    initials: "NC"
+    role: "Senior Digital Marketing",
+    sector: "Settore IT",
+    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare in una collega: entusiasmo, creatività e una forte concretezza negli obiettivi. Nel campo del digital marketing, Jessica è un vero punto di riferimento: esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco. È la classica persona che non si ferma mai davanti a una sfida, ma la affronta con sorriso, curiosità e grinta contagiosa.",
   },
-  {
-    id: 2,
-    name: "Nome Cognome",
-    role: "CEO & Founder",
-    company: "Startup Innovativa",
-    relation: "Collaborazione diretta",
-    text: "Lavorare con Jessica significa avere qualcuno che parla sia la lingua del marketing sia quella del business. Ha allineato marketing e sales in modo che non avevo mai visto fare prima. I lead che arrivano ora sono davvero pronti.",
-    initials: "NC"
-  },
-  {
-    id: 3,
-    name: "Nome Cognome",
-    role: "Marketing Manager",
-    company: "Gruppo Industriale",
-    relation: "Collaboratrice",
-    text: "Jessica porta un mix raro: pensiero strategico e concretezza operativa. Ha costruito un sistema di automation che finalmente ci permette di tracciare ogni lead dalla prima interazione alla chiusura. Un cambio di paradigma.",
-    initials: "NC"
-  },
-  {
-    id: 4,
-    name: "Nome Cognome",
-    role: "Head of Sales",
-    company: "Tech Company",
-    relation: "Cliente diretto",
-    text: "Finalmente un professionista che unisce visione strategica e operatività concreta. Jessica ha ridisegnato il nostro funnel di acquisizione da zero, portando risultati misurabili già nel primo trimestre.",
-    initials: "NC"
-  }
 ];
 
 const LinkedInIcon = () => (
@@ -103,64 +73,61 @@ export function References() {
               "{ref.text}"
             </p>
 
-            <div className="flex items-center justify-between flex-wrap gap-4 pt-2 border-t border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center text-white font-bold shrink-0">
-                  {ref.initials}
+            <div className="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-border">
+              <div className="flex items-center gap-2">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="white" className="w-4 h-4"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">{ref.name}</p>
-                  <p className="text-muted-foreground text-sm">{ref.role} · {ref.company}</p>
+                  <p className="font-semibold text-foreground text-sm">{ref.role}</p>
+                  <p className="text-muted-foreground text-xs">{ref.sector}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-medium text-[#0A66C2] bg-[#0A66C2]/8 border border-[#0A66C2]/15 rounded-full px-3 py-1">
-                  {ref.relation}
-                </span>
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#0A66C2] text-xs font-medium hover:underline"
-                  data-testid={`reference-linkedin-${ref.id}`}
-                >
-                  <LinkedInIcon />
-                  LinkedIn
-                </a>
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#0A66C2] text-xs font-medium bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-3 py-1.5 transition-all"
+                data-testid={`reference-linkedin-${ref.id}`}
+              >
+                <LinkedInIcon />
+                Referenza verificata LinkedIn
+              </a>
+            </div>
+          </div>
+
+          {/* Controls — visibili solo con più referenze */}
+          {references.length > 1 && (
+            <div className="flex items-center justify-between mt-6">
+              <button
+                onClick={prev}
+                className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
+                aria-label="Precedente"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Dots */}
+              <div className="flex gap-2">
+                {references.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { setCurrent(i); setPaused(true); }}
+                    className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-8 bg-primary' : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'}`}
+                    aria-label={`Vai alla referenza ${i + 1}`}
+                  />
+                ))}
               </div>
+
+              <button
+                onClick={next}
+                className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
+                aria-label="Successiva"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center justify-between mt-6">
-            <button
-              onClick={prev}
-              className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
-              aria-label="Precedente"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            {/* Dots */}
-            <div className="flex gap-2">
-              {references.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => { setCurrent(i); setPaused(true); }}
-                  className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-8 bg-primary' : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'}`}
-                  aria-label={`Vai alla referenza ${i + 1}`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={next}
-              className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
-              aria-label="Successiva"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+          )}
         </div>
 
         {/* LinkedIn CTA */}
