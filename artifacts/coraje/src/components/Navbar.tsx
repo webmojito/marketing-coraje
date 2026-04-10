@@ -116,17 +116,18 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             <div ref={servicesRef} className="relative">
               <button
                 onClick={() => setServicesOpen(v => !v)}
-                className={`inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg transition-all duration-200 hover:bg-primary/5 ${isServicesActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-primary'}`}
+                className="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg font-semibold transition-all duration-300"
+                style={{
+                  color: cur.color,
+                  background: isServicesActive ? cur.bg : servicesOpen ? cur.bg : 'transparent',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = cur.bg; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = isServicesActive || servicesOpen ? cur.bg : 'transparent'; }}
                 data-testid="nav-link-services"
                 aria-haspopup="true"
                 aria-expanded={servicesOpen}
               >
                 Servizi
-                {/* Active mode dot */}
-                <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ background: cur.color, opacity: isServicesActive ? 1 : 0.5 }}
-                />
                 <ChevronDown
                   className="w-3.5 h-3.5 transition-transform duration-200"
                   style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
