@@ -26,8 +26,8 @@ export function Contact() {
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300"
               style={{ borderColor: 'hsl(var(--border))' }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(157,0,255,0.14)';
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
@@ -82,8 +82,8 @@ export function Contact() {
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300"
               style={{ borderColor: 'hsl(var(--border))' }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(157,0,255,0.14)';
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
