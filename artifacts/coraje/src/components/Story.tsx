@@ -70,7 +70,7 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  È la radice di <em>corazón</em>, perché anche nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no).
+                  Perché nel digital marketing, prima o poi, ci metti sempre il cuore — anche quando dici di no.
                 </p>
               </div>
             </div>
@@ -88,9 +88,9 @@ export function Story() {
             >
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
               <div>
-                <p className="text-foreground font-semibold mb-1">Jessica - sono io.</p>
+                <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ed è anche "Je": Jessica. E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
+                  Con un po' di Spagna dentro, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
                 </p>
               </div>
             </div>
