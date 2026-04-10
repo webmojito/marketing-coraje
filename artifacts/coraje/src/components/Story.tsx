@@ -73,7 +73,7 @@ export function Story() {
               <p className="text-white font-semibold mb-2">La radice di <em>corazón</em></p>
               <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
               <button
-                onClick={() => setSpainOpen(o => !o)}
+                onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); }}
                 className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
                 style={{ color: '#FF007A' }}
               >
@@ -104,7 +104,7 @@ export function Story() {
               <p className="text-white font-semibold mb-2">Ed è anche "Je": Jessica.</p>
               <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
-                onClick={() => setJessicaOpen(o => !o)}
+                onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); }}
                 className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
                 style={{ color: '#FF007A' }}
               >
