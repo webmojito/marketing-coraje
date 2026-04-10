@@ -4,7 +4,7 @@ import { X, Menu, ChevronDown, Building2, Store } from "lucide-react";
 import type { ServiceMode } from '../App';
 
 const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: string; icon: typeof Building2 }> = {
-  b2b: { label: 'B2B — Aziende',         color: '#FF5E00', bg: 'rgba(255,94,0,0.12)', icon: Building2 },
+  b2b: { label: 'B2B — Aziende',         color: '#C9A800', bg: 'rgba(255,214,0,0.12)', icon: Building2 },
   b2c: { label: 'B2C — Attività locali', color: '#2563EB', bg: 'rgba(37,99,235,0.12)',  icon: Store },
 };
 
