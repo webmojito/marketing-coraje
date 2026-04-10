@@ -16,7 +16,7 @@ export function Contact() {
               <span className="gradient-text">Parliamone.</span>
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-md leading-relaxed">
-              Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
+              Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo insieme il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function Contact() {
                   <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="messaggio">Come possiamo aiutarti?</Label>
+                  <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
                   <Textarea
                     id="messaggio"
                     placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
