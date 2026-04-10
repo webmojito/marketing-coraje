@@ -10,6 +10,53 @@ function mkStar(W: number, H: number): Star {
 }
 
 const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
+const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&!?";
+
+function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
+  const [display, setDisplay] = useState<string[]>(() => Array.from({ length: text.length }, () => ''));
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setVisible(true);
+      const totalFrames = 18;
+      let frame = 0;
+
+      const tick = setInterval(() => {
+        frame++;
+        const lockedAt = Math.floor((frame / totalFrames) * text.length);
+        setDisplay(
+          text.split('').map((ch, i) => {
+            if (ch === ' ') return ' ';
+            if (i < lockedAt) return ch;
+            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          })
+        );
+        if (frame >= totalFrames) {
+          clearInterval(tick);
+          setDisplay(text.split(''));
+        }
+      }, 30);
+
+      return () => clearInterval(tick);
+    }, startDelay);
+
+    return () => clearTimeout(t);
+  }, [text, startDelay]);
+
+  return (
+    <span
+      className={`inline-block transition-opacity duration-150 ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
+      style={{
+        opacity: visible ? 1 : 0,
+        fontVariantNumeric: 'tabular-nums',
+        letterSpacing: visible ? undefined : '0.02em',
+      }}
+    >
+      {display.join('')}
+    </span>
+  );
+}
 
 export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -25,7 +72,7 @@ export function Hero() {
   const [btnMag,   setBtnMag]   = useState({ x: 0, y: 0 });
   const [btnHover, setBtnHover] = useState(false);
 
-  /* ── Mobile detection ── */
+  /* ── Mobile ── */
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
@@ -33,7 +80,7 @@ export function Hero() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* ── Mouse tracking + magnetic button ── */
+  /* ── Mouse + magnetic button ── */
   useEffect(() => {
     if (isMobile) return;
     const onMove = (e: MouseEvent) => {
@@ -43,18 +90,18 @@ export function Hero() {
       };
       const btn = btnRef.current;
       if (btn) {
-        const r  = btn.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width  / 2);
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top  + r.height / 2);
         const dist = Math.sqrt(dx * dx + dy * dy);
-        setBtnMag(dist < 160 ? { x: dx * (1 - dist/160) * 0.42, y: dy * (1 - dist/160) * 0.42 } : { x: 0, y: 0 });
+        setBtnMag(dist < 160 ? { x: dx*(1-dist/160)*0.42, y: dy*(1-dist/160)*0.42 } : { x:0, y:0 });
       }
     };
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
   }, [isMobile]);
 
-  /* ── Canvas starfield ── */
+  /* ── Starfield canvas ── */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -83,12 +130,12 @@ export function Hero() {
       for (const star of starsRef.current) {
         star.pz = star.z;
         star.z -= speed;
-        if (star.z <= 0) { Object.assign(star, mkStar(W,H)); star.z = W; star.pz = W; continue; }
+        if (star.z <= 0) { Object.assign(star, mkStar(W,H)); star.z=W; star.pz=W; continue; }
         const sx=(star.x/star.z)*W+cx+s.x*45, sy=(star.y/star.z)*H+cy+s.y*45;
         const px=(star.x/star.pz)*W+cx+s.x*45, py=(star.y/star.pz)*H+cy+s.y*45;
         const life=1-star.z/W, op=Math.min(1,life*1.4+0.05), sz=Math.max(0.4,life*3);
         let r=200,g=180,b=255;
-        if (life>0.5) { const t=(life-0.5)*2; r=Math.round(200+t*55); g=Math.round(180-t*150); b=Math.round(255-t*133); }
+        if(life>0.5){const t=(life-0.5)*2;r=Math.round(200+t*55);g=Math.round(180-t*150);b=Math.round(255-t*133);}
         ctx.strokeStyle=`rgba(${r},${g},${b},${op})`; ctx.lineWidth=sz; ctx.lineCap='round';
         ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(sx,sy); ctx.stroke();
       }
@@ -101,7 +148,7 @@ export function Hero() {
   /* ── Typewriter ── */
   useEffect(() => {
     if (typeIdx >= SUBTITLE.length) return;
-    const t = setTimeout(() => setTypeIdx(i=>i+1), typeIdx===0 ? 250 : 30+Math.random()*18);
+    const t = setTimeout(() => setTypeIdx(i => i+1), typeIdx === 0 ? 250 : 30 + Math.random()*18);
     return () => clearTimeout(t);
   }, [typeIdx]);
 
@@ -109,18 +156,18 @@ export function Hero() {
   const tiltY = isMobile ? 0 : smooth.x *  5;
   const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
 
-  /* Stagger delays for each word */
-  const words: { text: string; gradient: boolean }[] = [
-    { text: 'Strategie',  gradient: false },
-    { text: 'digitali',   gradient: false },
-    { text: 'per',        gradient: true  },
-    { text: 'aziende',    gradient: true  },
-    { text: 'che',        gradient: true  },
-    { text: 'hanno',      gradient: true  },
-    { text: 'il',         gradient: true  },
-    { text: 'coraggio',   gradient: true  },
-    { text: 'di',         gradient: false },
-    { text: 'crescere.',  gradient: false },
+  /* Words with start delay (ms) for scramble stagger */
+  const words: { text: string; gradient: boolean; br?: boolean; delay: number }[] = [
+    { text: 'Strategie',  gradient: false, delay: 500 },
+    { text: 'digitali',   gradient: false, delay: 650,  br: true },
+    { text: 'per',        gradient: true,  delay: 800  },
+    { text: 'aziende',    gradient: true,  delay: 920  },
+    { text: 'che',        gradient: true,  delay: 1030 },
+    { text: 'hanno',      gradient: true,  delay: 1130 },
+    { text: 'il',         gradient: true,  delay: 1220 },
+    { text: 'coraggio',   gradient: true,  delay: 1320, br: true },
+    { text: 'di',         gradient: false, delay: 1520 },
+    { text: 'crescere.',  gradient: false, delay: 1620 },
   ];
 
   return (
@@ -171,31 +218,24 @@ export function Hero() {
           <span className="hero-badge inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[0.65rem] md:text-xs font-semibold tracking-[0.22em] uppercase"
             style={{ border:'1px solid rgba(255,0,122,0.4)', background:'rgba(255,0,122,0.07)', backdropFilter:'blur(8px)', color:'rgba(255,255,255,0.80)' }}>
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF007A] animate-pulse shrink-0" />
-            {SUBTITLE.slice(0,typeIdx)}
+            {SUBTITLE.slice(0, typeIdx)}
             {typeIdx < SUBTITLE.length && <span className="hero-cursor">|</span>}
           </span>
         </div>
 
-        {/* Headline — word stagger via CSS animation-delay */}
+        {/* Headline — scramble decode effect */}
         <h1
           className="font-bold tracking-tight text-center w-full max-w-5xl"
           style={{ fontSize:'clamp(2.1rem,5.8vw,4.4rem)', lineHeight:1.18, transform:'translateZ(38px)', marginBottom:'0.5rem' }}
         >
-          {words.map((w, i) => {
-            const delay = `${0.55 + i * 0.09}s`;
-            const isBreak = i === 1 || i === 7;
-            return (
-              <span key={i} style={{ display:'inline' }}>
-                <span
-                  className={`hero-word hero-word-visible${w.gradient ? ' gradient-text-shimmer' : ' text-white'}`}
-                  style={{ animationDelay: delay, animationFillMode:'both', display:'inline-block', marginRight:'0.28em' }}
-                >
-                  {w.text}
-                </span>
-                {isBreak && <br className="hidden md:block" />}
+          {words.map((w, i) => (
+            <span key={i} style={{ display:'inline' }}>
+              <span style={{ display:'inline-block', marginRight:'0.28em' }}>
+                <ScrambleWord text={w.text} startDelay={w.delay} gradient={w.gradient} />
               </span>
-            );
-          })}
+              {w.br && <br className="hidden md:block" />}
+            </span>
+          ))}
         </h1>
 
         {/* CTA */}
@@ -210,7 +250,7 @@ export function Hero() {
               borderColor:'#FF007A',
               background: btnHover ? '#FF007A' : 'rgba(255,0,122,0.10)',
               boxShadow: btnHover
-                ? '0 0 60px rgba(255,0,122,0.75), 0 0 130px rgba(255,0,122,0.35), 0 0 220px rgba(157,0,255,0.2)'
+                ? '0 0 60px rgba(255,0,122,0.75),0 0 130px rgba(255,0,122,0.35),0 0 220px rgba(157,0,255,0.2)'
                 : '0 0 34px rgba(255,0,122,0.32)',
               transition:'background 0.3s ease,color 0.3s ease,box-shadow 0.35s ease',
             }}
