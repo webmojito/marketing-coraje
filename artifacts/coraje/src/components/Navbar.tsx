@@ -14,12 +14,12 @@ interface NavbarProps {
 }
 
 export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled]     = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
+  const [mobileOpen, setMobileOpen]     = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const dropRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -47,14 +47,14 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
         }
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (dropRef.current && !dropRef.current.contains(e.target as Node)) {
-        setDropOpen(false);
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
       }
     };
     document.addEventListener('mousedown', handler);
@@ -68,67 +68,77 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
   const scrollToServices = (mode: ServiceMode) => {
     onServiceModeChange(mode);
-    setDropOpen(false);
+    setServicesOpen(false);
     setMobileOpen(false);
     setTimeout(() => {
       document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
     }, 80);
   };
 
-  const navItems = [
-    { id: 'story',    label: 'Perché CoraJE?' },
-    { id: 'services', label: 'Servizi' },
+  const simpleNavItems = [
+    { id: 'story',      label: 'Perché CoraJE?' },
     { id: 'case-study', label: 'Case Study' },
-    { id: 'cases',    label: 'Referenze' },
+    { id: 'cases',      label: 'Referenze' },
   ];
 
   const cur = SERVICE_OPTIONS[serviceMode];
-  const CurIcon = cur.icon;
+  const isServicesActive = activeSection === 'services';
 
   return (
     <>
-      <div className="fixed top-0 left-0 z-[60] h-0.5 transition-all duration-150" style={{ width: `${scrollProgress}%`, background: 'linear-gradient(90deg, #FF007A, #9D00FF)' }} />
+      {/* Scroll progress bar */}
+      <div
+        className="fixed top-0 left-0 z-[60] h-0.5 transition-all duration-150"
+        style={{ width: `${scrollProgress}%`, background: 'linear-gradient(90deg, #FF007A, #9D00FF)' }}
+      />
+
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' : 'bg-transparent'}`}>
-        <div className="container mx-auto px-4 h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center cursor-pointer" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <img src="/coraje-logo.png" alt="CORAJE Logo" className="h-9 w-auto object-contain" />
+        <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
+
+          {/* Logo */}
+          <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
+            <img src="/coraje-logo.png" alt="CORAJE Logo" className="h-8 md:h-9 w-auto object-contain" />
           </div>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-6 font-medium flex-1 justify-center">
-            {navItems.map(item => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`text-sm transition-colors hover:text-primary ${activeSection === item.id ? 'text-primary font-bold' : 'text-muted-foreground'}`}
-                data-testid={`nav-link-${item.id}`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="hidden md:flex items-center gap-1 font-medium">
 
-            {/* Service mode dropdown */}
-            <div ref={dropRef} className="relative">
+            {/* Perché CoraJE? */}
+            <button
+              onClick={() => scrollTo('story')}
+              className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === 'story' ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
+              data-testid="nav-link-story"
+            >
+              Perché CoraJE?
+            </button>
+
+            {/* Servizi dropdown — integrato con B2B/B2C */}
+            <div ref={servicesRef} className="relative">
               <button
-                onClick={() => setDropOpen(v => !v)}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border transition-all duration-300"
-                style={{
-                  color: cur.color,
-                  borderColor: cur.color,
-                  background: cur.bg,
-                }}
-                aria-label="Seleziona tipo servizio"
+                onClick={() => setServicesOpen(v => !v)}
+                className={`inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg transition-all duration-200 hover:bg-primary/5 ${isServicesActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-primary'}`}
+                data-testid="nav-link-services"
+                aria-haspopup="true"
+                aria-expanded={servicesOpen}
               >
-                <CurIcon className="w-3.5 h-3.5" style={{ color: cur.color }} />
-                <span>{cur.label}</span>
+                Servizi
+                {/* Active mode dot */}
+                <span
+                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                  style={{ background: cur.color, opacity: isServicesActive ? 1 : 0.5 }}
+                />
                 <ChevronDown
-                  className="w-3 h-3 transition-transform duration-200"
-                  style={{ color: cur.color, transform: dropOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                  className="w-3.5 h-3.5 transition-transform duration-200"
+                  style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 />
               </button>
 
-              {dropOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-56 rounded-2xl border border-border bg-background shadow-2xl overflow-hidden z-50">
+              {/* Dropdown panel */}
+              {servicesOpen && (
+                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-60 rounded-2xl border border-border bg-background shadow-2xl overflow-hidden z-50">
+                  <div className="px-4 pt-3 pb-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Scegli il tipo di servizio</p>
+                  </div>
                   {(Object.entries(SERVICE_OPTIONS) as [ServiceMode, typeof cur][]).map(([key, opt]) => {
                     const Ic = opt.icon;
                     const isActive = key === serviceMode;
@@ -145,22 +155,44 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
                           <Ic className="w-3.5 h-3.5" style={{ color: opt.color }} />
                         </span>
                         <span style={{ color: opt.color }}>{opt.label}</span>
-                        {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full shrink-0" style={{ background: opt.color }} />}
+                        {isActive && (
+                          <span className="ml-auto w-1.5 h-1.5 rounded-full shrink-0" style={{ background: opt.color }} />
+                        )}
                       </button>
                     );
                   })}
                 </div>
               )}
             </div>
+
+            {/* Case Study + Referenze */}
+            {simpleNavItems.slice(1).map(item => (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === item.id ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
+                data-testid={`nav-link-${item.id}`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
-          <div className="hidden md:flex items-center">
-            <Button onClick={() => scrollTo('contact')} className="rounded-full px-6 border-2 font-semibold transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }} data-testid="nav-cta">
+          {/* CTA */}
+          <div className="hidden md:flex items-center shrink-0">
+            <Button
+              onClick={() => scrollTo('contact')}
+              className="rounded-full px-6 border-2 font-semibold transition-all duration-300 hover:scale-105"
+              style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }}
+              data-testid="nav-cta"
+            >
               Parliamo di Strategia
             </Button>
           </div>
 
-          {/* Hamburger button (mobile) */}
+          {/* Hamburger (mobile) */}
           <button
             className="md:hidden p-2 rounded-lg text-foreground hover:text-primary transition-colors"
             onClick={() => setMobileOpen(v => !v)}
@@ -173,20 +205,21 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
       {/* Mobile menu overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-md flex flex-col pt-24 px-6 pb-10 md:hidden">
-          <nav className="flex flex-col gap-2 flex-1">
-            {navItems.map(item => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === item.id ? 'text-primary' : 'text-foreground'}`}
-              >
-                {item.label}
-              </button>
-            ))}
-            {/* Mobile service mode toggle */}
-            <div className="py-4 border-b border-border">
-              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3 font-medium">Tipo di servizio</p>
+        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-md flex flex-col pt-20 px-6 pb-10 md:hidden overflow-y-auto">
+          <nav className="flex flex-col gap-1 flex-1">
+
+            <button
+              onClick={() => scrollTo('story')}
+              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'story' ? 'text-primary' : 'text-foreground'}`}
+            >
+              Perché CoraJE?
+            </button>
+
+            {/* Servizi con subtoggle B2B/B2C */}
+            <div className="border-b border-border py-4">
+              <p className={`text-xl font-semibold mb-3 ${isServicesActive ? 'text-primary' : 'text-foreground'}`}>
+                Servizi
+              </p>
               <div className="flex gap-2">
                 {(Object.entries(SERVICE_OPTIONS) as [ServiceMode, typeof cur][]).map(([key, opt]) => {
                   const Ic = opt.icon;
@@ -199,7 +232,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
                       style={{
                         color: opt.color,
                         borderColor: isActive ? opt.color : 'transparent',
-                        background: isActive ? opt.bg : 'rgba(0,0,0,0.03)',
+                        background: isActive ? opt.bg : 'rgba(255,255,255,0.04)',
                       }}
                     >
                       <Ic className="w-4 h-4" style={{ color: opt.color }} />
@@ -209,7 +242,22 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
                 })}
               </div>
             </div>
+
+            <button
+              onClick={() => scrollTo('case-study')}
+              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'case-study' ? 'text-primary' : 'text-foreground'}`}
+            >
+              Case Study
+            </button>
+
+            <button
+              onClick={() => scrollTo('cases')}
+              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'cases' ? 'text-primary' : 'text-foreground'}`}
+            >
+              Referenze
+            </button>
           </nav>
+
           <Button
             onClick={() => scrollTo('contact')}
             className="w-full rounded-full py-6 text-lg font-bold mt-6 border-2 transition-all duration-300"
