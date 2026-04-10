@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, Building2, Store } from "lucide-react";
+import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid } from "lucide-react";
 import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
@@ -322,6 +322,42 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Settori */}
+            <div className="mt-8">
+              <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
+                Perfetto per ogni realtà locale
+              </p>
+              <p className="text-center text-muted-foreground text-sm mb-6">
+                Il nostro metodo si adatta alle esigenze specifiche di ogni settore.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[
+                  { label: 'Ristoranti',         Icon: Utensils },
+                  { label: 'Parrucchieri',       Icon: Scissors },
+                  { label: 'Dentisti',           Icon: Stethoscope },
+                  { label: 'Palestre',           Icon: Dumbbell },
+                  { label: 'Artigiani',          Icon: Hammer },
+                  { label: 'Agenzie Immobiliari',Icon: Home },
+                  { label: 'B&B',                Icon: BedDouble },
+                  { label: 'Altre Attività',     Icon: LayoutGrid },
+                ].map(({ label, Icon }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:border-current hover:bg-muted/70 group cursor-default"
+                    style={{ '--hover-color': c.hex } as React.CSSProperties}
+                  >
+                    <span
+                      className="w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-200"
+                      style={{ background: c.light }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: c.text }} />
+                    </span>
+                    <span className="text-xs font-semibold text-foreground text-center leading-tight">{label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* CTA */}
