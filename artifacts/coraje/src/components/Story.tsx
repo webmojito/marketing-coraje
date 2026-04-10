@@ -63,11 +63,6 @@ export function Story() {
               </div>
             </div>
 
-            <div className="pl-6 border-l-4 border-primary">
-              <p className="text-muted-foreground font-light italic text-base leading-relaxed">
-                "Se cerchi solo visibilità, non siamo la scelta giusta."
-              </p>
-            </div>
           </div>
         </div>
 

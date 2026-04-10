@@ -11,10 +11,10 @@ export function Contact() {
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground tracking-tight" data-testid="contact-title">
               Hai il coraggio di crescere? <br />
-              <span className="gradient-text">Parliamone.</span>
+              <span className="gradient-text">Facciamo due chiacchiere.</span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-10 max-w-md">
-              Compila il modulo per prenotare una chiamata strategica. Analizzeremo il tuo processo di acquisizione e vedremo se siamo il partner giusto per la tua crescita.
+            <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
+              Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
             </p>
             
             <div className="space-y-6">
@@ -32,15 +32,19 @@ export function Contact() {
           
           <div className="bg-card border border-border rounded-3xl p-8 shadow-lg">
             <form className="space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="nome">Nome e Cognome</Label>
-                  <Input id="nome" placeholder="Mario Rossi" className="bg-background" />
+                  <Label htmlFor="nome">Nome</Label>
+                  <Input id="nome" placeholder="Mario" className="bg-background" data-testid="input-nome" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="azienda">Azienda</Label>
-                  <Input id="azienda" placeholder="Acme Srl" className="bg-background" />
+                  <Label htmlFor="cognome">Cognome</Label>
+                  <Input id="cognome" placeholder="Rossi" className="bg-background" data-testid="input-cognome" />
                 </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="azienda">Azienda</Label>
+                <Input id="azienda" placeholder="Acme Srl" className="bg-background" data-testid="input-azienda" />
               </div>
               
               <div className="space-y-2">
