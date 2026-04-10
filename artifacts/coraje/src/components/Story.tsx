@@ -11,7 +11,7 @@ function pronounceCoraje() {
 
 export function Story() {
   return (
-    <section id="story" className="py-16 md:py-24 bg-background overflow-hidden">
+    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-16 md:py-24 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Top: name origin + bio */}

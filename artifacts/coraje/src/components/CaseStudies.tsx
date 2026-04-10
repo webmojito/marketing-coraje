@@ -47,7 +47,7 @@ const cases = [
 
 export function CaseStudies() {
   return (
-    <section id="case-study" className="py-16 md:py-24 bg-muted/20">
+    <section id="case-study" aria-label="Case study CORAJE – risultati concreti per aziende B2B" className="py-16 md:py-24 bg-muted/20">
       <div className="container mx-auto px-4 max-w-6xl">
 
         <div className="text-center mb-4">

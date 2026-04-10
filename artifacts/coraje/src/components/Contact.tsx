@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-16 md:py-24 bg-background">
+    <section id="contact" aria-label="Contatta Jessica Roccia – CORAJE" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
 

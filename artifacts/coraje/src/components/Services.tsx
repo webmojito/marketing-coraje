@@ -79,7 +79,7 @@ const b2bServices = [
 
 export function Services() {
   return (
-    <section id="services" className="py-16 md:py-24 bg-muted/30">
+    <section id="services" aria-label="Servizi di Digital Marketing B2B offerti da CORAJE" className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground tracking-tight" data-testid="services-title">

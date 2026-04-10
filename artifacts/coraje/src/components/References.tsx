@@ -68,7 +68,7 @@ export function References() {
   const ref = references[current];
 
   return (
-    <section id="cases" className="py-16 md:py-24 bg-background">
+    <section id="references" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
 
         <div className="text-center mb-10">
