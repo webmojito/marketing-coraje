@@ -66,7 +66,7 @@ export function Story() {
             <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
               <div>
-                <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
+                <p className="text-foreground font-semibold mb-1">Jessica - sono io.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Ed è anche "Je": Jessica. E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
                 </p>

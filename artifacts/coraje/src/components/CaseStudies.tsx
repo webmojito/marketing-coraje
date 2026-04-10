@@ -63,7 +63,7 @@ export function CaseStudies() {
         <div className="flex justify-center mb-12">
           <span className="inline-flex items-center gap-2 text-xs font-medium text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-4 py-1.5 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-400">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-            Sezione in completamento — i case study reali arriveranno presto
+            Sezione in completamento - i case study reali arriveranno presto
           </span>
         </div>
 

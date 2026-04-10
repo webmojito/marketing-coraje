@@ -20,7 +20,7 @@ export function Contact() {
             </p>
           </div>
 
-          {/* Right column — form + chiacchiere */}
+          {/* Right column - form + chiacchiere */}
           <div className="flex flex-col gap-5 md:gap-6">
             <div className="bg-card border border-border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg">
               <form className="space-y-4 md:space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">

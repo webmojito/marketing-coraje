@@ -123,7 +123,7 @@ const b2cServices = [
     id: "social",
     title: "Presenza Social Locale",
     tagline: "I social sono importanti, ma non sono tuoi.",
-    description: "Ti aiutiamo a usare i social come leva per portare traffico al sito — la tua casa digitale — senza dipendere dagli algoritmi.",
+    description: "Ti aiutiamo a usare i social come leva per portare traffico al sito - la tua casa digitale - senza dipendere dagli algoritmi.",
     items: [
       "Strategia Instagram e Facebook per attività locali",
       "Contenuti che mostrano il vero valore del tuo lavoro",
@@ -179,12 +179,12 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             Per aziende che hanno il coraggio nel DNA.
           </p>
 
-          {/* Tab pills — synchronized with navbar */}
+          {/* Tab pills - synchronized with navbar */}
           <div className="flex justify-center">
             <div className="inline-flex p-1 bg-muted rounded-full gap-1">
               {([
-                { key: 'b2b' as ServiceMode, label: 'B2B — Aziende',         Icon: Building2 },
-                { key: 'b2c' as ServiceMode, label: 'B2C — Attività locali', Icon: Store },
+                { key: 'b2b' as ServiceMode, label: 'B2B - Aziende',         Icon: Building2 },
+                { key: 'b2c' as ServiceMode, label: 'B2C - Attività locali', Icon: Store },
               ] as const).map(({ key, label, Icon }) => {
                 const isActive = serviceMode === key;
                 const col = COLORS[key];

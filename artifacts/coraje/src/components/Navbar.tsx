@@ -4,8 +4,8 @@ import { X, Menu, ChevronDown, Building2, Store } from "lucide-react";
 import type { ServiceMode } from '../App';
 
 const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: string; icon: typeof Building2 }> = {
-  b2b: { label: 'B2B — Aziende',         color: '#00C2CB', bg: 'rgba(0,194,203,0.12)', icon: Building2 },
-  b2c: { label: 'B2C — Attività locali', color: '#10B981', bg: 'rgba(16,185,129,0.12)', icon: Store },
+  b2b: { label: 'B2B - Aziende',         color: '#00C2CB', bg: 'rgba(0,194,203,0.12)', icon: Building2 },
+  b2c: { label: 'B2C - Attività locali', color: '#10B981', bg: 'rgba(16,185,129,0.12)', icon: Store },
 };
 
 interface NavbarProps {

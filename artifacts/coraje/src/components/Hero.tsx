@@ -124,7 +124,7 @@ export function Hero() {
     };
   }, []);
 
-  /* No 3D tilt on mobile — skip for performance & usability */
+  /* No 3D tilt on mobile - skip for performance & usability */
   const tiltX = isMobile ? 0 : smooth.y * -6;
   const tiltY = isMobile ? 0 : smooth.x *  6;
 
