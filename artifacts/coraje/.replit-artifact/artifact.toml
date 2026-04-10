@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CORAJE - Marketing Agency"
+version = "1.0.0"
+id = "artifacts/coraje"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23204
+
+[services.development]
+run = "pnpm --filter @workspace/coraje run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/coraje", "run", "build" ]
+publicDir = "artifacts/coraje/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23204"
+BASE_PATH = "/"
