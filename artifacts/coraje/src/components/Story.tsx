@@ -12,6 +12,7 @@ function pronounceCoraje() {
 
 export function Story() {
   const [spainOpen, setSpainOpen] = useState(false);
+  const [jessicaOpen, setJessicaOpen] = useState(false);
   return (
     <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-16 md:py-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
@@ -28,8 +29,8 @@ export function Story() {
           Un nome spagnolo, un cuore italiano e la convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.
         </p>
 
-        {/* Two column: name meaning + Jessica card */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-16 md:mb-24">
+        {/* Name breakdown + cards */}
+        <div className="max-w-xl mx-auto mb-16 md:mb-24">
 
           {/* Left: name breakdown */}
           <div className="space-y-5">
@@ -106,7 +107,7 @@ export function Story() {
               </div>
             </div>
 
-            {/* JE card */}
+            {/* JE card with Jessica curiosity widget */}
             <div
               className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
               style={{
@@ -126,37 +127,49 @@ export function Story() {
               <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
               <div className="flex items-start gap-4 p-5">
                 <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
-                <div>
+                <div className="flex-1 min-w-0">
                   <p className="text-white font-semibold mb-1 text-sm">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
                   <p className="text-gray-400 text-sm leading-relaxed">A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.</p>
+                  {/* Jessica curiosity widget */}
+                  <button
+                    onClick={() => setJessicaOpen(o => !o)}
+                    className="mt-3 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                    style={{ color: '#FF007A' }}
+                  >
+                    <svg
+                      viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
+                      style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
+                    >
+                      <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
+                    </svg>
+                    {jessicaOpen ? 'Chiudi' : 'Scopri una curiosità'}
+                  </button>
+                  {jessicaOpen && (
+                    <div
+                      className="mt-3 pt-3 border-t space-y-3"
+                      style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src="/jessica.png"
+                          alt="Jessica Roccia"
+                          className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
+                          style={{ ringColor: 'rgba(255,0,122,0.3)' }}
+                        />
+                        <div>
+                          <p className="text-white font-bold text-sm">Jessica Roccia</p>
+                          <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
+                        </div>
+                      </div>
+                      <div className="space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <p>Nella vita ho sempre avuto un problema: <strong className="text-white font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
+                        <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
+                        <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-white font-semibold">una questione di sopravvivenza.</strong></p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Right: Jessica — open layout, no box */}
-          <div className="space-y-5">
-            <div className="flex items-center gap-4">
-              <img
-                src="/jessica.png"
-                alt="Jessica Roccia"
-                className="w-14 h-14 rounded-full object-cover object-top ring-2 ring-primary/30 shrink-0"
-              />
-              <div>
-                <h3 className="text-foreground text-lg font-bold">Jessica Roccia</h3>
-                <p className="text-xs font-medium gradient-text leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
-              </div>
-            </div>
-            <div className="space-y-4 text-muted-foreground text-base font-light leading-relaxed">
-              <p>
-                Nella vita ho sempre avuto un problema: <strong className="text-foreground font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
-              </p>
-              <p>
-                E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
-              </p>
-              <p>
-                Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-foreground font-semibold">una questione di sopravvivenza.</strong>
-              </p>
             </div>
           </div>
         </div>
