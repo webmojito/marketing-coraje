@@ -1,34 +1,33 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-const PARTICLES = [
-  { x: '15%', y: '22%', size: 4, color: '#FF007A', opacity: 0.7, depth: 0.9, dur: 6.2, delay: 0, dir: 'a' },
-  { x: '75%', y: '14%', size: 6, color: '#9D00FF', opacity: 0.5, depth: 1.3, dur: 8.1, delay: 1.1, dir: 'b' },
-  { x: '62%', y: '72%', size: 3, color: '#FF5E00', opacity: 0.7, depth: 0.6, dur: 7.0, delay: 2.2, dir: 'a' },
-  { x: '30%', y: '82%', size: 5, color: '#FF007A', opacity: 0.45, depth: 1.6, dur: 5.5, delay: 0.7, dir: 'b' },
-  { x: '86%', y: '48%', size: 4, color: '#9D00FF', opacity: 0.6, depth: 0.8, dur: 9.3, delay: 3.1, dir: 'a' },
-  { x: '8%',  y: '58%', size: 6, color: '#FF5E00', opacity: 0.5, depth: 1.1, dur: 6.8, delay: 1.6, dir: 'b' },
-  { x: '52%', y: '91%', size: 3, color: '#FF007A', opacity: 0.4, depth: 1.0, dur: 8.4, delay: 2.7, dir: 'a' },
-  { x: '91%', y: '28%', size: 5, color: '#9D00FF', opacity: 0.55, depth: 1.4, dur: 7.2, delay: 0.9, dir: 'b' },
-  { x: '42%', y: '8%',  size: 4, color: '#FF5E00', opacity: 0.65, depth: 0.7, dur: 5.8, delay: 1.9, dir: 'a' },
-  { x: '23%', y: '43%', size: 3, color: '#FF007A', opacity: 0.5, depth: 1.2, dur: 9.6, delay: 3.6, dir: 'b' },
-  { x: '70%', y: '86%', size: 10, color: '#9D00FF', opacity: 0.18, depth: 0.3, dur: 12, delay: 0, dir: 'a' },
-  { x: '18%', y: '32%', size: 8,  color: '#FF007A', opacity: 0.14, depth: 0.2, dur: 10, delay: 2, dir: 'b' },
-  { x: '55%', y: '54%', size: 12, color: '#FF5E00', opacity: 0.10, depth: 0.4, dur: 14, delay: 4, dir: 'a' },
-  { x: '5%',  y: '90%', size: 5, color: '#9D00FF', opacity: 0.5, depth: 0.85, dur: 7.5, delay: 0.4, dir: 'b' },
-  { x: '95%', y: '75%', size: 3, color: '#FF007A', opacity: 0.6, depth: 1.05, dur: 6.6, delay: 2.9, dir: 'a' },
-];
+const NUM_STARS = 320;
+const BASE_SPEED = 4;
+
+type Star = { x: number; y: number; z: number; pz: number };
+
+function mkStar(W: number, H: number): Star {
+  return {
+    x: (Math.random() - 0.5) * W * 2.5,
+    y: (Math.random() - 0.5) * H * 2.5,
+    z: Math.random() * W,
+    pz: 0,
+  };
+}
 
 export function Hero() {
-  const mouseRef = useRef({ x: 0, y: 0 });
-  const smoothRef = useRef({ x: 0, y: 0 });
-  const frameRef = useRef(0);
+  const canvasRef   = useRef<HTMLCanvasElement>(null);
+  const starsRef    = useRef<Star[]>([]);
+  const frameRef    = useRef(0);
+  const mouseRef    = useRef({ x: 0, y: 0 });
+  const smoothRef   = useRef({ x: 0, y: 0 });
+  const sectionRef  = useRef<HTMLElement>(null);
   const [smooth, setSmooth] = useState({ x: 0, y: 0 });
 
-  const scrollToContact = () => {
+  const scrollToContact = () =>
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
+  /* ── Mouse tracking ── */
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       mouseRef.current = {
@@ -40,105 +39,152 @@ export function Hero() {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
+  /* ── Canvas animation loop ── */
   useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      canvas.width  = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      const W = canvas.width, H = canvas.height;
+      starsRef.current = Array.from({ length: NUM_STARS }, () => mkStar(W, H));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
     const tick = () => {
-      const s = smoothRef.current;
-      const m = mouseRef.current;
+      const W = canvas.width, H = canvas.height;
+      const cx = W / 2, cy = H / 2;
+
+      /* Smooth mouse lerp */
+      const s = smoothRef.current, m = mouseRef.current;
       s.x += (m.x - s.x) * 0.04;
       s.y += (m.y - s.y) * 0.04;
       setSmooth({ x: s.x, y: s.y });
+
+      /* Speed: faster when mouse moves */
+      const speed = BASE_SPEED + Math.abs(s.x) * 2.5 + Math.abs(s.y) * 2.5;
+
+      /* Trail fade — semi-transparent fill instead of clear */
+      ctx.fillStyle = 'rgba(30, 38, 55, 0.28)';
+      ctx.fillRect(0, 0, W, H);
+
+      /* Draw stars */
+      const stars = starsRef.current;
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
+        star.pz = star.z;
+        star.z -= speed;
+
+        if (star.z <= 0) {
+          stars[i] = mkStar(W, H);
+          stars[i].z  = W;
+          stars[i].pz = W;
+          continue;
+        }
+
+        /* Project: star moves outward as z shrinks */
+        const sx = (star.x / star.z)  * W + cx + s.x * 40;
+        const sy = (star.y / star.z)  * H + cy + s.y * 40;
+        const px = (star.x / star.pz) * W + cx + s.x * 40;
+        const py = (star.y / star.pz) * H + cy + s.y * 40;
+
+        const life    = 1 - star.z / W;          // 0 = far, 1 = close
+        const size    = Math.max(0.4, life * 2.8);
+        const opacity = Math.min(1, life * 1.4 + 0.05);
+
+        /* Brand colour: far=blue, mid=purple, close=pink/magenta */
+        let r = 200, g = 180, b = 255;
+        if (life > 0.5) {
+          const t = (life - 0.5) * 2;
+          r = Math.round(200 + t * 55);
+          g = Math.round(180 - t * 150);
+          b = Math.round(255 - t * 133);
+        }
+
+        ctx.strokeStyle = `rgba(${r},${g},${b},${opacity})`;
+        ctx.lineWidth   = size;
+        ctx.lineCap     = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+      }
+
       frameRef.current = requestAnimationFrame(tick);
     };
+
     frameRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameRef.current);
+    return () => {
+      cancelAnimationFrame(frameRef.current);
+      window.removeEventListener('resize', resize);
+    };
   }, []);
 
-  const tiltX = smooth.y * -7;
-  const tiltY = smooth.x *  7;
+  const tiltX = smooth.y * -6;
+  const tiltY = smooth.x *  6;
 
   return (
     <section
       id="home"
-      className="min-h-[100dvh] pt-20 flex items-center bg-[#2d3748] relative overflow-hidden"
-      style={{ perspective: '1100px' }}
+      ref={sectionRef}
+      className="min-h-[100dvh] pt-20 flex items-center bg-[#1a2035] relative overflow-hidden"
+      style={{ perspective: '1200px' }}
     >
-      {/* ── Grid overlay for depth feel ── */}
+      {/* ── Star canvas ── */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full z-0"
+      />
+
+      {/* ── Nebula blobs ── */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        <div
+          className="absolute top-[-15%] right-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[160px] opacity-25"
+          style={{ transform: `translate(${smooth.x * -25}px, ${smooth.y * -25}px)` }}
+        />
+        <div
+          className="absolute bottom-[-15%] left-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[160px] opacity-25"
+          style={{ transform: `translate(${smooth.x * 25}px, ${smooth.y * 25}px)` }}
+        />
+        <div
+          className="absolute top-[35%] left-[25%] w-[30%] h-[30%] rounded-full bg-[#FF007A] blur-[200px] opacity-10"
+          style={{ transform: `translate(${smooth.x * -40}px, ${smooth.y * -40}px)` }}
+        />
+      </div>
+
+      {/* ── Scanline vignette for depth ── */}
       <div
-        className="absolute inset-0 z-0 opacity-[0.04]"
+        className="absolute inset-0 z-[2] pointer-events-none"
         style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-          transform: `translate(${smooth.x * -8}px, ${smooth.y * -8}px)`,
+          background:
+            'radial-gradient(ellipse at center, transparent 40%, rgba(15,20,35,0.75) 100%)',
         }}
       />
 
-      {/* ── Background blobs — 3 depth layers ── */}
-      <div className="absolute inset-0 z-0 opacity-30">
-        {/* Far layer — slow */}
-        <div
-          className="absolute -top-[20%] -right-[10%] w-[55%] h-[55%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#FF5E00] blur-[130px]"
-          style={{ transform: `translate(${smooth.x * -18}px, ${smooth.y * -18}px) scale(1)` }}
-        />
-        <div
-          className="absolute -bottom-[20%] -left-[10%] w-[55%] h-[55%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF007A] blur-[130px]"
-          style={{ transform: `translate(${smooth.x * 18}px, ${smooth.y * 18}px)` }}
-        />
-        {/* Mid layer */}
-        <div
-          className="absolute top-[25%] left-[15%] w-[35%] h-[35%] rounded-full bg-[#9D00FF] blur-[160px] opacity-60"
-          style={{ transform: `translate(${smooth.x * -32}px, ${smooth.y * -32}px)` }}
-        />
-        {/* Near layer — fast */}
-        <div
-          className="absolute top-[55%] right-[20%] w-[20%] h-[20%] rounded-full bg-[#FF5E00] blur-[80px] opacity-70"
-          style={{ transform: `translate(${smooth.x * 45}px, ${smooth.y * 45}px)` }}
-        />
-      </div>
-
-      {/* ── Floating particles ── */}
-      <div className="absolute inset-0 z-1 pointer-events-none">
-        {PARTICLES.map((p, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width:  p.size,
-              height: p.size,
-              left:   p.x,
-              top:    p.y,
-              backgroundColor: p.color,
-              opacity: p.opacity,
-              filter: p.size > 7 ? 'blur(4px)' : 'blur(0.5px)',
-              transform: `translate(${smooth.x * p.depth * 28}px, ${smooth.y * p.depth * 28}px)`,
-              animation: `hero-particle-${p.dir} ${p.dur}s ease-in-out ${p.delay}s infinite`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* ── Main content — 3D tilting scene ── */}
+      {/* ── Content ── */}
       <div
-        className="container mx-auto px-4 z-10 flex flex-col items-center text-center text-white"
+        className="container mx-auto px-4 z-10 flex flex-col items-center text-center text-white relative"
         style={{
           transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
           transformStyle: 'preserve-3d',
         }}
       >
-        {/* Label — closest z-depth */}
         <div
-          className="hero-fade-up mb-3"
-          style={{ animationDelay: '0.1s', transform: 'translateZ(10px)' }}
+          className="hero-fade-up mb-4"
+          style={{ animationDelay: '0.1s', transform: 'translateZ(8px)' }}
         >
-          <span className="text-white/60 text-sm md:text-base font-light tracking-[0.2em] uppercase">
+          <span className="text-white/50 text-sm md:text-base font-light tracking-[0.22em] uppercase">
             Digital Marketing & Lead Generation
           </span>
         </div>
 
-        {/* Heading — mid depth */}
         <h1
           className="hero-fade-up text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 max-w-4xl leading-tight"
-          style={{ animationDelay: '0.3s', transform: 'translateZ(30px)' }}
+          style={{ animationDelay: '0.3s', transform: 'translateZ(36px)' }}
         >
           Strategie digitali{" "}
           <br className="hidden md:block" />
@@ -148,10 +194,9 @@ export function Hero() {
           di crescere.
         </h1>
 
-        {/* CTA — nearest z-depth — pops forward */}
         <div
           className="hero-fade-up mt-10"
-          style={{ animationDelay: '0.65s', transform: 'translateZ(60px)' }}
+          style={{ animationDelay: '0.65s', transform: 'translateZ(72px)' }}
         >
           <Button
             size="lg"
