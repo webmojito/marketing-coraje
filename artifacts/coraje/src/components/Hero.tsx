@@ -254,6 +254,29 @@ export function Hero() {
             <span className="relative z-10">Parliamo di Strategia</span>
           </Button>
         </div>
+
+        {/* Stats row */}
+        <div style={{ transform:'translateZ(20px)', marginTop:'3.5rem' }}
+          className="flex flex-wrap justify-center gap-8 md:gap-14">
+          {[
+            { value: '50+', label: 'aziende seguite' },
+            { value: '3×', label: 'ROI medio' },
+            { value: '10+', label: 'anni di esperienza' },
+          ].map(({ value, label }) => (
+            <div key={label} className="flex flex-col items-center gap-1">
+              <span className="text-2xl md:text-3xl font-black" style={{ background:'linear-gradient(90deg,#FF007A,#FF5E00,#9D00FF)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>{value}</span>
+              <span className="text-xs md:text-sm text-white/50 font-medium uppercase tracking-widest">{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce" style={{ opacity: 0.45 }}>
+        <span className="text-white text-[10px] uppercase tracking-[0.2em] font-medium">Scopri</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
       </div>
     </section>
   );
