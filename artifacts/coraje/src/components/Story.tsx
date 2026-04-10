@@ -67,7 +67,7 @@ export function Story() {
         </div>
 
         {/* Co·ra + JE cards — side by side */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
           {/* Co·ra card */}
           <div
@@ -142,11 +142,6 @@ export function Story() {
           </div>
 
         </div>
-
-        {/* Closing statement */}
-        <p className="text-muted-foreground text-base md:text-lg font-light italic leading-relaxed text-center mb-16 md:mb-24">
-          Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
-        </p>
 
         {/* Cosa faccio oggi */}
         <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
