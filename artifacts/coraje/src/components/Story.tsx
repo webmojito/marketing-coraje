@@ -29,9 +29,7 @@ export function Story() {
         {/* CORAJE card — same style as Co·ra / JE */}
         <div
           className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10"
-          style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,0,122,0.18)' }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}
+          style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)' }}
         >
           <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
           <div className="p-6">
