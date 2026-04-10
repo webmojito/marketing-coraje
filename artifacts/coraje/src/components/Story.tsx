@@ -1,14 +1,5 @@
 import { useState } from 'react';
 
-function pronounceCoraje() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance('coraje');
-    utter.lang = 'es-ES';
-    utter.rate = 0.85;
-    window.speechSynthesis.speak(utter);
-  }
-}
 
 export function Story() {
   const [spainOpen, setSpainOpen] = useState(false);
@@ -25,50 +16,6 @@ export function Story() {
           Non è un acronimo.<br className="hidden md:block" />
           <span className="gradient-text">È una storia.</span>
         </h2>
-        {/* Text box */}
-        <div className="rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-8 md:p-12 mb-8 md:mb-10 text-center">
-
-          {/* Tagline */}
-          <p className="text-muted-foreground font-light text-sm md:text-base italic leading-relaxed mb-8 max-w-lg mx-auto">
-            Un nome spagnolo, un cuore italiano e la convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.
-          </p>
-
-          {/* CORAJE hero word */}
-          <p
-            className="text-6xl md:text-8xl font-black tracking-tight leading-none mb-3"
-            style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
-          >
-            CORAJE
-          </p>
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <span className="text-muted-foreground text-sm font-mono tracking-widest">/ ko · ˈra · xe /</span>
-            <button
-              onClick={pronounceCoraje}
-              title="Ascolta la pronuncia in spagnolo"
-              className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-              </svg>
-            </button>
-          </div>
-
-          {/* Divider */}
-          <div className="w-16 h-px mx-auto mb-8" style={{ background: 'linear-gradient(90deg, #FF007A, #9D00FF)' }} />
-
-          {/* Paragraphs */}
-          <div className="space-y-3 text-muted-foreground font-light leading-relaxed text-sm md:text-base max-w-xl mx-auto">
-            <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
-            <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 mx-auto mt-2 text-muted-foreground/50">
-              <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
-          </div>
-
-        </div>
-
         {/* Co·ra + JE cards — side by side */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
