@@ -206,7 +206,7 @@ export function Hero() {
         style={{ transform:`rotateX(${tiltX}deg) rotateY(${tiltY}deg)`, transformStyle:'preserve-3d' }}
       >
         {/* Badge typewriter */}
-        <div style={{ transform:'translateZ(10px)', marginBottom:'1.5rem' }}>
+        <div style={{ transform:'translateZ(10px)', marginBottom:'2.5rem' }}>
           <span className="hero-badge inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
             style={{ border:'1px solid rgba(157,0,255,0.4)', background:'rgba(157,0,255,0.07)', backdropFilter:'blur(8px)', color:'rgba(255,255,255,0.80)' }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="#9D00FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0">
