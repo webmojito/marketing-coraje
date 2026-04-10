@@ -80,7 +80,7 @@ export function Story() {
 
         {/* Gradient arrow */}
         <div className="flex justify-center mb-6 -mt-2">
-          <svg viewBox="0 0 24 32" fill="none" className="w-6 h-8">
+          <svg viewBox="0 0 24 36" fill="none" className="w-6 h-9">
             <defs>
               <linearGradient id="downArrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#FF007A" />
@@ -88,8 +88,10 @@ export function Story() {
                 <stop offset="100%" stopColor="#9D00FF" />
               </linearGradient>
             </defs>
-            <line x1="12" y1="0" x2="12" y2="24" stroke="url(#downArrowGrad)" strokeWidth="2" strokeLinecap="round"/>
-            <polyline points="5,18 12,26 19,18" stroke="url(#downArrowGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            {/* shaft */}
+            <rect x="10" y="0" width="4" height="22" rx="2" fill="url(#downArrowGrad)" />
+            {/* triangular arrowhead */}
+            <polygon points="12,36 2,20 22,20" fill="url(#downArrowGrad)" />
           </svg>
         </div>
 
