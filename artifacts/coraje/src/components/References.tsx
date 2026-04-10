@@ -48,15 +48,18 @@ export function References() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const [animKey, setAnimKey] = useState(0);
 
   const prev = useCallback(() => {
     setDirection('prev');
     setCurrent(c => (c - 1 + references.length) % references.length);
+    setAnimKey(k => k + 1);
   }, []);
 
   const next = useCallback(() => {
     setDirection('next');
     setCurrent(c => (c + 1) % references.length);
+    setAnimKey(k => k + 1);
   }, []);
 
   useEffect(() => {
@@ -87,19 +90,15 @@ export function References() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {/* Card wrapper — clips horizontal slide overflow */}
-          <div className="overflow-hidden rounded-3xl">
-            <div
-              key={current}
-              className="relative overflow-hidden rounded-3xl flex flex-col"
-              style={{
-                animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.4s cubic-bezier(0.22,1,0.36,1)`,
-                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
-                border: '1px solid rgba(255,0,122,0.18)',
-                boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
-              }}
-              data-testid={`reference-card-${ref.id}`}
-            >
+          <div
+            className="relative overflow-hidden rounded-3xl flex flex-col"
+            style={{
+              background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+              border: '1px solid rgba(255,0,122,0.18)',
+              boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
+            }}
+            data-testid={`reference-card-${ref.id}`}
+          >
               {/* Top accent bar */}
               <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
 
@@ -109,7 +108,12 @@ export function References() {
               <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
                 style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
 
-              <div className="relative p-8 md:p-12 flex flex-col gap-6">
+              {/* Animated content — key changes on each slide so animation re-triggers without unmounting the card shell */}
+              <div
+                key={animKey}
+                className="relative p-8 md:p-12 flex flex-col gap-6"
+                style={{ animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.55s cubic-bezier(0.16,1,0.3,1) both` }}
+              >
 
                 {/* Quote mark + highlight */}
                 <div className="flex flex-col gap-3">
@@ -158,7 +162,6 @@ export function References() {
                 </div>
               </div>
             </div>
-          </div>
 
           {/* Controls — outside clip wrapper so they're never cut off */}
           {references.length > 1 && (
@@ -175,7 +178,7 @@ export function References() {
                 {references.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setPaused(true); }}
+                    onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setAnimKey(k => k + 1); setPaused(true); }}
                     className="h-2 rounded-full transition-all duration-300"
                     style={{
                       width: i === current ? '2rem' : '0.5rem',
