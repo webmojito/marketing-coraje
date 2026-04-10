@@ -47,12 +47,15 @@ export function References() {
   const linkedinRecommendationsUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/";
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
 
   const prev = useCallback(() => {
+    setDirection('prev');
     setCurrent(c => (c - 1 + references.length) % references.length);
   }, []);
 
   const next = useCallback(() => {
+    setDirection('next');
     setCurrent(c => (c + 1) % references.length);
   }, []);
 
@@ -66,7 +69,7 @@ export function References() {
   const SectorIcon = ref.icon;
 
   return (
-    <section id="references" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
+    <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
 
         <div className="text-center mb-10 md:mb-14">
@@ -81,82 +84,83 @@ export function References() {
 
         {/* Slideshow */}
         <div
-          className="relative"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {/* Card */}
-          <div
-            key={current}
-            className="relative overflow-hidden rounded-3xl flex flex-col"
-            style={{
-              animation: 'fadeIn 0.45s ease',
-              background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
-              border: '1px solid rgba(255,0,122,0.18)',
-              boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
-            }}
-            data-testid={`reference-card-${ref.id}`}
-          >
-            {/* Top accent bar */}
-            <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+          {/* Card wrapper — clips horizontal slide overflow */}
+          <div className="overflow-hidden rounded-3xl">
+            <div
+              key={current}
+              className="relative overflow-hidden rounded-3xl flex flex-col"
+              style={{
+                animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.4s cubic-bezier(0.22,1,0.36,1)`,
+                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+                border: '1px solid rgba(255,0,122,0.18)',
+                boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
+              }}
+              data-testid={`reference-card-${ref.id}`}
+            >
+              {/* Top accent bar */}
+              <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
 
-            {/* Ambient glow */}
-            <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-10"
-              style={{ background: 'radial-gradient(circle, #FF007A 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
-            <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
-              style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
+              {/* Ambient glow */}
+              <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-10"
+                style={{ background: 'radial-gradient(circle, #FF007A 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
+              <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
+                style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
 
-            <div className="relative p-8 md:p-12 flex flex-col gap-6">
+              <div className="relative p-8 md:p-12 flex flex-col gap-6">
 
-              {/* Quote mark + highlight */}
-              <div className="flex items-start gap-4">
-                <svg className="w-12 h-12 shrink-0 mt-1 opacity-90" fill="url(#quoteGrad)" viewBox="0 0 24 24">
-                  <defs>
-                    <linearGradient id="quoteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FF007A" />
-                      <stop offset="100%" stopColor="#9D00FF" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                </svg>
-                <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
-                  {ref.highlight}
-                </p>
-              </div>
-
-              {/* Full text */}
-              <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
-                {ref.text}
-              </p>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
-                    <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white text-sm">{ref.role}</p>
-                    <p className="text-gray-500 text-xs">{ref.sector}</p>
-                  </div>
+                {/* Quote mark + highlight */}
+                <div className="flex flex-col gap-3">
+                  <svg className="w-10 h-10 shrink-0 opacity-90" fill="url(#quoteGrad)" viewBox="0 0 24 24">
+                    <defs>
+                      <linearGradient id="quoteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#FF007A" />
+                        <stop offset="100%" stopColor="#9D00FF" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                  </svg>
+                  <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
+                    {ref.highlight}
+                  </p>
                 </div>
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
-                  style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
-                  data-testid={`reference-linkedin-${ref.id}`}
-                >
-                  <LinkedInIcon />
-                  Verificata su LinkedIn
-                </a>
+
+                {/* Full text */}
+                <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
+                  {ref.text}
+                </p>
+
+                {/* Footer */}
+                <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
+                      <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-white text-sm">{ref.role}</p>
+                      <p className="text-gray-500 text-xs">{ref.sector}</p>
+                    </div>
+                  </div>
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+                    style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
+                    data-testid={`reference-linkedin-${ref.id}`}
+                  >
+                    <LinkedInIcon />
+                    Verificata su LinkedIn
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Controls */}
+          {/* Controls — outside clip wrapper so they're never cut off */}
           {references.length > 1 && (
             <div className="flex items-center justify-between mt-6">
               <button
@@ -171,7 +175,7 @@ export function References() {
                 {references.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => { setCurrent(i); setPaused(true); }}
+                    onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setPaused(true); }}
                     className="h-2 rounded-full transition-all duration-300"
                     style={{
                       width: i === current ? '2rem' : '0.5rem',
