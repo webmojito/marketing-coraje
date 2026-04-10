@@ -19,11 +19,13 @@ export function Contact() {
             
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                  JE
-                </div>
+                <img
+                  src="/jessica.png"
+                  alt="Jessica Roccia"
+                  className="w-14 h-14 rounded-full object-cover object-top ring-2 ring-primary/40 shrink-0"
+                />
                 <div>
-                  <h4 className="font-bold text-foreground">Jessica</h4>
+                  <h4 className="font-bold text-foreground">Jessica Roccia</h4>
                   <p className="text-sm text-muted-foreground">Digital Marketing Strategist & Lead Generation Expert</p>
                 </div>
               </div>
