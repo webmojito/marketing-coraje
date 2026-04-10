@@ -11,11 +11,11 @@ function pronounceCoraje() {
 
 export function Story() {
   return (
-    <section id="story" className="py-24 bg-background overflow-hidden">
+    <section id="story" className="py-16 md:py-24 bg-background overflow-hidden">
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Top: name origin + bio */}
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold mb-8 text-foreground tracking-tight" data-testid="story-title">
               Perché <span className="gradient-text">CoraJE?</span>

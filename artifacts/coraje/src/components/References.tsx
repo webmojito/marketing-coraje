@@ -39,7 +39,7 @@ export function References() {
   const linkedinUrl = "https://www.linkedin.com/in/jessica-roccia/";
 
   return (
-    <section id="cases" className="py-24 bg-background">
+    <section id="cases" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-5xl">
 
         <div className="text-center mb-4">

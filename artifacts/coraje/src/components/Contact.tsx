@@ -5,11 +5,11 @@ import { Label } from "@/components/ui/label";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 bg-background">
+    <section id="contact" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground tracking-tight" data-testid="contact-title">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-foreground tracking-tight" data-testid="contact-title">
               Hai il coraggio di crescere? <br />
               <span className="gradient-text">Parliamone.</span>
             </h2>
