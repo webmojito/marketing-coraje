@@ -58,6 +58,20 @@ export function Story() {
                 Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
               </p>
             </div>
+
+            {/* Jessica author block */}
+            <div className="flex items-center gap-4 pt-4 mt-2 border-t border-border">
+              <img
+                src="/jessica.png"
+                alt="Jessica Roccia"
+                className="w-14 h-14 rounded-full object-cover object-top shrink-0"
+                style={{ boxShadow: '0 0 0 2px rgba(255,0,122,0.3)' }}
+              />
+              <div>
+                <p className="text-foreground font-bold">Jessica Roccia</p>
+                <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
+              </div>
+            </div>
           </div>
 
           {/* Right: Co·ra + JE cards stacked */}
