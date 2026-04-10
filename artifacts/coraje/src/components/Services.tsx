@@ -317,7 +317,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
-                <CardDescription className="font-medium italic mt-2" style={{ color: c.text }}>
+                <CardDescription className="font-medium mt-2" style={{ color: c.text }}>
                   {service.tagline}
                 </CardDescription>
               </CardHeader>
