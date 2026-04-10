@@ -172,7 +172,7 @@ export function Story() {
           <p className="text-muted-foreground text-center font-light text-sm md:text-base mb-8 md:mb-10 max-w-2xl mx-auto">
             Nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
           </p>
-          <p className="text-foreground font-semibold text-center text-base md:text-lg mb-6 md:mb-8">Ma soprattutto è una promessa:</p>
+
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
             <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
