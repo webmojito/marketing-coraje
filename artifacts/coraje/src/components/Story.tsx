@@ -128,8 +128,8 @@ export function Story() {
               <div className="flex items-start gap-4 p-5">
                 <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-semibold mb-1 text-sm">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
-                  <p className="text-gray-400 text-sm leading-relaxed">A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.</p>
+                  <p className="text-white font-semibold mb-1 text-sm">Ed è anche "Je": Jessica.</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
                   {/* Jessica curiosity widget */}
                   <button
                     onClick={() => setJessicaOpen(o => !o)}
