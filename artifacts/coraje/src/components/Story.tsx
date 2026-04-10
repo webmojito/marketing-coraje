@@ -97,7 +97,7 @@ export function Story() {
 
             {/* Spain note */}
             <p className="text-muted-foreground text-sm italic font-light leading-relaxed">
-              E sì, <em>coraje</em> è spagnolo - perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
+              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
             </p>
 
             {/* Quote */}
