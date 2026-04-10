@@ -19,10 +19,10 @@ export function Story() {
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Label */}
-        <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-3 text-center">Perché CoraJE?</p>
+        <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-6 text-center">Perché CoraJE?</p>
 
         {/* Headline */}
-        <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-10" data-testid="story-title">
+        <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-12" data-testid="story-title">
           Non è un acronimo.<br className="hidden md:block" />
           <span className="gradient-text">È una storia.</span>
         </h2>
