@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-const NUM_STARS = 320;
+const NUM_STARS = 220;
 const BASE_SPEED = 4;
 
 type Star = { x: number; y: number; z: number; pz: number };
@@ -16,19 +16,27 @@ function mkStar(W: number, H: number): Star {
 }
 
 export function Hero() {
-  const canvasRef   = useRef<HTMLCanvasElement>(null);
-  const starsRef    = useRef<Star[]>([]);
-  const frameRef    = useRef(0);
-  const mouseRef    = useRef({ x: 0, y: 0 });
-  const smoothRef   = useRef({ x: 0, y: 0 });
-  const sectionRef  = useRef<HTMLElement>(null);
+  const canvasRef  = useRef<HTMLCanvasElement>(null);
+  const starsRef   = useRef<Star[]>([]);
+  const frameRef   = useRef(0);
+  const mouseRef   = useRef({ x: 0, y: 0 });
+  const smoothRef  = useRef({ x: 0, y: 0 });
   const [smooth, setSmooth] = useState({ x: 0, y: 0 });
+  const [isMobile, setIsMobile] = useState(false);
 
   const scrollToContact = () =>
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 
-  /* ── Mouse tracking ── */
   useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  /* ── Mouse / gyro tracking (desktop only) ── */
+  useEffect(() => {
+    if (isMobile) return;
     const onMove = (e: MouseEvent) => {
       mouseRef.current = {
         x: (e.clientX / window.innerWidth  - 0.5) * 2,
@@ -37,7 +45,7 @@ export function Hero() {
     };
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
-  }, []);
+  }, [isMobile]);
 
   /* ── Canvas animation loop ── */
   useEffect(() => {
@@ -49,8 +57,7 @@ export function Hero() {
     const resize = () => {
       canvas.width  = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      const W = canvas.width, H = canvas.height;
-      starsRef.current = Array.from({ length: NUM_STARS }, () => mkStar(W, H));
+      starsRef.current = Array.from({ length: NUM_STARS }, () => mkStar(canvas.width, canvas.height));
     };
     resize();
     window.addEventListener('resize', resize);
@@ -59,26 +66,21 @@ export function Hero() {
       const W = canvas.width, H = canvas.height;
       const cx = W / 2, cy = H / 2;
 
-      /* Smooth mouse lerp */
       const s = smoothRef.current, m = mouseRef.current;
       s.x += (m.x - s.x) * 0.04;
       s.y += (m.y - s.y) * 0.04;
       setSmooth({ x: s.x, y: s.y });
 
-      /* Speed: faster when mouse moves */
       const speed = BASE_SPEED + Math.abs(s.x) * 2.5 + Math.abs(s.y) * 2.5;
 
-      /* Trail fade — semi-transparent fill instead of clear */
       ctx.fillStyle = 'rgba(30, 38, 55, 0.28)';
       ctx.fillRect(0, 0, W, H);
 
-      /* Draw stars */
       const stars = starsRef.current;
       for (let i = 0; i < stars.length; i++) {
         const star = stars[i];
         star.pz = star.z;
         star.z -= speed;
-
         if (star.z <= 0) {
           stars[i] = mkStar(W, H);
           stars[i].z  = W;
@@ -86,17 +88,15 @@ export function Hero() {
           continue;
         }
 
-        /* Project: star moves outward as z shrinks */
         const sx = (star.x / star.z)  * W + cx + s.x * 40;
         const sy = (star.y / star.z)  * H + cy + s.y * 40;
         const px = (star.x / star.pz) * W + cx + s.x * 40;
         const py = (star.y / star.pz) * H + cy + s.y * 40;
 
-        const life    = 1 - star.z / W;          // 0 = far, 1 = close
+        const life    = 1 - star.z / W;
         const size    = Math.max(0.4, life * 2.8);
         const opacity = Math.min(1, life * 1.4 + 0.05);
 
-        /* Brand colour: far=blue, mid=purple, close=pink/magenta */
         let r = 200, g = 180, b = 255;
         if (life > 0.5) {
           const t = (life - 0.5) * 2;
@@ -124,66 +124,53 @@ export function Hero() {
     };
   }, []);
 
-  const tiltX = smooth.y * -6;
-  const tiltY = smooth.x *  6;
+  /* No 3D tilt on mobile — skip for performance & usability */
+  const tiltX = isMobile ? 0 : smooth.y * -6;
+  const tiltY = isMobile ? 0 : smooth.x *  6;
 
   return (
     <section
       id="home"
-      ref={sectionRef}
       className="min-h-[100dvh] pt-20 flex items-center bg-[#1a2035] relative overflow-hidden"
       style={{ perspective: '1200px' }}
     >
-      {/* ── Star canvas ── */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-0"
-      />
+      {/* Star canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full z-0" />
 
-      {/* ── Nebula blobs ── */}
+      {/* Nebula blobs */}
       <div className="absolute inset-0 z-[1] pointer-events-none">
         <div
           className="absolute top-[-15%] right-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[160px] opacity-25"
-          style={{ transform: `translate(${smooth.x * -25}px, ${smooth.y * -25}px)` }}
+          style={{ transform: isMobile ? '' : `translate(${smooth.x * -25}px, ${smooth.y * -25}px)` }}
         />
         <div
           className="absolute bottom-[-15%] left-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[160px] opacity-25"
-          style={{ transform: `translate(${smooth.x * 25}px, ${smooth.y * 25}px)` }}
-        />
-        <div
-          className="absolute top-[35%] left-[25%] w-[30%] h-[30%] rounded-full bg-[#FF007A] blur-[200px] opacity-10"
-          style={{ transform: `translate(${smooth.x * -40}px, ${smooth.y * -40}px)` }}
+          style={{ transform: isMobile ? '' : `translate(${smooth.x * 25}px, ${smooth.y * 25}px)` }}
         />
       </div>
 
-      {/* ── Scanline vignette for depth ── */}
+      {/* Vignette */}
       <div
         className="absolute inset-0 z-[2] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, transparent 40%, rgba(15,20,35,0.75) 100%)',
-        }}
+        style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(15,20,35,0.75) 100%)' }}
       />
 
-      {/* ── Content ── */}
+      {/* Content */}
       <div
-        className="container mx-auto px-4 z-10 flex flex-col items-center text-center text-white relative"
+        className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative w-full"
         style={{
           transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
           transformStyle: 'preserve-3d',
         }}
       >
-        <div
-          className="hero-fade-up mb-4"
-          style={{ animationDelay: '0.1s', transform: 'translateZ(8px)' }}
-        >
-          <span className="text-white/50 text-sm md:text-base font-light tracking-[0.22em] uppercase">
+        <div className="hero-fade-up mb-3" style={{ animationDelay: '0.1s', transform: 'translateZ(8px)' }}>
+          <span className="text-white/50 text-xs md:text-base font-light tracking-[0.15em] md:tracking-[0.22em] uppercase">
             Digital Marketing & Lead Generation
           </span>
         </div>
 
         <h1
-          className="hero-fade-up text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 max-w-4xl leading-tight"
+          className="hero-fade-up text-[2rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 max-w-4xl leading-[1.15]"
           style={{ animationDelay: '0.3s', transform: 'translateZ(36px)' }}
         >
           Strategie digitali{" "}
@@ -195,13 +182,13 @@ export function Hero() {
         </h1>
 
         <div
-          className="hero-fade-up mt-10"
-          style={{ animationDelay: '0.65s', transform: 'translateZ(72px)' }}
+          className="hero-fade-up mt-6 md:mt-10"
+          style={{ animationDelay: '0.55s', transform: 'translateZ(72px)' }}
         >
           <Button
             size="lg"
             onClick={scrollToContact}
-            className="hero-glow-btn bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-lg font-bold transition-colors"
+            className="hero-glow-btn bg-primary hover:bg-primary/90 text-white rounded-full px-7 md:px-8 py-5 md:py-6 text-base md:text-lg font-bold transition-colors"
             data-testid="hero-cta"
           >
             Parliamo di Strategia

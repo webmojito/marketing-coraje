@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function CursorGlow() {
   const glowRef  = useRef<HTMLDivElement>(null);
@@ -6,8 +6,15 @@ export function CursorGlow() {
   const posRef   = useRef({ x: -200, y: -200 });
   const smRef    = useRef({ x: -200, y: -200 });
   const frameRef = useRef(0);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    setIsTouch(window.matchMedia('(hover: none)').matches);
+  }, []);
+
+  useEffect(() => {
+    if (isTouch) return;
+
     const onMove = (e: MouseEvent) => {
       posRef.current = { x: e.clientX, y: e.clientY };
     };
@@ -33,21 +40,20 @@ export function CursorGlow() {
       window.removeEventListener('mousemove', onMove);
       cancelAnimationFrame(frameRef.current);
     };
-  }, []);
+  }, [isTouch]);
+
+  if (isTouch) return null;
 
   return (
     <>
-      {/* Large ambient glow */}
       <div
         ref={glowRef}
         className="fixed top-0 left-0 w-[500px] h-[500px] rounded-full pointer-events-none z-[9998] will-change-transform"
         style={{
-          background:
-            'radial-gradient(circle, rgba(255,0,122,0.07) 0%, rgba(157,0,255,0.04) 50%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255,0,122,0.07) 0%, rgba(157,0,255,0.04) 50%, transparent 70%)',
           transform: 'translate(-999px,-999px)',
         }}
       />
-      {/* Tiny dot */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 w-2 h-2 rounded-full pointer-events-none z-[9999] will-change-transform"

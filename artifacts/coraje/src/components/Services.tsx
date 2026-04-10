@@ -92,9 +92,9 @@ export function Services() {
 
         <Tabs defaultValue="b2b" className="w-full">
           <div className="flex justify-center mb-12">
-            <TabsList className="grid w-full max-w-md grid-cols-2 p-1 bg-muted rounded-full">
-              <TabsTrigger value="b2b" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-primary font-medium" data-testid="tab-b2b">B2B — Aziende</TabsTrigger>
-              <TabsTrigger value="b2c" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-sm font-medium" data-testid="tab-b2c">B2C — Attività Locali</TabsTrigger>
+            <TabsList className="grid w-full max-w-sm md:max-w-md grid-cols-2 p-1 bg-muted rounded-full">
+              <TabsTrigger value="b2b" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-primary font-medium text-sm md:text-base" data-testid="tab-b2b">B2B — Aziende</TabsTrigger>
+              <TabsTrigger value="b2c" className="rounded-full data-[state=active]:bg-background data-[state=active]:shadow-sm font-medium text-sm md:text-base" data-testid="tab-b2c">B2C — Locali</TabsTrigger>
             </TabsList>
           </div>
           
