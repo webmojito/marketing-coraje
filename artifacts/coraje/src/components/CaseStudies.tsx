@@ -51,7 +51,7 @@ export function CaseStudies() {
       <div className="container mx-auto px-4 max-w-6xl">
 
         <div className="text-center mb-4">
-          <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
+          <p className="text-gray-400 font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
             Case Study
           </h2>

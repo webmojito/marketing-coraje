@@ -24,7 +24,7 @@ export function Story() {
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Label */}
-        <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-6 text-center">Perché CoraJE?</p>
+        <p className="text-gray-400 font-semibold uppercase tracking-widest text-xs mb-6 text-center">Perché CoraJE?</p>
 
         {/* Headline */}
         <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-12" data-testid="story-title">
@@ -170,7 +170,7 @@ export function Story() {
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
           </div>
           <div className="relative p-6 md:p-14">
-            <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
+            <p className="text-gray-400 font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
             <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
               Cosa faccio oggi
             </h3>
@@ -202,7 +202,7 @@ export function Story() {
 
         {/* Il senso di CORAJE */}
         <div className="mt-12 md:mt-16" data-testid="story-sense-title">
-          <p className="text-primary font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
+          <p className="text-gray-400 font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
           <h3 className="text-foreground text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Il senso di CORAJE</h3>
           <p className="text-muted-foreground text-center text-base md:text-lg font-light mb-2 max-w-2xl mx-auto">
             Un mix di strategia, concretezza e intuito umano.
