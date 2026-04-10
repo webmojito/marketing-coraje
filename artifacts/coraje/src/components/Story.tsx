@@ -30,7 +30,7 @@ export function Story() {
         </p>
 
         {/* Name breakdown + cards */}
-        <div className="max-w-xl mx-auto mb-16 md:mb-24">
+        <div className="mb-16 md:mb-24">
 
           {/* Left: name breakdown */}
           <div className="space-y-5">
@@ -57,7 +57,7 @@ export function Story() {
             </div>
 
             {/* Cards Co·ra + JE — side by side */}
-            <div className="grid grid-cols-2 gap-4 items-start">
+            <div className="grid grid-cols-2 gap-6 items-start">
             {/* Co·ra card with Spain curiosity widget */}
             <div
               className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
