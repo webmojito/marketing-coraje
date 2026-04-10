@@ -152,6 +152,34 @@ export function Story() {
           </div>
         </div>
 
+        {/* Stats strip */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12 md:mb-20">
+          {[
+            { value: '6+', label: 'anni nel digital marketing', color: '#FF007A' },
+            { value: 'B2B', label: 'focus primario', color: '#00C2CB' },
+            { value: 'Lead Gen', label: 'specializzazione core', color: '#9D00FF' },
+            { value: 'EU', label: 'contesti multinazionali', color: '#FF5E00' },
+          ].map(({ value, label, color }) => (
+            <div
+              key={value}
+              className="relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between transition-all duration-300"
+              style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,255,255,0.07)' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.border = `1px solid ${color}44`;
+                (e.currentTarget as HTMLElement).style.boxShadow = `0 6px 24px ${color}18`;
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.07)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
+              <div className="w-8 h-0.5 rounded-full mb-4" style={{ background: color }} />
+              <p className="text-2xl md:text-3xl font-black leading-none mb-2" style={{ color }}>{value}</p>
+              <p className="text-gray-400 text-xs leading-snug">{label}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Cosa faccio oggi */}
         <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2d3748] via-[#2d3748] to-[#1a1f2e]" />
