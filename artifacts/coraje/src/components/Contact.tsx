@@ -67,7 +67,7 @@ export function Contact() {
                 />
                 <div>
                   <p className="font-bold text-foreground text-sm">Jessica Roccia</p>
-                  <p className="text-xs text-muted-foreground">Digital Marketing Strategist</p>
+                  <p className="text-xs font-medium gradient-text whitespace-nowrap">Digital Marketing Strategist & Lead Generation Expert</p>
                 </div>
               </div>
 
