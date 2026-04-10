@@ -100,7 +100,7 @@ export function Story() {
                       style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}
                     >
                       <p className="text-white font-medium text-xs">E sì, anche un po' di Spagna.</p>
-                      <p>Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
+                      <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
                     </div>
                   )}
                 </div>
