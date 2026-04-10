@@ -54,7 +54,18 @@ export function Story() {
             </div>
 
             {/* Cards Co·ra + JE */}
-            <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
+            <div
+              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.6)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(255,0,122,0.14)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
               <div>
                 <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
@@ -63,7 +74,18 @@ export function Story() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
+            <div
+              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.6)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
               <div>
                 <p className="text-foreground font-semibold mb-1">Jessica - sono io.</p>
@@ -80,7 +102,18 @@ export function Story() {
           </div>
 
           {/* Right: Jessica card */}
-          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 relative overflow-hidden">
+          <div
+            className="rounded-2xl border bg-card p-6 md:p-8 relative overflow-hidden transition-all duration-300"
+            style={{ borderColor: 'hsl(var(--border))' }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.5)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.10), 0 0 60px rgba(157,0,255,0.08)';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+              (e.currentTarget as HTMLElement).style.boxShadow = '';
+            }}
+          >
             <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-5 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
             <div className="flex items-center gap-4 mb-6">
               <img
