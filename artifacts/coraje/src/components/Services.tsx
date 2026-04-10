@@ -3,7 +3,7 @@ import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethos
 import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
-  b2b: { hex: '#FF007A', light: 'rgba(255,0,122,0.10)', border: 'rgba(255,0,122,0.30)', shadow: 'rgba(255,0,122,0.12)', text: '#FF007A' },
+  b2b: { hex: '#FF5E00', light: 'rgba(255,94,0,0.10)', border: 'rgba(255,94,0,0.30)', shadow: 'rgba(255,94,0,0.12)', text: '#FF5E00' },
   b2c: { hex: '#2563EB', light: 'rgba(37,99,235,0.10)',  border: 'rgba(37,99,235,0.30)',  shadow: 'rgba(37,99,235,0.12)',  text: '#2563EB' },
 };
 
