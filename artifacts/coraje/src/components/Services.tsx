@@ -101,14 +101,24 @@ export function Services() {
           <TabsContent value="b2b" className="mt-0">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {b2bServices.map((service) => (
-                <Card key={service.id} className="border-border hover:border-primary/50 transition-colors shadow-sm hover:shadow-md bg-card" data-testid={`service-card-${service.id}`}>
+                <Card key={service.id} className="border-border hover:border-primary/50 transition-colors shadow-sm hover:shadow-md bg-card group/card" data-testid={`service-card-${service.id}`}>
                   <CardHeader>
-                    <CardTitle className="text-xl font-bold">{service.title}</CardTitle>
+                    <div className="flex items-start justify-between gap-2">
+                      <CardTitle className="text-xl font-bold">{service.title}</CardTitle>
+                      <a
+                        href="#contact"
+                        className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-white transition-all duration-200 group-hover/card:bg-primary group-hover/card:text-white mt-0.5"
+                        aria-label="Parliamone"
+                        title="Parliamone"
+                      >
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/card:translate-x-0.5" />
+                      </a>
+                    </div>
                     <CardDescription className="text-primary font-medium italic mt-2">{service.tagline}</CardDescription>
                   </CardHeader>
-                  <CardContent className="flex flex-col h-full">
+                  <CardContent>
                     <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                    <ul className="space-y-3 flex-1">
+                    <ul className="space-y-3">
                       {service.items.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
                           <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
