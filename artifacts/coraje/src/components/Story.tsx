@@ -34,7 +34,7 @@ export function Story() {
             {/* Intro */}
             <div className="space-y-3 text-base md:text-lg text-muted-foreground font-light leading-relaxed">
               <p className="text-foreground font-medium flex items-center gap-2 flex-wrap">
-                CORAJE (si legge <em>co-ra-he</em>, sì, proprio in spagnolo)
+                CORAJE (si legge <em>co-ra-he</em> sì, proprio in spagnolo)
                 <button
                   onClick={pronounceCoraje}
                   title="Ascolta la pronuncia in spagnolo"
