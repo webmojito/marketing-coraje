@@ -40,7 +40,7 @@ export function Story() {
               </p>
               <p className="font-medium text-foreground">È una storia.</p>
               <p>
-                In spagnolo significa coraggio. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
+                In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
               </p>
               <p className="font-semibold text-foreground">CORAJE è:</p>
               <ul className="space-y-3 pl-4">
