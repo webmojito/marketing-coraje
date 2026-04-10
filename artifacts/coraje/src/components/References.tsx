@@ -1,29 +1,33 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Monitor, ShieldCheck, Megaphone, TrendingUp, type LucideIcon } from "lucide-react";
 
-const references = [
+const references: { id: number; role: string; sector: string; text: string; icon: LucideIcon }[] = [
   {
     id: 1,
     role: "Senior Digital Marketing",
     sector: "Settore IT",
+    icon: Monitor,
     text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare in una collega: entusiasmo, creatività e una forte concretezza negli obiettivi. Nel campo del digital marketing, Jessica è un vero punto di riferimento: esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco. È la classica persona che non si ferma mai davanti a una sfida, ma la affronta con sorriso, curiosità e grinta contagiosa.",
   },
   {
     id: 2,
     role: "Product Manager",
     sector: "Settore Cybersecurity",
+    icon: ShieldCheck,
     text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi riesce sempre a trovare il punto centrale: il valore reale di un prodotto, il messaggio giusto e la strategia Go-To-Market che lo porta davvero al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio.",
   },
   {
     id: 3,
     role: "Marketing & Communication Manager",
     sector: "Marketing Agency",
+    icon: Megaphone,
     text: "Jessica è una giovane professionista che farà molta strada. Determinata, precisa e proattiva, durante il tempo in cui abbiamo lavorato insieme ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e capacità di analisi. Nonostante la giovane età, Jessica possiede una maturità professionale che trascende i suoi anni. Ha gestito progetti di marketing complessi con una padronanza che di solito si osserva in professionisti senior. Oltre alle competenze tecniche, Jessica si è dimostrata una collega allegra e stimolante, sempre pronta a offrire nuove idee e a motivare il team. La sua energia positiva e il suo impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
   },
   {
     id: 4,
     role: "Marketing & Sales Manager",
     sector: "Settore Finance",
+    icon: TrendingUp,
     text: "Ho avuto il piacere di lavorare con Jessica su diversi progetti digitali, e posso dire senza esitazione che è la collega ideale. Ho sempre apprezzato la sua capacità di sviluppare strategie efficaci e ben strutturate. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. È una professionista precisa, autonoma e con un'ottima comprensione del mercato. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la sua creatività e la capacità di dare un'identità riconoscibile ai progetti. Il suo stile — coerente e distintivo — diventa un vero e proprio marchio visivo e comunicativo, in grado di rafforzare il posizionamento del brand. Una risorsa preziosa in qualsiasi team di digital marketing.",
   },
 ];
@@ -54,6 +58,7 @@ export function References() {
   }, [paused, next]);
 
   const ref = references[current];
+  const SectorIcon = ref.icon;
 
   return (
     <section id="references" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
@@ -92,9 +97,9 @@ export function References() {
             </p>
 
             <div className="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-border">
-              <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 24 24" fill="white" className="w-4 h-4"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center shrink-0 shadow-sm">
+                  <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
                 </div>
                 <div>
                   <p className="font-semibold text-foreground text-sm">{ref.role}</p>
