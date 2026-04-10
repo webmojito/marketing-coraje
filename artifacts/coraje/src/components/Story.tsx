@@ -82,20 +82,15 @@ export function Story() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
           {/* Co·ra card */}
-          <div
-            className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
-            style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,0,122,0.18)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}
-          >
+          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300">
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Co·ra</span>
-              <p className="text-white font-semibold mb-2">La radice di <em>corazón</em></p>
-              <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
+              <p className="text-foreground font-semibold mb-2">La radice di <em>corazón</em></p>
+              <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
               <button
-                onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); }}
-                className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
                 style={{ color: '#FF007A' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
@@ -104,8 +99,8 @@ export function Story() {
                 {!spainOpen && 'Scopri una curiosità'}
               </button>
               {spainOpen && (
-                <div className="mt-4 pt-4 border-t text-sm text-gray-400 leading-relaxed space-y-1" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
-                  <p className="text-white font-medium text-xs">E sì, anche un po' di Spagna.</p>
+                <div className="mt-4 pt-4 border-t text-sm text-muted-foreground leading-relaxed space-y-1" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
+                  <p className="text-foreground font-medium text-xs">E sì, anche un po' di Spagna.</p>
                   <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
                 </div>
               )}
@@ -113,20 +108,15 @@ export function Story() {
           </div>
 
           {/* JE card */}
-          <div
-            className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
-            style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,0,122,0.18)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}
-          >
+          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300">
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>JE</span>
-              <p className="text-white font-semibold mb-2">Ed è anche "Je": Jessica.</p>
-              <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
+              <p className="text-foreground font-semibold mb-2">Ed è anche "Je": Jessica.</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
-                onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); }}
-                className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
                 style={{ color: '#FF007A' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
@@ -139,14 +129,14 @@ export function Story() {
                   <div className="flex items-center gap-3">
                     <img src="/jessica.png" alt="Jessica Roccia" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
                     <div>
-                      <p className="text-white font-bold text-sm">Jessica Roccia</p>
+                      <p className="text-foreground font-bold text-sm">Jessica Roccia</p>
                       <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
                     </div>
                   </div>
-                  <div className="space-y-2 text-gray-400 text-sm leading-relaxed">
-                    <p>Nella vita ho sempre avuto un problema: <strong className="text-white font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
+                  <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
+                    <p>Nella vita ho sempre avuto un problema: <strong className="text-foreground font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
                     <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
-                    <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-white font-semibold">una questione di sopravvivenza.</strong></p>
+                    <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-foreground font-semibold">una questione di sopravvivenza.</strong></p>
                   </div>
                 </div>
               )}
