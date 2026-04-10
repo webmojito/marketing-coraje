@@ -48,6 +48,7 @@ export function Story() {
                   <p>
                     Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
                   </p>
+                  <p className="text-white font-medium">E sì.</p>
                   <p>
                     Ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
                   </p>
@@ -62,6 +63,26 @@ export function Story() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            <div className="bg-muted/40 border border-border rounded-2xl p-7 space-y-4">
+              <h3 className="text-foreground font-bold text-xl" data-testid="story-whatido-title">Cosa faccio oggi</h3>
+              <p className="text-muted-foreground font-light leading-relaxed">
+                Oggi aiuto aziende a fare una cosa semplice da dire ma difficile da fare:
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-3 text-foreground font-medium">
+                  <span className="text-primary text-lg shrink-0">→</span>
+                  <span>smettere di "fare marketing"</span>
+                </li>
+                <li className="flex items-start gap-3 text-foreground font-medium">
+                  <span className="text-primary text-lg shrink-0">→</span>
+                  <span>e iniziare a generare opportunità vere</span>
+                </li>
+              </ul>
+              <p className="text-muted-foreground font-light leading-relaxed">
+                Lavoro con aziende che hanno un obiettivo chiaro: crescere. E che sanno che, per farlo, serve una cosa spesso sottovalutata: il coraggio (sì, il famoso <em className="text-primary font-medium not-italic">coraje</em>) di cambiare approccio.
+              </p>
             </div>
 
             <div className="pl-6 border-l-4 border-primary">
