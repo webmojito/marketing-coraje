@@ -380,7 +380,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
               className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
               style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
             >
-              Parliamo di strategia per ottenere lead
+              Vuoi ottenere più risultati?
               <ArrowRight className="w-5 h-5" />
             </a>
           </div>
