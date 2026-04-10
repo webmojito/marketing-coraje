@@ -144,12 +144,9 @@ export function Story() {
         </div>
 
         {/* Closing statement */}
-        <div className="flex items-center gap-4 mb-16 md:mb-24">
-          <div className="w-0.5 h-10 rounded-full shrink-0" style={{ background: 'linear-gradient(180deg, #FF007A, #FF5E00)' }} />
-          <p className="text-muted-foreground text-base md:text-lg font-light italic leading-relaxed">
-            Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
-          </p>
-        </div>
+        <p className="text-muted-foreground text-base md:text-lg font-light italic leading-relaxed text-center mb-16 md:mb-24">
+          Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
+        </p>
 
         {/* Cosa faccio oggi */}
         <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
