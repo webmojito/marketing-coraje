@@ -19,14 +19,16 @@ export function Hero() {
           <span className="gradient-text">per aziende che hanno il coraggio</span> di crescere.
         </h1>
         
-        <Button 
-          size="lg" 
-          onClick={scrollToContact}
-          className="bg-white text-[#2d3748] hover:bg-gray-100 rounded-full px-8 py-6 text-lg font-bold shadow-[0_0_40px_rgba(255,0,122,0.3)] hover:shadow-[0_0_60px_rgba(255,0,122,0.5)] transition-all"
-          data-testid="hero-cta"
-        >
-          Parliamo di Strategia
-        </Button>
+        <div className="mt-10">
+          <Button 
+            size="lg" 
+            onClick={scrollToContact}
+            className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-lg font-bold shadow-[0_0_40px_rgba(255,0,122,0.4)] hover:shadow-[0_0_60px_rgba(255,0,122,0.6)] transition-all"
+            data-testid="hero-cta"
+          >
+            Parliamo di Strategia
+          </Button>
+        </div>
       </div>
     </section>
   );

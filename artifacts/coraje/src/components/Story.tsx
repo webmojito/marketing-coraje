@@ -29,7 +29,7 @@ export function Story() {
                 </li>
                 <li className="flex gap-3">
                   <span className="text-primary font-bold shrink-0">Je</span>
-                  <span>→ ed è anche "Je": Jessica. E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</span>
+                  <span>→ ed è anche "Je": Jessica.<br />E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</span>
                 </li>
               </ul>
               <p className="pl-6 border-l-4 border-primary text-foreground font-medium italic">
@@ -47,9 +47,8 @@ export function Story() {
                 <p>
                   Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
                 </p>
-                <p className="text-white font-medium">E sì.</p>
                 <p>
-                  Ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
+                  <span className="text-white font-medium">E sì.</span> Ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
                 </p>
                 <p>
                   Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma una questione di sopravvivenza.
