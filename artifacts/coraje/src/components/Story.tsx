@@ -49,16 +49,10 @@ export function Story() {
           <p className="text-muted-foreground font-light leading-relaxed">
             In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
           </p>
-          <div className="flex items-center justify-center gap-3 pt-1">
-            <div className="w-0.5 h-8 rounded-full shrink-0" style={{ background: 'linear-gradient(180deg, #FF007A, #FF5E00)' }} />
-            <p className="text-muted-foreground text-sm md:text-base font-light italic leading-relaxed text-left">
-              Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
-            </p>
-          </div>
         </div>
 
         {/* Co·ra + JE cards — side by side */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
 
           {/* Co·ra card */}
           <div
@@ -132,6 +126,14 @@ export function Story() {
             </div>
           </div>
 
+        </div>
+
+        {/* Closing statement */}
+        <div className="flex items-center gap-4 mb-16 md:mb-24">
+          <div className="w-0.5 h-10 rounded-full shrink-0" style={{ background: 'linear-gradient(180deg, #FF007A, #FF5E00)' }} />
+          <p className="text-muted-foreground text-base md:text-lg font-light italic leading-relaxed">
+            Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
+          </p>
         </div>
 
         {/* Cosa faccio oggi */}
