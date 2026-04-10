@@ -32,7 +32,7 @@ export function Story() {
                   <span>→ ed è anche "Je": Jessica.</span>
                 </li>
               </ul>
-              <p className="text-muted-foreground text-sm italic pl-4">E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
+              <p className="text-muted-foreground italic pl-4">E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
               <p className="pl-6 border-l-4 border-primary text-foreground font-medium italic">
                 "CORAJE non è un acronimo. Sono io, ma soprattutto è ciò che porto nei progetti che costruisco."
               </p>
