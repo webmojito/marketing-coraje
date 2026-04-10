@@ -126,15 +126,6 @@ export function Services() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-6 pt-4 border-t border-border">
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-3 transition-all duration-200 group"
-                      >
-                        Parliamone
-                        <ArrowRight className="w-4 h-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
-                      </a>
-                    </div>
                   </CardContent>
                 </Card>
               ))}
