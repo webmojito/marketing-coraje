@@ -90,6 +90,24 @@ export function Story() {
           </div>
         </div>
 
+        {/* Stats row */}
+        <div className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { value: "50+", label: "Campagne gestite" },
+            { value: "5+",  label: "Anni nel B2B" },
+            { value: "3",   label: "Settori chiave" },
+            { value: "€2M+",label: "Revenue generato" },
+          ].map((stat, i) => (
+            <div key={i} className="relative rounded-2xl overflow-hidden group" style={{ background: 'rgba(45,55,72,0.5)', border: '1px solid rgba(255,255,255,0.07)' }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-[#FF007A]/5 to-[#9D00FF]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="relative p-5 text-center">
+                <p className="text-3xl md:text-4xl font-black gradient-text mb-1">{stat.value}</p>
+                <p className="text-muted-foreground text-xs md:text-sm font-light">{stat.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Cosa faccio oggi */}
         <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2d3748] via-[#2d3748] to-[#1a1f2e]" />
