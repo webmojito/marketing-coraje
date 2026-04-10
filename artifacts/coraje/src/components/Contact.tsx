@@ -41,7 +41,7 @@ export function Contact() {
                   className="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover object-top ring-2 ring-primary/40 shrink-0"
                 />
                 <div>
-                  <p className="font-bold text-foreground text-sm">Jessica Roccia</p>
+                  <p className="font-bold text-foreground text-sm"><em>Jessica</em> Roccia</p>
                   <p className="text-xs font-medium gradient-text leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
                 </div>
               </div>

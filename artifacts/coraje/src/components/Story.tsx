@@ -112,7 +112,7 @@ export function Story() {
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>JE</span>
-              <p className="text-foreground font-semibold mb-2">Ed è anche "Je": Jessica.</p>
+              <p className="text-foreground font-semibold mb-2">Ed è anche "Je": <em>Jessica</em>.</p>
               <p className="text-muted-foreground text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
                 onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
@@ -129,7 +129,7 @@ export function Story() {
                   <div className="flex items-center gap-3">
                     <img src="/jessica.png" alt="Jessica Roccia" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
                     <div>
-                      <p className="text-foreground font-bold text-sm">Jessica Roccia</p>
+                      <p className="text-foreground font-bold text-sm"><em>Jessica</em> Roccia</p>
                       <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
                     </div>
                   </div>
