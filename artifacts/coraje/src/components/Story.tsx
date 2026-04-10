@@ -59,26 +59,6 @@ export function Story() {
               </p>
             </div>
 
-            {/* Stats boxes */}
-            <div className="grid grid-cols-2 gap-2 pt-2">
-              {[
-                { value: '6+', label: 'anni nel marketing', color: '#FF007A' },
-                { value: 'B2B', label: 'focus primario', color: '#00C2CB' },
-                { value: 'Lead Gen', label: 'specializzazione', color: '#9D00FF' },
-                { value: 'EU', label: 'contesti multinazionali', color: '#FF5E00' },
-              ].map(({ value, label, color }) => (
-                <div
-                  key={value}
-                  className="rounded-xl p-3 flex flex-col gap-1 transition-all duration-300"
-                  style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,255,255,0.07)' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.border = `1px solid ${color}55`; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.07)'; }}
-                >
-                  <p className="text-lg font-black leading-none" style={{ color }}>{value}</p>
-                  <p className="text-gray-400 text-xs leading-snug">{label}</p>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right: Co·ra + JE cards stacked */}
