@@ -31,12 +31,12 @@ export function Story() {
           className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full"
         >
           <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
-          <div className="p-6">
+          <div className="p-6 text-center">
             <p className="text-foreground font-semibold mb-1">Un nome spagnolo, un cuore italiano.</p>
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">La convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.</p>
             <button
               onClick={() => setPronunciaOpen(o => !o)}
-              className="flex items-center gap-1.5 text-xs font-semibold transition-all"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
               style={{ color: '#FF007A' }}
             >
               <svg
@@ -48,14 +48,14 @@ export function Story() {
               {!pronunciaOpen && 'Scopri come si pronuncia'}
             </button>
             {pronunciaOpen && (
-              <div className="mt-4 pt-4 border-t space-y-3" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
+              <div className="mt-4 pt-4 border-t space-y-3 text-center" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
                 <p
                   className="text-4xl md:text-5xl font-black tracking-tight leading-none"
                   style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
                 >
                   CORAJE
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center gap-2">
                   <span className="text-muted-foreground text-xs font-mono tracking-widest">/ ko · ˈra · xe /</span>
                   <button
                     onClick={pronounceCoraje}
