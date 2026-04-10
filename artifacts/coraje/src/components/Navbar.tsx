@@ -107,8 +107,16 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             {/* Perché CoraJE? */}
             <button
               onClick={() => scrollTo('story')}
-              className={`text-sm px-3 py-2 rounded-lg transition-colors font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
+              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'story' ? '#FF007A' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.color = '#FF007A';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.08)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'story' ? '#FF007A' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)';
+                (e.currentTarget as HTMLElement).style.background = '';
+              }}
               data-testid="nav-link-story"
             >
               Perché CoraJE?
