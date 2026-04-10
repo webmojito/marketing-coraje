@@ -208,7 +208,7 @@ export function Hero() {
         {/* Badge typewriter */}
         <div style={{ transform:'translateZ(10px)', marginBottom:'clamp(1rem, 3vw, 2.5rem)' }}>
           <span className="inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
-            style={{ background:'rgba(157,0,255,0.07)', backdropFilter:'blur(8px)', color:'rgba(255,255,255,0.80)' }}>
+            style={{ color:'rgba(255,255,255,0.80)' }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="#9D00FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0 hero-arrow">
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
               <polyline points="16 7 22 7 22 13" />
