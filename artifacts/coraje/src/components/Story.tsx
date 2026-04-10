@@ -96,13 +96,8 @@ export function Story() {
             </div>
 
             {/* Spain note */}
-            <p className="text-muted-foreground text-sm italic font-light leading-relaxed">
-              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
-            </p>
-
-            {/* Quote */}
             <blockquote className="border-l-2 border-primary pl-4 text-muted-foreground font-medium italic text-sm md:text-base leading-relaxed">
-              "CORAJE non è un acronimo. Sono io, ma soprattutto è ciò che porto nei progetti che costruisco."
+              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
             </blockquote>
           </div>
 
