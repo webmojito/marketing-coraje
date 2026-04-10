@@ -92,6 +92,46 @@ export function Story() {
             </div>
           </div>
         </div>
+
+        <div className="mt-20 grid md:grid-cols-2 gap-8">
+          <div className="bg-[#2d3748] rounded-3xl p-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-10 blur-[50px] rounded-full translate-x-1/3 -translate-y-1/3" />
+            <h3 className="text-white text-xl font-bold mb-4" data-testid="story-sense-title">Il senso di CORAJE</h3>
+            <p className="text-gray-300 font-light leading-relaxed mb-4">
+              CORAJE è il mio modo di lavorare. Un mix di strategia, concretezza e intuito umano.
+            </p>
+            <p className="text-gray-300 font-light leading-relaxed mb-6">
+              Con un'idea molto chiara in testa: nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
+            </p>
+            <p className="text-white font-medium mb-4">Ma soprattutto è una promessa:</p>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3 text-gray-300">
+                <span className="text-[#FF007A] text-lg shrink-0">→</span>
+                <span>lavorare con aziende che non vogliono solo "esserci", ma evolvere</span>
+              </li>
+              <li className="flex items-start gap-3 text-gray-300">
+                <span className="text-[#FF007A] text-lg shrink-0">→</span>
+                <span>costruire strategie per chi ha il coraggio nel DNA</span>
+              </li>
+              <li className="flex items-start gap-3 text-gray-300">
+                <span className="text-[#FF007A] text-lg shrink-0">→</span>
+                <span>trasformare il marketing in una leva reale di crescita</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-3xl p-8 border border-border bg-muted/30 flex flex-col justify-between">
+            <div>
+              <h3 className="text-foreground text-xl font-bold mb-4" data-testid="story-why-title">Perché esistiamo</h3>
+              <div className="space-y-3 text-muted-foreground font-light leading-relaxed">
+                <p>Perché oggi non basta più comunicare.</p>
+                <p className="text-foreground font-semibold text-lg">Serve scegliere.</p>
+                <p>E chi sceglie di crescere davvero, prima o poi, incontra il coraggio.</p>
+              </div>
+            </div>
+            <p className="mt-8 text-2xl font-bold gradient-text">CORAJE nasce lì.</p>
+          </div>
+        </div>
       </div>
     </section>
   );
