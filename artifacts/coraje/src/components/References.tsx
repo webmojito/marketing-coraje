@@ -20,6 +20,12 @@ const references = [
     sector: "Marketing Agency",
     text: "Jessica è una giovane professionista che farà molta strada. Determinata, precisa e proattiva, durante il tempo in cui abbiamo lavorato insieme ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e capacità di analisi. Nonostante la giovane età, Jessica possiede una maturità professionale che trascende i suoi anni. Ha gestito progetti di marketing complessi con una padronanza che di solito si osserva in professionisti senior. Oltre alle competenze tecniche, Jessica si è dimostrata una collega allegra e stimolante, sempre pronta a offrire nuove idee e a motivare il team. La sua energia positiva e il suo impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
   },
+  {
+    id: 4,
+    role: "Marketing & Sales Manager",
+    sector: "Settore Finance",
+    text: "Ho avuto il piacere di lavorare con Jessica su diversi progetti digitali, e posso dire senza esitazione che è la collega ideale. Ho sempre apprezzato la sua capacità di sviluppare strategie efficaci e ben strutturate. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. È una professionista precisa, autonoma e con un'ottima comprensione del mercato. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la sua creatività e la capacità di dare un'identità riconoscibile ai progetti. Il suo stile — coerente e distintivo — diventa un vero e proprio marchio visivo e comunicativo, in grado di rafforzare il posizionamento del brand. Una risorsa preziosa in qualsiasi team di digital marketing.",
+  },
 ];
 
 const LinkedInIcon = () => (
