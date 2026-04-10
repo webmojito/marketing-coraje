@@ -10,65 +10,18 @@ export function Contact() {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
 
           {/* Left column */}
-          <div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 text-foreground tracking-tight" data-testid="contact-title">
-              Hai il coraggio di crescere? <br />
-              <span className="gradient-text">Parliamone.</span>
-            </h2>
-            <p className="text-base md:text-lg text-muted-foreground max-w-md leading-relaxed">
-              Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo insieme il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
-            </p>
-          </div>
-
-          {/* Right column - form + chiacchiere */}
-          <div className="flex flex-col gap-5 md:gap-6">
-            <div
-              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300"
-              style={{ borderColor: 'hsl(var(--border))' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <form className="space-y-4 md:space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
-                {/* Nome + Cognome: 1 col on mobile, 2 col on sm+ */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="nome">Nome</Label>
-                    <Input id="nome" placeholder="Mario" className="bg-background" data-testid="input-nome" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="cognome">Cognome</Label>
-                    <Input id="cognome" placeholder="Rossi" className="bg-background" data-testid="input-cognome" />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="azienda">Azienda</Label>
-                  <Input id="azienda" placeholder="Acme Srl" className="bg-background" data-testid="input-azienda" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Professionale</Label>
-                  <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
-                  <Textarea
-                    id="messaggio"
-                    placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
-                    className="min-h-[110px] md:min-h-[120px] bg-background"
-                  />
-                </div>
-                <Button type="submit" className="w-full border-2 font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.10)' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.10)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }} data-testid="contact-submit">
-                  Invia Richiesta
-                </Button>
-              </form>
+          <div className="flex flex-col gap-6 md:gap-8">
+            <div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 text-foreground tracking-tight" data-testid="contact-title">
+                Hai il coraggio di crescere? <br />
+                <span className="gradient-text">Parliamone.</span>
+              </h2>
+              <p className="text-base md:text-lg text-muted-foreground max-w-md leading-relaxed">
+                Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo insieme il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
+              </p>
             </div>
 
-            {/* Chiacchiere block */}
+            {/* Chiacchiere block — spostato sotto il testo */}
             <div
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300"
               style={{ borderColor: 'hsl(var(--border))' }}
@@ -120,6 +73,55 @@ export function Contact() {
                   Chiamami
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Right column - solo form */}
+          <div className="flex flex-col gap-5 md:gap-6">
+            <div
+              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
+              <form className="space-y-4 md:space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
+                {/* Nome + Cognome: 1 col on mobile, 2 col on sm+ */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="nome">Nome</Label>
+                    <Input id="nome" placeholder="Mario" className="bg-background" data-testid="input-nome" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cognome">Cognome</Label>
+                    <Input id="cognome" placeholder="Rossi" className="bg-background" data-testid="input-cognome" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="azienda">Azienda</Label>
+                  <Input id="azienda" placeholder="Acme Srl" className="bg-background" data-testid="input-azienda" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email Professionale</Label>
+                  <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
+                  <Textarea
+                    id="messaggio"
+                    placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
+                    className="min-h-[110px] md:min-h-[120px] bg-background"
+                  />
+                </div>
+                <Button type="submit" className="w-full border-2 font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.10)' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.10)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }} data-testid="contact-submit">
+                  Invia Richiesta
+                </Button>
+              </form>
             </div>
           </div>
 
