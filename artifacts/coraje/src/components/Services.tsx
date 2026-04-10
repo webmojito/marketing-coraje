@@ -323,6 +323,19 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 </div>
               ))}
             </div>
+
+            {/* CTA */}
+            <div className="mt-6 text-center">
+              <a
+                href="#contact"
+                onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+                className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                style={{ background: c.hex, boxShadow: `0 4px 24px ${c.shadow}` }}
+              >
+                Richiedi la tua preview gratuita
+                <ArrowRight className="w-5 h-5" />
+              </a>
+            </div>
           </div>
         )}
 
