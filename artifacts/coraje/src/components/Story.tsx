@@ -184,7 +184,7 @@ export function Story() {
                 E chi sceglie di crescere davvero, prima o poi, incontra il coraggio.
               </p>
             </div>
-            <p className="text-2xl md:text-5xl font-black gradient-text tracking-tight">CORAJE nasce lì.</p>
+
           </div>
         </div>
 
