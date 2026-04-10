@@ -93,7 +93,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
         style={{ width: `${scrollProgress}%`, background: 'linear-gradient(90deg, #FF007A, #9D00FF)' }}
       />
 
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-md' : 'bg-transparent'}`}>
         <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
 
           {/* Logo */}
@@ -107,7 +107,8 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             {/* Perché CoraJE? */}
             <button
               onClick={() => scrollTo('story')}
-              className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === 'story' ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
+              className={`text-sm px-3 py-2 rounded-lg transition-colors font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
+              style={{ color: activeSection === 'story' ? '#FF007A' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)' }}
               data-testid="nav-link-story"
             >
               Perché CoraJE?
@@ -171,13 +172,13 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             <button
               onClick={() => scrollTo('case-study')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'case-study' ? '#FF5E00' : '' }}
+              style={{ color: activeSection === 'case-study' ? '#FF5E00' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)' }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.color = '#FF5E00';
                 (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.08)';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : '';
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)';
                 (e.currentTarget as HTMLElement).style.background = '';
               }}
               data-testid="nav-link-case-study"
@@ -189,13 +190,13 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             <button
               onClick={() => scrollTo('cases')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'cases' ? '#0A66C2' : '' }}
+              style={{ color: activeSection === 'cases' ? '#0A66C2' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)' }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.color = '#0A66C2';
                 (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.08)';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : '';
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)';
                 (e.currentTarget as HTMLElement).style.background = '';
               }}
               data-testid="nav-link-cases"
@@ -220,7 +221,8 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Hamburger (mobile) */}
           <button
-            className="md:hidden p-2 rounded-lg text-foreground hover:text-primary transition-colors"
+            className="md:hidden p-2 rounded-lg transition-colors hover:text-primary"
+            style={{ color: isScrolled ? '#2d3748' : '#fff' }}
             onClick={() => setMobileOpen(v => !v)}
             aria-label="Menu"
           >
