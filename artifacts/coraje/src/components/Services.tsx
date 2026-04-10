@@ -211,6 +211,41 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           </div>
         </div>
 
+        {/* B2B intro banner */}
+        {serviceMode === 'b2b' && (
+          <div
+            className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border"
+            style={{ borderColor: c.border, background: c.light }}
+          >
+            <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <p className="font-semibold uppercase tracking-widest text-xs mb-2" style={{ color: c.text }}>
+                  Il metodo CoraJE
+                </p>
+                <h3 className="text-foreground text-2xl md:text-3xl font-bold mb-2 leading-snug">
+                  Niente campagne spot.<br className="hidden md:block" /> Solo risultati che restano.
+                </h3>
+                <p className="text-muted-foreground text-base max-w-xl">
+                  Per aziende B2B che vogliono crescere davvero: costruiamo{" "}
+                  <strong className="text-foreground">strategie su misura orientate ai lead qualificati</strong>, con metriche chiare e nessuno spreco di budget.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                {["Lead Qualificati", "ROI Misurabile", "Zero Sprechi"].map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border"
+                    style={{ color: c.text, background: 'white', borderColor: c.border }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.hex }} />
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* B2C intro banner */}
         {serviceMode === 'b2c' && (
           <div
