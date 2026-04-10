@@ -27,7 +27,7 @@ export function Story() {
         </p>
 
         {/* Two column: name meaning + Jessica card */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16 md:mb-24">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-16 md:mb-24">
 
           {/* Left: name breakdown */}
           <div className="space-y-5">
