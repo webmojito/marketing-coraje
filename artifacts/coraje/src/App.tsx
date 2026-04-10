@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Story } from './components/Story';
@@ -5,13 +6,80 @@ import { Services } from './components/Services';
 import { CaseStudies } from './components/CaseStudies';
 import { References } from './components/References';
 import { Contact } from './components/Contact';
+import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 function App() {
+
+  /* ── Scroll-reveal IntersectionObserver ── */
+  useEffect(() => {
+    const SELECTORS = [
+      'section h2',
+      'section h3',
+      'section > div > p.uppercase, section p[class*="tracking-widest"]',
+      '[data-testid$="-title"]',
+      '[data-testid^="service-card"]',
+      '[data-testid^="reference-card"]',
+      '[data-testid^="case-card"]',
+      '.rounded-3xl.bg-card',
+      '.rounded-2xl.border.border-border',
+      'section .grid > div',
+    ];
+
+    const elements: Element[] = [];
+    SELECTORS.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        if (!el.closest('#home') && !el.classList.contains('sr')) {
+          el.classList.add('sr');
+          const delays = ['sr-delay-1','sr-delay-2','sr-delay-3','sr-delay-4','sr-delay-5'];
+          el.classList.add(delays[i % delays.length]);
+          elements.push(el);
+        }
+      });
+    });
+
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('sr-visible');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    elements.forEach(el => io.observe(el));
+
+    /* ── Card tilt-on-hover (mouse tracking per card) ── */
+    const cards = document.querySelectorAll('[data-testid^="service-card"], [data-testid^="case-card"]');
+    cards.forEach(card => {
+      const el = card as HTMLElement;
+      const onEnter = (e: MouseEvent) => {
+        const rect = el.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) / rect.width  - 0.5;
+        const cy = (e.clientY - rect.top)  / rect.height - 0.5;
+        el.style.transform = `translateY(-6px) rotateX(${-cy * 8}deg) rotateY(${cx * 8}deg) scale(1.015)`;
+        el.style.transition = 'transform 0.15s ease';
+        el.style.boxShadow  = '0 24px 60px rgba(255,0,122,0.14)';
+      };
+      const onLeave = () => {
+        el.style.transform  = '';
+        el.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+        el.style.boxShadow  = '';
+      };
+      el.addEventListener('mousemove', onEnter as EventListener);
+      el.addEventListener('mouseleave', onLeave);
+    });
+
+    return () => io.disconnect();
+  }, []);
+
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary">
+        <CursorGlow />
         <Navbar />
         <main>
           <Hero />
@@ -21,7 +89,7 @@ function App() {
           <References />
           <Contact />
         </main>
-        
+
         <footer className="bg-[#2d3748] text-gray-400 py-12 border-t border-white/10">
           <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-2">
