@@ -78,6 +78,21 @@ export function Story() {
           </div>
         </div>
 
+        {/* Gradient arrow */}
+        <div className="flex justify-center mb-6 -mt-2">
+          <svg viewBox="0 0 24 32" fill="none" className="w-6 h-8">
+            <defs>
+              <linearGradient id="downArrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FF007A" />
+                <stop offset="50%" stopColor="#FF5E00" />
+                <stop offset="100%" stopColor="#9D00FF" />
+              </linearGradient>
+            </defs>
+            <line x1="12" y1="0" x2="12" y2="24" stroke="url(#downArrowGrad)" strokeWidth="2" strokeLinecap="round"/>
+            <polyline points="5,18 12,26 19,18" stroke="url(#downArrowGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+          </svg>
+        </div>
+
         {/* Co·ra + JE cards — side by side */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
