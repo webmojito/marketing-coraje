@@ -171,41 +171,34 @@ export function Story() {
         </div>
 
         {/* Cosa faccio oggi */}
-        <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2d3748] via-[#2d3748] to-[#1a1f2e]" />
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF007A] blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
-          </div>
-          <div className="relative p-6 md:p-14">
+        <div className="mt-12 md:mt-24" data-testid="story-whatido-title">
             <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
-            <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
+            <h3 className="text-foreground text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
               Cosa faccio oggi
             </h3>
-            <p className="text-gray-300 text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
+            <p className="text-muted-foreground text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
               Aiuto aziende a fare una cosa semplice da dire, ma difficile da fare:
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-8 md:mb-10">
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)]">
+              <div className="border border-border rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)]">
                 <span className="text-2xl md:text-3xl font-black text-[#FF007A] leading-none shrink-0">01</span>
                 <div>
-                  <p className="text-white font-semibold text-base md:text-lg mb-1">Smettere di "fare marketing"</p>
-                  <p className="text-gray-400 font-light text-sm">Basta attività senza strategia. Basta visibilità senza conversioni.</p>
+                  <p className="text-foreground font-semibold text-base md:text-lg mb-1">Smettere di "fare marketing"</p>
+                  <p className="text-muted-foreground font-light text-sm">Basta attività senza strategia. Basta visibilità senza conversioni.</p>
                 </div>
               </div>
-              <div className="bg-white/5 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300" style={{ border: '1px solid rgba(157,0,255,0.35)', boxShadow: '0 0 0 0 transparent' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.7)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 30px rgba(157,0,255,0.12)'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 0 transparent'; }}>
+              <div className="border border-border rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-[#9D00FF]/50 hover:shadow-[0_0_30px_rgba(157,0,255,0.08)]">
                 <span className="text-2xl md:text-3xl font-black text-[#9D00FF] leading-none shrink-0">02</span>
                 <div>
-                  <p className="text-white font-semibold text-base md:text-lg mb-1">Iniziare a generare opportunità vere</p>
-                  <p className="text-gray-400 font-light text-sm">Lead reali, pipeline attiva, risultati misurabili.</p>
+                  <p className="text-foreground font-semibold text-base md:text-lg mb-1">Iniziare a generare opportunità vere</p>
+                  <p className="text-muted-foreground font-light text-sm">Lead reali, pipeline attiva, risultati misurabili.</p>
                 </div>
               </div>
             </div>
-            <p className="text-gray-300 font-light text-sm md:text-base max-w-2xl leading-relaxed">
+            <p className="text-muted-foreground font-light text-sm md:text-base max-w-2xl leading-relaxed">
               Lavoro con aziende che hanno un obiettivo chiaro: crescere. E che sanno che, per farlo, serve una cosa spesso sottovalutata: il coraggio (sì, il famoso{" "}
               <span className="text-[#FF007A] font-semibold italic">coraje</span>) di cambiare approccio.
             </p>
-          </div>
         </div>
 
         {/* Il senso di CORAJE */}
