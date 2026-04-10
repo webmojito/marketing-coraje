@@ -8,6 +8,12 @@ const references = [
     sector: "Settore IT",
     text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare in una collega: entusiasmo, creatività e una forte concretezza negli obiettivi. Nel campo del digital marketing, Jessica è un vero punto di riferimento: esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco. È la classica persona che non si ferma mai davanti a una sfida, ma la affronta con sorriso, curiosità e grinta contagiosa.",
   },
+  {
+    id: 2,
+    role: "Product Manager",
+    sector: "Settore Cybersecurity",
+    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi riesce sempre a trovare il punto centrale: il valore reale di un prodotto, il messaggio giusto e la strategia Go-To-Market che lo porta davvero al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio.",
+  },
 ];
 
 const LinkedInIcon = () => (
