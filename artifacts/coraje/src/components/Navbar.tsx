@@ -185,10 +185,19 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               Case Study
             </button>
 
-            {/* Referenze */}
+            {/* Referenze — hover LinkedIn blu */}
             <button
               onClick={() => scrollTo('cases')}
-              className={`text-sm px-3 py-2 rounded-lg transition-colors hover:text-primary hover:bg-primary/5 ${activeSection === 'cases' ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
+              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}
+              style={{ color: activeSection === 'cases' ? '#0A66C2' : '' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.color = '#0A66C2';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.08)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : '';
+                (e.currentTarget as HTMLElement).style.background = '';
+              }}
               data-testid="nav-link-cases"
             >
               Referenze
