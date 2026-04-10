@@ -1,3 +1,4 @@
+import { useState } from 'react';
 
 function pronounceCoraje() {
   if ('speechSynthesis' in window) {
@@ -10,6 +11,7 @@ function pronounceCoraje() {
 }
 
 export function Story() {
+  const [spainOpen, setSpainOpen] = useState(false);
   return (
     <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-16 md:py-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
@@ -53,55 +55,83 @@ export function Story() {
               </p>
             </div>
 
-            {/* Cards Co·ra + JE + Spain */}
-            {[
-              {
-                label: 'Co·ra',
-                labelIsEmoji: false,
-                title: <>La radice di <em>corazón</em></>,
-                body: 'Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.',
-              },
-              {
-                label: 'JE',
-                labelIsEmoji: false,
-                title: 'Ed è anche "Je": un po\' di "sano" egocentrismo.',
-                body: 'A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l\'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.',
-              },
-              {
-                label: '🇪🇸',
-                labelIsEmoji: true,
-                title: 'E sì, anche un po\' di Spagna.',
-                body: 'Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.',
-              },
-            ].map(({ label, labelIsEmoji, title, body }) => (
-              <div
-                key={label}
-                className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
-                  border: '1px solid rgba(255,0,122,0.18)',
-                  boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
-                }}
-              >
-                {/* Top accent bar */}
-                <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
-                <div className="flex items-start gap-4 p-5">
-                  <span className={`text-2xl font-black shrink-0 leading-none mt-0.5 ${labelIsEmoji ? '' : 'gradient-text'}`}>{label}</span>
-                  <div>
-                    <p className="text-white font-semibold mb-1 text-sm">{title}</p>
-                    <p className="text-gray-400 text-sm leading-relaxed">{body}</p>
-                  </div>
+            {/* Cards Co·ra + JE */}
+            {/* Co·ra card with Spain curiosity widget */}
+            <div
+              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
+              style={{
+                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+                border: '1px solid rgba(255,0,122,0.18)',
+                boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
+              }}
+            >
+              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+              <div className="flex items-start gap-4 p-5">
+                <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white font-semibold mb-1 text-sm">La radice di <em>corazón</em></p>
+                  <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
+                  {/* Curiosity widget */}
+                  <button
+                    onClick={() => setSpainOpen(o => !o)}
+                    className="mt-3 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                    style={{ color: '#FF007A' }}
+                  >
+                    <svg
+                      viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
+                      style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
+                    >
+                      <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
+                    </svg>
+                    {spainOpen ? 'Chiudi curiosità' : 'Scopri una curiosità'}
+                  </button>
+                  {spainOpen && (
+                    <div
+                      className="mt-3 pt-3 border-t text-sm text-gray-400 leading-relaxed space-y-1"
+                      style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}
+                    >
+                      <p className="text-white font-medium text-xs">E sì, anche un po' di Spagna.</p>
+                      <p>Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
+                    </div>
+                  )}
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* JE card */}
+            <div
+              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
+              style={{
+                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+                border: '1px solid rgba(255,0,122,0.18)',
+                boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
+              }}
+            >
+              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+              <div className="flex items-start gap-4 p-5">
+                <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
+                <div>
+                  <p className="text-white font-semibold mb-1 text-sm">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right: Jessica — open layout, no box */}
