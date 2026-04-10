@@ -92,7 +92,7 @@ export function Story() {
                     >
                       <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
                     </svg>
-                    {spainOpen ? 'Chiudi curiosità' : 'Scopri una curiosità'}
+                    {!spainOpen && 'Scopri una curiosità'}
                   </button>
                   {spainOpen && (
                     <div
@@ -142,7 +142,7 @@ export function Story() {
                     >
                       <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
                     </svg>
-                    {jessicaOpen ? 'Chiudi' : 'Scopri chi sono'}
+                    {!jessicaOpen && 'Scopri chi sono'}
                   </button>
                   {jessicaOpen && (
                     <div
