@@ -87,7 +87,7 @@ export function Story() {
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Co·ra</span>
               <p className="text-foreground font-semibold mb-2">La radice di <em>corazón</em></p>
-              <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore ( anche quando dici di no).</p>
               <button
                 onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
