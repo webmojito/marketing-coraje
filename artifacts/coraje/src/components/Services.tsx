@@ -231,14 +231,39 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                {["Lead Qualificati", "ROI Misurabile", "Approccio Concreto"].map((badge) => (
+                {[
+                  {
+                    label: "Lead Qualificati",
+                    icon: (
+                      <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    label: "ROI Misurabile",
+                    icon: (
+                      <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    label: "Approccio Concreto",
+                    icon: (
+                      <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" />
+                      </svg>
+                    ),
+                  },
+                ].map(({ label, icon }) => (
                   <span
-                    key={badge}
+                    key={label}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border bg-card"
                     style={{ color: c.text, borderColor: c.border }}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.hex }} />
-                    {badge}
+                    {icon}
+                    {label}
                   </span>
                 ))}
               </div>
