@@ -87,7 +87,8 @@ export function Contact() {
                 </a>
                 <a
                   href="tel:+393457020270"
-                  className="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-4 py-3 rounded-xl transition-colors text-sm shadow-[0_0_16px_rgba(255,0,122,0.3)] min-h-[44px]"
+                  className="flex-1 flex items-center justify-center gap-2 border-2 font-semibold px-4 py-3 rounded-xl transition-all duration-300 text-sm min-h-[44px] hover:scale-105"
+                  style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>

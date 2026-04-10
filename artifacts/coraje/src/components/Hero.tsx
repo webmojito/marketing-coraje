@@ -188,7 +188,8 @@ export function Hero() {
           <Button
             size="lg"
             onClick={scrollToContact}
-            className="hero-glow-btn bg-primary hover:bg-primary/90 text-white rounded-full px-7 md:px-8 py-5 md:py-6 text-base md:text-lg font-bold transition-colors"
+            className="hero-glow-btn rounded-full px-7 md:px-8 py-5 md:py-6 text-base md:text-lg font-bold transition-all duration-300 border-2 hover:scale-105"
+            style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
             data-testid="hero-cta"
           >
             Parliamo di Strategia

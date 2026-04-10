@@ -142,7 +142,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
           </div>
 
           <div className="hidden md:flex items-center">
-            <Button onClick={() => scrollTo('contact')} className="bg-primary hover:bg-primary/90 text-white rounded-full px-6" data-testid="nav-cta">
+            <Button onClick={() => scrollTo('contact')} className="rounded-full px-6 border-2 font-semibold transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }} data-testid="nav-cta">
               Parliamo di Strategia
             </Button>
           </div>
@@ -199,7 +199,8 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
           </nav>
           <Button
             onClick={() => scrollTo('contact')}
-            className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-6 text-lg font-bold mt-6"
+            className="w-full rounded-full py-6 text-lg font-bold mt-6 border-2 transition-all duration-300"
+            style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
           >
             Parliamo di Strategia
           </Button>
