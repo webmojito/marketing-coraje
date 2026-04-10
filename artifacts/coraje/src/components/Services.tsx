@@ -369,26 +369,6 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         {/* B2C process strip */}
         {serviceMode === 'b2c' && (
           <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
-            <p className="font-semibold uppercase tracking-widest text-xs mb-5 text-center" style={{ color: c.text }}>
-              Il processo in 4 passi
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { num: "01", title: "Contatto rapido",  desc: "Compila il form o scrivici su WhatsApp. Bastano poche info sulla tua attività." },
-                { num: "02", title: "Analisi & Design", desc: "Studiamo il tuo settore e i competitor per creare una struttura che converte." },
-                { num: "03", title: "Preview in 24h",   desc: "Ricevi un link per navigare la tua futura casa digitale. Senza impegno." },
-                { num: "04", title: "Messa online",     desc: "Se ti piace, lanciamo il sito. Altrimenti, nessun problema — amici come prima." },
-              ].map((step) => (
-                <div key={step.num} className="flex gap-3">
-                  <span className="text-2xl font-black shrink-0 leading-none" style={{ color: c.hex }}>{step.num}</span>
-                  <div>
-                    <p className="font-semibold text-foreground text-sm mb-1">{step.title}</p>
-                    <p className="text-muted-foreground text-xs leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
             {/* Settori */}
             <div className="mt-8">
               <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
