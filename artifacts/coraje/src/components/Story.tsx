@@ -16,6 +16,19 @@ export function Story() {
           Non è un acronimo.<br className="hidden md:block" />
           <span className="gradient-text">È una storia.</span>
         </h2>
+        {/* Arrow indicator */}
+        <div className="flex justify-center mb-6">
+          <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+            <defs>
+              <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FF007A" />
+                <stop offset="100%" stopColor="#9D00FF" />
+              </linearGradient>
+            </defs>
+            <path d="M12 5v14M5 12l7 7 7-7" stroke="url(#arrowGrad)" />
+          </svg>
+        </div>
+
         {/* Co·ra + JE cards — side by side */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
