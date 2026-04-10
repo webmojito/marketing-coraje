@@ -370,6 +370,21 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           </div>
         )}
 
+        {/* B2B CTA */}
+        {serviceMode === 'b2b' && (
+          <div className="mt-6 text-center">
+            <a
+              href="#contact"
+              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+              className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+              style={{ background: c.hex, boxShadow: `0 4px 24px ${c.shadow}` }}
+            >
+              Parliamo di strategia per ottenere lead
+              <ArrowRight className="w-5 h-5" />
+            </a>
+          </div>
+        )}
+
         {/* B2C process strip */}
         {serviceMode === 'b2c' && (
           <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
