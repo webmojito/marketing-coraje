@@ -15,7 +15,7 @@ export function BackToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Torna in cima"
-      className="fixed bottom-6 right-5 z-50 w-11 h-11 rounded-full border-2 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110"
+      className="fixed bottom-24 right-6 z-50 w-11 h-11 rounded-full border-2 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110"
       style={{ borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)', color: '#FF007A' }}
       onMouseEnter={e => {
         (e.currentTarget as HTMLElement).style.background = '#FF007A';
