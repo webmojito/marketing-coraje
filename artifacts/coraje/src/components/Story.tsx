@@ -69,7 +69,7 @@ export function Story() {
           >
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
-              <span className="text-3xl font-black gradient-text block mb-3 leading-none">Co·ra</span>
+              <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Co·ra</span>
               <p className="text-white font-semibold mb-2">La radice di <em>corazón</em></p>
               <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
               <button
@@ -100,7 +100,7 @@ export function Story() {
           >
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
-              <span className="text-3xl font-black gradient-text block mb-3 leading-none">JE</span>
+              <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>JE</span>
               <p className="text-white font-semibold mb-2">Ed è anche "Je": Jessica.</p>
               <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
