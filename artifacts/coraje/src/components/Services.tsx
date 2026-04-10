@@ -83,7 +83,7 @@ export function Services() {
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground tracking-tight" data-testid="services-title">
-            I <span className="gradient-text">Servizi</span>
+            I Servizi
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Per aziende che hanno il coraggio nel DNA.
