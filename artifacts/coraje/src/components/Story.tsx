@@ -59,7 +59,7 @@ export function Story() {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-[#2d3748] rounded-2xl md:rounded-3xl p-5 md:p-8 relative overflow-hidden shadow-xl">
+            <div className="bg-black rounded-2xl md:rounded-3xl p-5 md:p-8 relative overflow-hidden shadow-xl">
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-10 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3" />
               <div className="flex items-center gap-3 md:gap-4 mb-5 md:mb-6">
                 <img
