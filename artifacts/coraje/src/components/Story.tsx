@@ -53,69 +53,55 @@ export function Story() {
               </p>
             </div>
 
-            {/* Cards Co·ra + JE */}
-            <div
-              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
-              style={{ borderColor: 'hsl(var(--border))' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
-              <div>
-                <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.
-                </p>
+            {/* Cards Co·ra + JE + Spain */}
+            {[
+              {
+                label: 'Co·ra',
+                labelIsEmoji: false,
+                title: <>La radice di <em>corazón</em></>,
+                body: 'Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.',
+              },
+              {
+                label: 'JE',
+                labelIsEmoji: false,
+                title: 'Ed è anche "Je": un po\' di "sano" egocentrismo.',
+                body: 'A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l\'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.',
+              },
+              {
+                label: '🇪🇸',
+                labelIsEmoji: true,
+                title: 'E sì, anche un po\' di Spagna.',
+                body: 'Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.',
+              },
+            ].map(({ label, labelIsEmoji, title, body }) => (
+              <div
+                key={label}
+                className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
+                style={{
+                  background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+                  border: '1px solid rgba(255,0,122,0.18)',
+                  boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
+                }}
+              >
+                {/* Top accent bar */}
+                <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+                <div className="flex items-start gap-4 p-5">
+                  <span className={`text-2xl font-black shrink-0 leading-none mt-0.5 ${labelIsEmoji ? '' : 'gradient-text'}`}>{label}</span>
+                  <div>
+                    <p className="text-white font-semibold mb-1 text-sm">{title}</p>
+                    <p className="text-gray-400 text-sm leading-relaxed">{body}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div
-              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
-              style={{ borderColor: 'hsl(var(--border))' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.6)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
-              <div>
-                <p className="text-foreground font-semibold mb-1">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
-                </p>
-              </div>
-            </div>
-
-            {/* Spain card */}
-            <div
-              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
-              style={{ borderColor: 'hsl(var(--border))' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <span className="text-3xl shrink-0 leading-none mt-0.5">🇪🇸</span>
-              <div>
-                <p className="text-foreground font-semibold mb-1">E sì, anche un po' di Spagna.</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Right: Jessica card */}
