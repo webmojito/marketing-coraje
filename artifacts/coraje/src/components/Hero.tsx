@@ -13,6 +13,14 @@ export function Hero() {
       </div>
       
       <div className="container mx-auto px-4 z-10 flex flex-col items-center text-center text-white">
+        <div className="mb-6 flex flex-col items-center gap-3">
+          <img
+            src="/jessica.png"
+            alt="Jessica Roccia"
+            className="w-20 h-20 rounded-full object-cover object-top ring-2 ring-primary/60 shadow-[0_0_30px_rgba(255,0,122,0.3)]"
+          />
+          <p className="text-white/80 text-base font-light tracking-wide">Jessica Roccia &mdash; Digital Marketing Strategist & Lead Generation Expert</p>
+        </div>
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 max-w-4xl leading-tight">
           <span className="block text-white/80 text-2xl md:text-3xl font-light tracking-widest uppercase mb-4">Digital Marketing & Lead Generation</span>
           Strategie digitali <br className="hidden md:block"/>
