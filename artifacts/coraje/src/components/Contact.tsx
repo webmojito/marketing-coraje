@@ -51,7 +51,7 @@ export function Contact() {
                     className="min-h-[110px] md:min-h-[120px] bg-background"
                   />
                 </div>
-                <Button type="submit" className="w-full border-2 font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.10)' }} data-testid="contact-submit">
+                <Button type="submit" className="w-full border-2 font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105" style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.10)' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.10)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }} data-testid="contact-submit">
                   Invia Richiesta
                 </Button>
               </form>

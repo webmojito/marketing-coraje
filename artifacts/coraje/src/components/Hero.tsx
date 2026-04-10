@@ -190,6 +190,8 @@ export function Hero() {
             onClick={scrollToContact}
             className="hero-glow-btn rounded-full px-7 md:px-8 py-5 md:py-6 text-base md:text-lg font-bold transition-all duration-300 border-2 hover:scale-105"
             style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }}
             data-testid="hero-cta"
           >
             Parliamo di Strategia
