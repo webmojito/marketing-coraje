@@ -215,7 +215,7 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Headline — scramble decode effect */}
+        {/* Headline - scramble decode effect */}
         <h1
           className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
           style={{ fontSize:'clamp(0.9rem,4.5vw,4.4rem)', lineHeight:1.22, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}

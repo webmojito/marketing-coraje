@@ -70,7 +70,7 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Perché nel digital marketing, prima o poi, ci metti sempre il cuore — anche quando dici di no.
+                  Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.
                 </p>
               </div>
             </div>
@@ -90,14 +90,14 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
+                  A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone - e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
                 </p>
               </div>
             </div>
 
             {/* Spain note */}
             <p className="text-muted-foreground text-sm italic font-light leading-relaxed">
-              E sì, <em>coraje</em> è spagnolo — perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
+              E sì, <em>coraje</em> è spagnolo - perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
             </p>
 
             {/* Quote */}

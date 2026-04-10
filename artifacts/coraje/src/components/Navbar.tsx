@@ -114,7 +114,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               Perché CoraJE?
             </button>
 
-            {/* Servizi dropdown — integrato con B2B/B2C */}
+            {/* Servizi dropdown - integrato con B2B/B2C */}
             <div ref={servicesRef} className="relative">
               <button
                 onClick={() => setServicesOpen(v => !v)}
@@ -168,7 +168,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               )}
             </div>
 
-            {/* Case Study — hover arancione */}
+            {/* Case Study - hover arancione */}
             <button
               onClick={() => scrollTo('case-study')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
@@ -186,7 +186,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               Case Study
             </button>
 
-            {/* Referenze — hover LinkedIn blu */}
+            {/* Referenze - hover LinkedIn blu */}
             <button
               onClick={() => scrollTo('cases')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}

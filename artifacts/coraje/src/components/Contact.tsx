@@ -21,7 +21,7 @@ export function Contact() {
               </p>
             </div>
 
-            {/* Chiacchiere block — spostato sotto il testo */}
+            {/* Chiacchiere block - spostato sotto il testo */}
             <div
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300"
               style={{ borderColor: 'hsl(var(--border))' }}

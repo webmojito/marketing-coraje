@@ -8,7 +8,7 @@ const references: { id: number; role: string; sector: string; highlight: string;
     sector: "Settore IT",
     icon: Monitor,
     highlight: "Unisce strategia e creatività con risultati davvero tangibili.",
-    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco — con sorriso, curiosità e grinta contagiosa.",
+    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco - con sorriso, curiosità e grinta contagiosa.",
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ const references: { id: number; role: string; sector: string; highlight: string;
     sector: "Settore Cybersecurity",
     icon: ShieldCheck,
     highlight: "Lavorare con Jessica è un enorme privilegio.",
-    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale — il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione.",
+    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale - il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione.",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const references: { id: number; role: string; sector: string; highlight: string;
     sector: "Settore Finance",
     icon: TrendingUp,
     highlight: "Il suo stile diventa un vero e proprio marchio visivo e comunicativo.",
-    text: "Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti — coerente e distintiva, in grado di rafforzare il posizionamento del brand.",
+    text: "Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti - coerente e distintiva, in grado di rafforzare il posizionamento del brand.",
   },
 ];
 
