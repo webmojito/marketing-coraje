@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { X, Menu, ChevronDown, Building2, Store } from "lucide-react";
 import type { ServiceMode } from '../App';
-import { LogoSvg } from './LogoSvg';
 
 const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: string; icon: typeof Building2 }> = {
   b2b: { label: 'B2B - Aziende',         color: '#00C2CB', bg: 'rgba(0,194,203,0.12)', icon: Building2 },
@@ -98,7 +97,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <LogoSvg className="h-8 md:h-9 w-auto" />
+            <img
+              src="/coraje-logo.png"
+              alt="CORAJE"
+              className="h-8 md:h-9 w-auto transition-all duration-300"
+              style={!isScrolled ? { filter: 'brightness(0) invert(1)' } : undefined}
+            />
           </div>
 
           {/* Desktop nav */}
