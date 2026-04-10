@@ -221,3 +221,16 @@
 .hero-blob {
   animation: blob-move 10s ease-in-out infinite;
 }
+
+@keyframes hero-particle-a {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25%       { transform: translateY(-14px) translateX(6px); }
+  50%       { transform: translateY(-6px)  translateX(-10px); }
+  75%       { transform: translateY(10px)  translateX(4px); }
+}
+@keyframes hero-particle-b {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25%       { transform: translateY(12px)  translateX(-8px); }
+  50%       { transform: translateY(4px)   translateX(12px); }
+  75%       { transform: translateY(-10px) translateX(-4px); }
+}
