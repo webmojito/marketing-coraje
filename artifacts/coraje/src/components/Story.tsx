@@ -139,9 +139,6 @@ export function Story() {
               <p>
                 Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-primary font-bold">una questione di sopravvivenza.</strong>
               </p>
-              <p className="text-foreground font-medium italic text-sm border-t border-border pt-3">
-                "E nel frattempo ho imparato una cosa semplice: i dati sono fondamentali, ma le decisioni le prendono le persone."
-              </p>
             </div>
 
             {/* Stats */}
