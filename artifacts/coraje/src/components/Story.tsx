@@ -1,4 +1,14 @@
 
+function pronounceCoraje() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance('coraje');
+    utter.lang = 'es-ES';
+    utter.rate = 0.85;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
 export function Story() {
   return (
     <section id="story" className="py-24 bg-background overflow-hidden">
@@ -11,8 +21,19 @@ export function Story() {
               Perché <span className="gradient-text">CoraJE?</span>
             </h2>
             <div className="space-y-5 text-lg text-muted-foreground font-light leading-relaxed">
-              <p className="text-foreground font-medium text-xl">
+              <p className="text-foreground font-medium text-xl flex items-center gap-2 flex-wrap">
                 CORAJE (si legge co-ra-he, sì, proprio in spagnolo)
+                <button
+                  onClick={pronounceCoraje}
+                  title="Ascolta la pronuncia in spagnolo"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors shrink-0"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                </button>
               </p>
               <p>
                 No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".
