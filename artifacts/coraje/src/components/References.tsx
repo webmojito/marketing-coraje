@@ -14,6 +14,12 @@ const references = [
     sector: "Settore Cybersecurity",
     text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi riesce sempre a trovare il punto centrale: il valore reale di un prodotto, il messaggio giusto e la strategia Go-To-Market che lo porta davvero al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio.",
   },
+  {
+    id: 3,
+    role: "Marketing & Communication Manager",
+    sector: "Marketing Agency",
+    text: "Jessica è una giovane professionista che farà molta strada. Determinata, precisa e proattiva, durante il tempo in cui abbiamo lavorato insieme ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e capacità di analisi. Nonostante la giovane età, Jessica possiede una maturità professionale che trascende i suoi anni. Ha gestito progetti di marketing complessi con una padronanza che di solito si osserva in professionisti senior. Oltre alle competenze tecniche, Jessica si è dimostrata una collega allegra e stimolante, sempre pronta a offrire nuove idee e a motivare il team. La sua energia positiva e il suo impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
+  },
 ];
 
 const LinkedInIcon = () => (
