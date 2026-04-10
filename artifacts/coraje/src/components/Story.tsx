@@ -195,7 +195,7 @@ export function Story() {
             </div>
             <p className="text-gray-300 font-light text-sm md:text-base max-w-2xl leading-relaxed">
               Lavoro con aziende che hanno un obiettivo chiaro: crescere. E che sanno che, per farlo, serve una cosa spesso sottovalutata: il coraggio (sì, il famoso{" "}
-              <span className="text-[#FF007A] font-semibold italic">coraje</span>) di cambiare approccio.
+              <span className="text-white italic">coraje</span>) di cambiare approccio.
             </p>
           </div>
         </div>
