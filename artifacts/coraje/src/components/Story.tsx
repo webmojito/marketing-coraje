@@ -28,7 +28,7 @@ function AccordionItem({ label, title, isOpen, onToggle, children }: AccordionIt
       >
         <div className="flex items-center gap-4">
           <span className="text-primary font-semibold uppercase tracking-widest text-xs shrink-0">{label}</span>
-          <span className="text-foreground font-bold text-lg">{title}</span>
+          {title && <span className="text-foreground font-bold text-lg">{title}</span>}
         </div>
         <ChevronDown
           className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
@@ -102,7 +102,7 @@ export function Story() {
           {/* Jessica Roccia */}
           <AccordionItem
             label="Chi sono"
-            title="Jessica Roccia"
+            title=""
             isOpen={open === "bio"}
             onToggle={() => toggle("bio")}
           >
