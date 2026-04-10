@@ -30,7 +30,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <p className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">Vuoi fare prima due chiacchiere?</p>
+              <p className="text-xl md:text-2xl font-bold text-foreground tracking-tight">Vuoi fare prima due chiacchiere?</p>
               <div className="flex items-center gap-3">
                 <a
                   href="https://wa.me/393457020270"
