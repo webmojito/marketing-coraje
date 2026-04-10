@@ -96,13 +96,16 @@ export function Story() {
             </div>
             <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
               <p>
-                Ho sempre avuto un problema: <strong className="text-foreground">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e finisce per ottimizzare campagne, funnel e CRM.
+                Nella vita ho sempre avuto un problema: <strong className="text-primary font-bold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
               </p>
               <p>
-                Anni di esperienza in aziende e agenzie, soprattutto nel B2B, dove la lead generation non è una moda — è una questione di sopravvivenza.
+                E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
+              </p>
+              <p>
+                Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-primary font-bold">una questione di sopravvivenza.</strong>
               </p>
               <p className="text-foreground font-medium italic text-sm border-t border-border pt-3">
-                "I dati sono fondamentali, ma le decisioni le prendono le persone."
+                "E nel frattempo ho imparato una cosa semplice: i dati sono fondamentali, ma le decisioni le prendono le persone."
               </p>
             </div>
 
