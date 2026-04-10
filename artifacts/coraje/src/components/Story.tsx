@@ -48,7 +48,6 @@ export function Story() {
                 </button>
               </p>
               <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
-              <p className="font-medium text-foreground">È una storia.</p>
               <p>
                 In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
               </p>
