@@ -29,156 +29,112 @@ export function Story() {
           Un nome spagnolo, un cuore italiano e la convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.
         </p>
 
-        {/* Name breakdown + cards */}
-        <div className="mb-16 md:mb-24">
+        {/* Name breakdown + cards — 2 col desktop */}
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start mb-16 md:mb-24">
 
-          {/* Left: name breakdown */}
-          <div className="space-y-5">
-            {/* Intro */}
-            <div className="space-y-3 text-base md:text-lg text-muted-foreground font-light leading-relaxed">
-              <p className="text-foreground font-medium flex items-center gap-2 flex-wrap">
-                CORAJE (si legge <em>co-ra-he</em> sì, proprio in spagnolo)
-                <button
-                  onClick={pronounceCoraje}
-                  title="Ascolta la pronuncia in spagnolo"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                  </svg>
-                </button>
-              </p>
-              <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
-              <p>
-                In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
-              </p>
-            </div>
-
-            {/* Cards Co·ra + JE — side by side */}
-            <div className="grid grid-cols-2 gap-6 items-start">
-            {/* Co·ra card with Spain curiosity widget */}
-            <div
-              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
-              style={{
-                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
-                border: '1px solid rgba(255,0,122,0.18)',
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
-              <div className="flex items-start gap-4 p-5">
-                <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white font-semibold mb-1 text-sm">La radice di <em>corazón</em></p>
-                  <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
-                  {/* Curiosity widget */}
-                  <button
-                    onClick={() => setSpainOpen(o => !o)}
-                    className="mt-3 flex items-center gap-1.5 text-xs font-semibold transition-all"
-                    style={{ color: '#FF007A' }}
-                  >
-                    <svg
-                      viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
-                      style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
-                    >
-                      <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
-                    </svg>
-                    {!spainOpen && 'Scopri una curiosità'}
-                  </button>
-                  {spainOpen && (
-                    <div
-                      className="mt-3 pt-3 border-t text-sm text-gray-400 leading-relaxed space-y-1"
-                      style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}
-                    >
-                      <p className="text-white font-medium text-xs">E sì, anche un po' di Spagna.</p>
-                      <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* JE card with Jessica curiosity widget */}
-            <div
-              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
-              style={{
-                background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
-                border: '1px solid rgba(255,0,122,0.18)',
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
-              <div className="flex items-start gap-4 p-5">
-                <span className="text-2xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white font-semibold mb-1 text-sm">Ed è anche "Je": Jessica.</p>
-                  <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
-                  {/* Jessica curiosity widget */}
-                  <button
-                    onClick={() => setJessicaOpen(o => !o)}
-                    className="mt-3 flex items-center gap-1.5 text-xs font-semibold transition-all"
-                    style={{ color: '#FF007A' }}
-                  >
-                    <svg
-                      viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
-                      style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
-                    >
-                      <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
-                    </svg>
-                    {!jessicaOpen && 'Scopri chi sono'}
-                  </button>
-                  {jessicaOpen && (
-                    <div
-                      className="mt-3 pt-3 border-t space-y-3"
-                      style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}
-                    >
-                      <div className="flex items-center gap-3">
-                        <img
-                          src="/jessica.png"
-                          alt="Jessica Roccia"
-                          className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
-                          style={{ ringColor: 'rgba(255,0,122,0.3)' }}
-                        />
-                        <div>
-                          <p className="text-white font-bold text-sm">Jessica Roccia</p>
-                          <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
-                        </div>
-                      </div>
-                      <div className="space-y-2 text-gray-400 text-sm leading-relaxed">
-                        <p>Nella vita ho sempre avuto un problema: <strong className="text-white font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
-                        <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
-                        <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-white font-semibold">una questione di sopravvivenza.</strong></p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-            </div>{/* end grid */}
+          {/* Left: intro text */}
+          <div className="space-y-5 text-base md:text-lg text-muted-foreground font-light leading-relaxed">
+            <p className="text-foreground font-medium flex items-center gap-2 flex-wrap">
+              CORAJE (si legge <em>co-ra-he</em> sì, proprio in spagnolo)
+              <button
+                onClick={pronounceCoraje}
+                title="Ascolta la pronuncia in spagnolo"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
+            </p>
+            <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
+            <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
 
             {/* Closing statement */}
-            <div className="flex items-stretch gap-4 pt-1">
+            <div className="flex items-stretch gap-4 pt-2">
               <div className="w-0.5 rounded-full shrink-0" style={{ background: 'linear-gradient(180deg, #FF007A, #FF5E00)' }} />
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed font-light">
                 Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
               </p>
             </div>
+          </div>
+
+          {/* Right: Co·ra + JE cards stacked */}
+          <div className="space-y-5">
+
+            {/* Co·ra card */}
+            <div
+              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
+              style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,0,122,0.18)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}
+            >
+              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+              <div className="p-6">
+                <span className="text-3xl font-black gradient-text block mb-3 leading-none">Co·ra</span>
+                <p className="text-white font-semibold mb-2">La radice di <em>corazón</em></p>
+                <p className="text-gray-400 text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore - anche quando dici di no.</p>
+                <button
+                  onClick={() => setSpainOpen(o => !o)}
+                  className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                  style={{ color: '#FF007A' }}
+                >
+                  <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
+                    <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
+                  </svg>
+                  {!spainOpen && 'Scopri una curiosità'}
+                </button>
+                {spainOpen && (
+                  <div className="mt-4 pt-4 border-t text-sm text-gray-400 leading-relaxed space-y-1" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
+                    <p className="text-white font-medium text-xs">E sì, anche un po' di Spagna.</p>
+                    <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* JE card */}
+            <div
+              className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
+              style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,0,122,0.18)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}
+            >
+              <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+              <div className="p-6">
+                <span className="text-3xl font-black gradient-text block mb-3 leading-none">JE</span>
+                <p className="text-white font-semibold mb-2">Ed è anche "Je": Jessica.</p>
+                <p className="text-gray-400 text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
+                <button
+                  onClick={() => setJessicaOpen(o => !o)}
+                  className="mt-4 flex items-center gap-1.5 text-xs font-semibold transition-all"
+                  style={{ color: '#FF007A' }}
+                >
+                  <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
+                    <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
+                  </svg>
+                  {!jessicaOpen && 'Scopri chi sono'}
+                </button>
+                {jessicaOpen && (
+                  <div className="mt-4 pt-4 border-t space-y-3" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
+                    <div className="flex items-center gap-3">
+                      <img src="/jessica.png" alt="Jessica Roccia" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
+                      <div>
+                        <p className="text-white font-bold text-sm">Jessica Roccia</p>
+                        <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-gray-400 text-sm leading-relaxed">
+                      <p>Nella vita ho sempre avuto un problema: <strong className="text-white font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
+                      <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
+                      <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-white font-semibold">una questione di sopravvivenza.</strong></p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
           </div>
         </div>
 
