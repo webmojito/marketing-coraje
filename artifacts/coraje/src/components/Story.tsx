@@ -170,7 +170,7 @@ export function Story() {
               Cosa faccio oggi
             </h3>
             <p className="text-gray-300 text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
-              Aiuto aziende a fare una cosa semplice da dire ma difficile da fare:
+              Aiuto aziende a fare una cosa semplice da dire, ma difficile da fare:
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-8 md:mb-10">
               <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)]">
