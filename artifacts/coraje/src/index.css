@@ -301,6 +301,92 @@
   75%       { transform: translateY(-10px) translateX(-4px); }
 }
 
+/* ══════════════════════════════════════
+   HERO — WOW EFFECTS
+   ══════════════════════════════════════ */
+
+/* Word-split 3D entrance */
+@keyframes hero-word-in {
+  0%   { opacity: 0; transform: translateY(60px) rotateX(-55deg) scale(0.85); filter: blur(4px); }
+  60%  { filter: blur(0px); }
+  100% { opacity: 1; transform: translateY(0)   rotateX(0deg)   scale(1);    filter: blur(0px); }
+}
+.hero-word {
+  opacity: 0;
+  display: inline-block;
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+.hero-word-visible {
+  animation: hero-word-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Typewriter cursor */
+@keyframes hero-cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.hero-cursor {
+  display: inline-block;
+  margin-left: 1px;
+  color: #FF007A;
+  animation: hero-cursor-blink 0.85s step-end infinite;
+  font-weight: 300;
+}
+
+/* Orb floating animations */
+@keyframes hero-orb-1 {
+  0%, 100% { transform: translate(0,   0px) scale(1);    }
+  33%       { transform: translate(-20px, -30px) scale(1.06); }
+  66%       { transform: translate(25px,  15px) scale(0.95); }
+}
+@keyframes hero-orb-2 {
+  0%, 100% { transform: translate(0,  0px) scale(1);    }
+  40%       { transform: translate(30px, -20px) scale(1.08); }
+  70%       { transform: translate(-15px, 25px) scale(0.94); }
+}
+@keyframes hero-orb-3 {
+  0%, 100% { transform: translate(0,  0px) scale(1);    }
+  50%       { transform: translate(-25px, -35px) scale(1.04); }
+}
+
+/* Scanning light beam */
+@keyframes hero-scan {
+  0%   { top: -4%; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 0.6; }
+  100% { top: 104%; opacity: 0; }
+}
+.hero-scan {
+  animation: hero-scan 9s cubic-bezier(0.4,0,0.6,1) infinite;
+  animation-delay: 1.5s;
+}
+
+/* Badge shimmer border */
+@keyframes hero-badge-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,0,122,0.25), inset 0 0 8px rgba(255,0,122,0.05); }
+  50%       { box-shadow: 0 0 22px rgba(255,0,122,0.55), inset 0 0 14px rgba(157,0,255,0.1); }
+}
+.hero-badge {
+  animation: hero-badge-glow 2.8s ease-in-out infinite;
+}
+
+/* CTA button shimmer sweep */
+@keyframes hero-btn-sweep {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(400%)  skewX(-15deg); }
+}
+.hero-btn-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  animation: hero-btn-sweep 3s ease-in-out infinite;
+  animation-delay: 1s;
+  pointer-events: none;
+}
+
 /* ── Custom scrollbar (desktop) ── */
 @media (hover: hover) {
   ::-webkit-scrollbar { width: 6px; }

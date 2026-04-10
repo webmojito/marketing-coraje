@@ -1,32 +1,31 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-const NUM_STARS = 220;
-const BASE_SPEED = 4;
+const NUM_STARS = 240;
+const BASE_SPEED = 3.5;
 
 type Star = { x: number; y: number; z: number; pz: number };
-
 function mkStar(W: number, H: number): Star {
-  return {
-    x: (Math.random() - 0.5) * W * 2.5,
-    y: (Math.random() - 0.5) * H * 2.5,
-    z: Math.random() * W,
-    pz: 0,
-  };
+  return { x: (Math.random()-0.5)*W*2.5, y: (Math.random()-0.5)*H*2.5, z: Math.random()*W, pz: 0 };
 }
 
+const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
+
 export function Hero() {
-  const canvasRef  = useRef<HTMLCanvasElement>(null);
-  const starsRef   = useRef<Star[]>([]);
-  const frameRef   = useRef(0);
-  const mouseRef   = useRef({ x: 0, y: 0 });
-  const smoothRef  = useRef({ x: 0, y: 0 });
-  const [smooth, setSmooth] = useState({ x: 0, y: 0 });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const starsRef  = useRef<Star[]>([]);
+  const frameRef  = useRef(0);
+  const mouseRef  = useRef({ x: 0, y: 0 });
+  const smoothRef = useRef({ x: 0, y: 0 });
+  const btnRef    = useRef<HTMLButtonElement>(null);
+
+  const [smooth,   setSmooth]   = useState({ x: 0, y: 0 });
   const [isMobile, setIsMobile] = useState(false);
+  const [typeIdx,  setTypeIdx]  = useState(0);
+  const [btnMag,   setBtnMag]   = useState({ x: 0, y: 0 });
+  const [btnHover, setBtnHover] = useState(false);
 
-  const scrollToContact = () =>
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-
+  /* ── Mobile detection ── */
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
@@ -34,7 +33,7 @@ export function Hero() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* ── Mouse / gyro tracking (desktop only) ── */
+  /* ── Mouse tracking + magnetic button ── */
   useEffect(() => {
     if (isMobile) return;
     const onMove = (e: MouseEvent) => {
@@ -42,12 +41,20 @@ export function Hero() {
         x: (e.clientX / window.innerWidth  - 0.5) * 2,
         y: (e.clientY / window.innerHeight - 0.5) * 2,
       };
+      const btn = btnRef.current;
+      if (btn) {
+        const r  = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width  / 2);
+        const dy = e.clientY - (r.top  + r.height / 2);
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        setBtnMag(dist < 160 ? { x: dx * (1 - dist/160) * 0.42, y: dy * (1 - dist/160) * 0.42 } : { x: 0, y: 0 });
+      }
     };
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
   }, [isMobile]);
 
-  /* ── Canvas animation loop ── */
+  /* ── Canvas starfield ── */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -63,138 +70,155 @@ export function Hero() {
     window.addEventListener('resize', resize);
 
     const tick = () => {
-      const W = canvas.width, H = canvas.height;
-      const cx = W / 2, cy = H / 2;
-
+      const W = canvas.width, H = canvas.height, cx = W/2, cy = H/2;
       const s = smoothRef.current, m = mouseRef.current;
       s.x += (m.x - s.x) * 0.04;
       s.y += (m.y - s.y) * 0.04;
       setSmooth({ x: s.x, y: s.y });
 
-      const speed = BASE_SPEED + Math.abs(s.x) * 2.5 + Math.abs(s.y) * 2.5;
-
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.fillStyle = 'rgba(0,0,0,0.26)';
       ctx.fillRect(0, 0, W, H);
 
-      const stars = starsRef.current;
-      for (let i = 0; i < stars.length; i++) {
-        const star = stars[i];
+      const speed = BASE_SPEED + (Math.abs(s.x) + Math.abs(s.y)) * 3;
+      for (const star of starsRef.current) {
         star.pz = star.z;
         star.z -= speed;
-        if (star.z <= 0) {
-          stars[i] = mkStar(W, H);
-          stars[i].z  = W;
-          stars[i].pz = W;
-          continue;
-        }
-
-        const sx = (star.x / star.z)  * W + cx + s.x * 40;
-        const sy = (star.y / star.z)  * H + cy + s.y * 40;
-        const px = (star.x / star.pz) * W + cx + s.x * 40;
-        const py = (star.y / star.pz) * H + cy + s.y * 40;
-
-        const life    = 1 - star.z / W;
-        const size    = Math.max(0.4, life * 2.8);
-        const opacity = Math.min(1, life * 1.4 + 0.05);
-
-        let r = 200, g = 180, b = 255;
-        if (life > 0.5) {
-          const t = (life - 0.5) * 2;
-          r = Math.round(200 + t * 55);
-          g = Math.round(180 - t * 150);
-          b = Math.round(255 - t * 133);
-        }
-
-        ctx.strokeStyle = `rgba(${r},${g},${b},${opacity})`;
-        ctx.lineWidth   = size;
-        ctx.lineCap     = 'round';
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(sx, sy);
-        ctx.stroke();
+        if (star.z <= 0) { Object.assign(star, mkStar(W,H)); star.z = W; star.pz = W; continue; }
+        const sx=(star.x/star.z)*W+cx+s.x*45, sy=(star.y/star.z)*H+cy+s.y*45;
+        const px=(star.x/star.pz)*W+cx+s.x*45, py=(star.y/star.pz)*H+cy+s.y*45;
+        const life=1-star.z/W, op=Math.min(1,life*1.4+0.05), sz=Math.max(0.4,life*3);
+        let r=200,g=180,b=255;
+        if (life>0.5) { const t=(life-0.5)*2; r=Math.round(200+t*55); g=Math.round(180-t*150); b=Math.round(255-t*133); }
+        ctx.strokeStyle=`rgba(${r},${g},${b},${op})`; ctx.lineWidth=sz; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(sx,sy); ctx.stroke();
       }
-
       frameRef.current = requestAnimationFrame(tick);
     };
-
     frameRef.current = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frameRef.current);
-      window.removeEventListener('resize', resize);
-    };
+    return () => { cancelAnimationFrame(frameRef.current); window.removeEventListener('resize', resize); };
   }, []);
 
-  /* No 3D tilt on mobile - skip for performance & usability */
-  const tiltX = isMobile ? 0 : smooth.y * -6;
-  const tiltY = isMobile ? 0 : smooth.x *  6;
+  /* ── Typewriter ── */
+  useEffect(() => {
+    if (typeIdx >= SUBTITLE.length) return;
+    const t = setTimeout(() => setTypeIdx(i=>i+1), typeIdx===0 ? 250 : 30+Math.random()*18);
+    return () => clearTimeout(t);
+  }, [typeIdx]);
+
+  const tiltX = isMobile ? 0 : smooth.y * -5;
+  const tiltY = isMobile ? 0 : smooth.x *  5;
+  const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
+
+  /* Stagger delays for each word */
+  const words: { text: string; gradient: boolean }[] = [
+    { text: 'Strategie',  gradient: false },
+    { text: 'digitali',   gradient: false },
+    { text: 'per',        gradient: true  },
+    { text: 'aziende',    gradient: true  },
+    { text: 'che',        gradient: true  },
+    { text: 'hanno',      gradient: true  },
+    { text: 'il',         gradient: true  },
+    { text: 'coraggio',   gradient: true  },
+    { text: 'di',         gradient: false },
+    { text: 'crescere.',  gradient: false },
+  ];
 
   return (
     <section
       id="home"
-      className="min-h-[100dvh] pt-20 flex items-center bg-black relative overflow-hidden"
+      className="min-h-[100dvh] pt-20 flex items-center justify-center bg-black relative overflow-hidden"
       style={{ perspective: '1200px' }}
     >
-      {/* Star canvas */}
+      {/* Starfield */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full z-0" />
 
-      {/* Nebula blobs */}
+      {/* Nebula orbs */}
       <div className="absolute inset-0 z-[1] pointer-events-none">
-        <div
-          className="absolute top-[-15%] right-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[160px] opacity-25"
-          style={{ transform: isMobile ? '' : `translate(${smooth.x * -25}px, ${smooth.y * -25}px)` }}
-        />
-        <div
-          className="absolute bottom-[-15%] left-[-8%] w-[52%] h-[52%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[160px] opacity-25"
-          style={{ transform: isMobile ? '' : `translate(${smooth.x * 25}px, ${smooth.y * 25}px)` }}
-        />
+        <div className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[220px] opacity-30"
+          style={{ animation:'hero-orb-1 10s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-28}px,${smooth.y*-28}px)` }} />
+        <div className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[220px] opacity-30"
+          style={{ animation:'hero-orb-2 13s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*28}px,${smooth.y*28}px)` }} />
+        <div className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A] blur-[180px] opacity-14"
+          style={{ animation:'hero-orb-3 8s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-18}px,${smooth.y*-18}px)` }} />
       </div>
 
-      {/* Vignette */}
-      <div
-        className="absolute inset-0 z-[2] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.8) 100%)' }}
-      />
+      {/* Perspective grid floor */}
+      <div className="absolute z-[2] pointer-events-none" style={{
+        bottom:'-3%', left:'-20%', right:'-20%', height:'50%',
+        backgroundImage:
+          'repeating-linear-gradient(transparent,transparent calc(55px - 1px),rgba(255,0,122,0.10) calc(55px - 1px),rgba(255,0,122,0.10) 55px),' +
+          'repeating-linear-gradient(90deg,transparent,transparent calc(55px - 1px),rgba(157,0,255,0.07) calc(55px - 1px),rgba(157,0,255,0.07) 55px)',
+        transform:'perspective(480px) rotateX(74deg)',
+        maskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
+        WebkitMaskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
+      }} />
 
-      {/* Content */}
+      {/* Scanning beam */}
+      <div className="absolute hero-scan z-[3] left-0 right-0 h-[1.5px] pointer-events-none"
+        style={{ background:'linear-gradient(90deg,transparent 0%,rgba(255,0,122,0.6) 35%,rgba(157,0,255,0.6) 65%,transparent 100%)' }} />
+
+      {/* Vignette */}
+      <div className="absolute inset-0 z-[4] pointer-events-none"
+        style={{ background:'radial-gradient(ellipse at 50% 42%,transparent 32%,rgba(0,0,0,0.88) 100%)' }} />
+
+      {/* ════ CONTENT ════ */}
       <div
-        className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative w-full"
-        style={{
-          transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
+        className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative"
+        style={{ transform:`rotateX(${tiltX}deg) rotateY(${tiltY}deg)`, transformStyle:'preserve-3d' }}
       >
-        <div className="hero-fade-up mb-3" style={{ animationDelay: '0.1s', transform: 'translateZ(8px)' }}>
-          <span className="text-white/50 text-xs md:text-base font-light tracking-[0.15em] md:tracking-[0.22em] uppercase">
-            Digital Marketing & Lead Generation
+        {/* Badge typewriter */}
+        <div style={{ transform:'translateZ(10px)', marginBottom:'1.5rem' }}>
+          <span className="hero-badge inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[0.65rem] md:text-xs font-semibold tracking-[0.22em] uppercase"
+            style={{ border:'1px solid rgba(255,0,122,0.4)', background:'rgba(255,0,122,0.07)', backdropFilter:'blur(8px)', color:'rgba(255,255,255,0.80)' }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF007A] animate-pulse shrink-0" />
+            {SUBTITLE.slice(0,typeIdx)}
+            {typeIdx < SUBTITLE.length && <span className="hero-cursor">|</span>}
           </span>
         </div>
 
+        {/* Headline — word stagger via CSS animation-delay */}
         <h1
-          className="hero-fade-up text-[2rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 max-w-4xl leading-[1.15]"
-          style={{ animationDelay: '0.3s', transform: 'translateZ(36px)' }}
+          className="font-bold tracking-tight text-center w-full max-w-5xl"
+          style={{ fontSize:'clamp(2.1rem,5.8vw,4.4rem)', lineHeight:1.18, transform:'translateZ(38px)', marginBottom:'0.5rem' }}
         >
-          Strategie digitali{" "}
-          <br className="hidden md:block" />
-          <span className="gradient-text-shimmer">
-            per aziende che hanno il coraggio
-          </span>{" "}
-          di crescere.
+          {words.map((w, i) => {
+            const delay = `${0.55 + i * 0.09}s`;
+            const isBreak = i === 1 || i === 7;
+            return (
+              <span key={i} style={{ display:'inline' }}>
+                <span
+                  className={`hero-word hero-word-visible${w.gradient ? ' gradient-text-shimmer' : ' text-white'}`}
+                  style={{ animationDelay: delay, animationFillMode:'both', display:'inline-block', marginRight:'0.28em' }}
+                >
+                  {w.text}
+                </span>
+                {isBreak && <br className="hidden md:block" />}
+              </span>
+            );
+          })}
         </h1>
 
-        <div
-          className="hero-fade-up mt-6 md:mt-10"
-          style={{ animationDelay: '0.55s', transform: 'translateZ(72px)' }}
-        >
+        {/* CTA */}
+        <div style={{ transform:`translateZ(80px) translate(${btnMag.x}px,${btnMag.y}px)`, transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)', marginTop:'2.5rem' }}>
           <Button
+            ref={btnRef}
             size="lg"
             onClick={scrollToContact}
-            className="hero-glow-btn rounded-full px-7 md:px-8 py-5 md:py-6 text-base md:text-lg font-bold transition-all duration-300 border-2 hover:scale-105"
-            style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }}
+            className="hero-glow-btn hero-btn-sweep rounded-full px-9 md:px-12 py-5 md:py-6 text-base md:text-lg font-bold border-2 relative overflow-hidden"
+            style={{
+              color: btnHover ? '#fff' : '#FF007A',
+              borderColor:'#FF007A',
+              background: btnHover ? '#FF007A' : 'rgba(255,0,122,0.10)',
+              boxShadow: btnHover
+                ? '0 0 60px rgba(255,0,122,0.75), 0 0 130px rgba(255,0,122,0.35), 0 0 220px rgba(157,0,255,0.2)'
+                : '0 0 34px rgba(255,0,122,0.32)',
+              transition:'background 0.3s ease,color 0.3s ease,box-shadow 0.35s ease',
+            }}
+            onMouseEnter={() => setBtnHover(true)}
+            onMouseLeave={() => setBtnHover(false)}
             data-testid="hero-cta"
           >
-            Parliamo di Strategia
+            <span className="relative z-10">Parliamo di Strategia</span>
           </Button>
         </div>
       </div>
