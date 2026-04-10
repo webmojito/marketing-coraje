@@ -90,10 +90,15 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Con un po' di Spagna dentro, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
+                  Le mie iniziali, nascoste nel nome. Perché un brand costruito su ciò che sei è il brand più difficile da copiare.
                 </p>
               </div>
             </div>
+
+            {/* Spain note */}
+            <p className="text-muted-foreground text-sm italic font-light leading-relaxed">
+              E sì, <em>coraje</em> è spagnolo — perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
+            </p>
 
             {/* Quote */}
             <blockquote className="border-l-2 border-primary pl-4 text-muted-foreground font-medium italic text-sm md:text-base leading-relaxed">
