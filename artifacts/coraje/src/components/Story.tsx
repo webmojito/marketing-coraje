@@ -11,180 +11,162 @@ function pronounceCoraje() {
 
 export function Story() {
   return (
-    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-14 md:py-24 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
+    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="py-16 md:py-28 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
 
-        {/* Top: name origin + bio */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 md:mb-8 text-foreground tracking-tight" data-testid="story-title">
-              Perché <span className="gradient-text">CoraJE?</span>
-            </h2>
-            <div className="space-y-4 text-base md:text-lg text-muted-foreground font-light leading-relaxed">
-              <p className="text-foreground font-medium text-lg md:text-xl flex items-center gap-2 flex-wrap">
-                CORAJE (si legge co-ra-he, sì, proprio in spagnolo)
-                <button
-                  onClick={pronounceCoraje}
-                  title="Ascolta la pronuncia in spagnolo"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors shrink-0"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                  </svg>
-                </button>
-              </p>
-              <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
-              <p className="font-medium text-foreground">È una storia.</p>
-              <p>
-                In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
-              </p>
-              <p className="font-semibold text-foreground">CORAJE è:</p>
-              <ul className="space-y-3 pl-2">
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold shrink-0">Cora</span>
-                  <span>→ è la radice di <em>corazón</em>, perché anche nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no)</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary font-bold shrink-0">Je</span>
-                  <span>→ ed è anche "Je": Jessica.</span>
-                </li>
-              </ul>
-              <p className="text-muted-foreground italic pl-2">E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
-              <p className="pl-4 md:pl-6 border-l-4 border-primary text-foreground font-medium italic">
-                "CORAJE non è un acronimo. Sono io, ma soprattutto è ciò che porto nei progetti che costruisco."
-              </p>
-            </div>
-          </div>
+        {/* Label */}
+        <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-3 text-center">Perché CoraJE?</p>
 
+        {/* Headline */}
+        <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-4" data-testid="story-title">
+          Non è un acronimo.<br className="hidden md:block" />
+          <span className="gradient-text">È una storia.</span>
+        </h2>
+        <p className="text-muted-foreground text-center text-base md:text-lg font-light mb-12 md:mb-20 max-w-xl mx-auto">
+          Un nome spagnolo, un cuore italiano e la convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.
+        </p>
+
+        {/* Two column: name meaning + Jessica card */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16 md:mb-24">
+
+          {/* Left: name breakdown */}
           <div className="space-y-6">
-            <div className="bg-black rounded-2xl md:rounded-3xl p-5 md:p-8 relative overflow-hidden shadow-xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-10 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3" />
-              <div className="flex items-center gap-3 md:gap-4 mb-5 md:mb-6">
-                <img
-                  src="/jessica.png"
-                  alt="Jessica Roccia"
-                  className="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover object-top ring-2 ring-primary/50 shrink-0"
-                />
-                <div>
-                  <h3 className="text-white text-xl md:text-2xl font-bold mb-0.5">Jessica Roccia</h3>
-                  <p className="gradient-text font-medium text-xs md:text-sm">Digital Marketing Strategist & Lead Generation Expert</p>
-                </div>
-              </div>
-              <div className="space-y-3 md:space-y-4 text-gray-300 font-light leading-relaxed text-sm md:text-base">
-                <p>
-                  Nella vita ho sempre avuto un problema: <strong className="text-[#FF007A] font-bold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
-                </p>
-                <p>
-                  E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
-                </p>
-                <p>
-                  Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-[#FF007A] font-bold">una questione di sopravvivenza.</strong>
-                </p>
-                <p className="text-white font-medium italic">
-                  "E nel frattempo ho imparato una cosa semplice: i dati sono fondamentali, ma le decisioni le prendono le persone."
-                </p>
+            <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
+              <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
+              <div>
+                <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
+                <p className="text-muted-foreground text-sm leading-relaxed">Perché anche nel digital marketing, prima o poi, ci metti sempre il cuore.</p>
               </div>
             </div>
-          </div>
-        </div>
+            <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
+              <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
+              <div>
+                <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">E un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
+              </div>
+            </div>
 
-        {/* Cosa faccio oggi */}
-        <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2d3748] via-[#2d3748] to-[#1a1f2e]" />
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF007A] blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
-          </div>
-          <div className="relative p-6 md:p-14">
-            <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
-            <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
-              Cosa faccio oggi
-            </h3>
-            <p className="text-gray-300 text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
-              Aiuto aziende a fare una cosa semplice da dire ma difficile da fare:
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4 mb-8 md:mb-10">
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4">
-                <span className="text-2xl md:text-3xl font-black text-[#FF007A] leading-none shrink-0">01</span>
-                <div>
-                  <p className="text-white font-semibold text-base md:text-lg mb-1">Smettere di "fare marketing"</p>
-                  <p className="text-gray-400 font-light text-sm">Basta attività senza strategia. Basta visibilità senza conversioni.</p>
-                </div>
-              </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4">
-                <span className="text-2xl md:text-3xl font-black text-[#9D00FF] leading-none shrink-0">02</span>
-                <div>
-                  <p className="text-white font-semibold text-base md:text-lg mb-1">Iniziare a generare opportunità vere</p>
-                  <p className="text-gray-400 font-light text-sm">Lead reali, pipeline attiva, risultati misurabili.</p>
-                </div>
-              </div>
+            <div className="flex items-center gap-3 pt-2">
+              <p className="text-muted-foreground text-sm">
+                <span className="text-foreground font-medium">CORAJE</span> si legge <em>co-ra-he</em> — in spagnolo.
+              </p>
+              <button
+                onClick={pronounceCoraje}
+                title="Ascolta la pronuncia"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
             </div>
-            <p className="text-gray-300 font-light text-sm md:text-base max-w-2xl leading-relaxed">
-              Lavoro con aziende che hanno un obiettivo chiaro: crescere. E che sanno che, per farlo, serve una cosa spesso sottovalutata: il coraggio (sì, il famoso{" "}
-              <span className="text-[#FF007A] font-semibold italic">coraje</span>) di cambiare approccio.
-            </p>
-          </div>
-        </div>
 
-        {/* Il senso di CORAJE */}
-        <div className="mt-12 md:mt-16" data-testid="story-sense-title">
-          <p className="text-primary font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
-          <h3 className="text-foreground text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Il senso di CORAJE</h3>
-          <p className="text-muted-foreground text-center text-base md:text-lg font-light mb-2 max-w-2xl mx-auto">
-            Un mix di strategia, concretezza e intuito umano.
-          </p>
-          <p className="text-muted-foreground text-center font-light text-sm md:text-base mb-8 md:mb-10 max-w-2xl mx-auto">
-            Nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
-          </p>
-          <p className="text-foreground font-semibold text-center text-base md:text-lg mb-6 md:mb-8">Ma soprattutto è una promessa:</p>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Evolvere, non solo esserci</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Lavorare con aziende che non si accontentano della visibilità, ma vogliono crescita vera.</p>
-            </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Strategie per chi ha coraggio nel DNA</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Chi ha paura di cambiare approccio non è il mio cliente ideale. E va bene così.</p>
-            </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7 sm:col-span-2 md:col-span-1">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Marketing come leva reale</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Trasformare ogni attività di marketing in un generatore di opportunità concrete e misurabili.</p>
-            </div>
+            <blockquote className="border-l-2 border-primary pl-4 text-foreground font-medium italic text-sm md:text-base leading-relaxed text-muted-foreground">
+              "CORAJE non è un acronimo. Sono io, ma soprattutto è ciò che porto nei progetti che costruisco."
+            </blockquote>
           </div>
-        </div>
 
-        {/* Closing */}
-        <div className="mt-12 md:mt-16 relative" data-testid="story-why-title">
-          <div className="text-center py-10 md:py-16 px-6 md:px-8 rounded-2xl md:rounded-3xl border border-border relative overflow-hidden bg-muted/20">
-            <div className="absolute inset-0 opacity-5">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FF007A] via-transparent to-[#9D00FF]" />
+          {/* Right: Jessica card */}
+          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-5 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+            <div className="flex items-center gap-4 mb-6">
+              <img
+                src="/jessica.png"
+                alt="Jessica Roccia"
+                className="w-14 h-14 rounded-full object-cover object-top ring-2 ring-primary/30 shrink-0"
+              />
+              <div>
+                <h3 className="text-foreground text-lg font-bold">Jessica Roccia</h3>
+                <p className="text-xs font-medium" style={{ color: '#FF007A' }}>Digital Marketing & Lead Generation</p>
+              </div>
             </div>
-            <p className="text-primary font-semibold uppercase tracking-widest text-xs md:text-sm mb-4 md:mb-6">Il coraggio di scegliere</p>
-            <h3 className="text-foreground text-2xl md:text-4xl font-bold mb-6 md:mb-10 leading-tight">Perché oggi non basta più comunicare.</h3>
-            <div className="max-w-xl mx-auto space-y-4 mb-8 md:mb-12">
-              <p className="text-foreground text-xl md:text-3xl">Serve scegliere.</p>
-              <p className="text-muted-foreground text-lg md:text-xl font-light">
-                E chi sceglie di crescere davvero, prima o poi, incontra il coraggio.
+            <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
+              <p>
+                Ho sempre avuto un problema: <strong className="text-foreground">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e finisce per ottimizzare campagne, funnel e CRM.
+              </p>
+              <p>
+                Anni di esperienza in aziende e agenzie, soprattutto nel B2B, dove la lead generation non è una moda — è una questione di sopravvivenza.
+              </p>
+              <p className="text-foreground font-medium italic text-sm border-t border-border pt-3">
+                "I dati sono fondamentali, ma le decisioni le prendono le persone."
               </p>
             </div>
 
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
+              {[
+                { val: 'B2B', label: 'Focus principale' },
+                { val: '360°', label: 'Approccio' },
+                { val: 'ROI', label: 'Obiettivo reale' },
+              ].map(({ val, label }) => (
+                <div key={label} className="text-center">
+                  <p className="text-lg font-black gradient-text">{val}</p>
+                  <p className="text-xs text-muted-foreground">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* What I do — light strip */}
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10 mb-12 md:mb-16" data-testid="story-whatido-title">
+          <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-2">Cosa faccio oggi</p>
+          <p className="text-foreground text-xl md:text-2xl font-bold mb-6 md:mb-8 leading-snug max-w-xl">
+            Aiuto aziende a smettere di "fare marketing" e iniziare a generare opportunità vere.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              { num: '01', color: '#FF5E00', title: 'Basta attività senza strategia', desc: 'Visibilità senza conversioni non è marketing — è rumore.' },
+              { num: '02', color: '#9D00FF', title: 'Lead reali, pipeline attiva', desc: 'Risultati misurabili che il tuo team commerciale può davvero lavorare.' },
+            ].map(({ num, color, title, desc }) => (
+              <div key={num} className="flex items-start gap-4 p-4 rounded-xl border border-border bg-background">
+                <span className="text-2xl font-black shrink-0 leading-none mt-0.5" style={{ color }}>{num}</span>
+                <div>
+                  <p className="text-foreground font-semibold text-sm mb-1">{title}</p>
+                  <p className="text-muted-foreground text-xs leading-relaxed">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Philosophy — 3 compact cards */}
+        <div data-testid="story-sense-title">
+          <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-2 text-center">La filosofia</p>
+          <h3 className="text-foreground text-2xl md:text-3xl font-bold text-center mb-2">Il senso di CORAJE</h3>
+          <p className="text-muted-foreground text-center text-sm font-light mb-8 max-w-lg mx-auto">
+            Puoi avere tutti i tool del mondo, ma senza coraggio restano solo strumenti.
+          </p>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[
+              {
+                icon: <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />,
+                title: 'Evolvere, non solo esserci',
+                desc: 'Crescita vera, non semplice visibilità.',
+              },
+              {
+                icon: <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />,
+                title: 'Coraggio nel DNA',
+                desc: 'Chi teme di cambiare approccio non è il mio cliente ideale.',
+              },
+              {
+                icon: <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
+                title: 'Marketing come leva reale',
+                desc: 'Ogni attività diventa un generatore di opportunità concrete.',
+              },
+            ].map(({ icon, title, desc }) => (
+              <div key={title} className="group rounded-2xl border border-border bg-card hover:border-primary/40 transition-all duration-300 p-5">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                  <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    {icon}
+                  </svg>
+                </div>
+                <p className="text-foreground font-semibold text-sm mb-1.5 leading-snug">{title}</p>
+                <p className="text-muted-foreground text-xs leading-relaxed">{desc}</p>
+              </div>
+            ))}
           </div>
         </div>
 
