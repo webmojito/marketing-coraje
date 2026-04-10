@@ -104,21 +104,9 @@ export function Story() {
             ))}
           </div>
 
-          {/* Right: Jessica card */}
-          <div
-            className="rounded-2xl border bg-card p-6 md:p-8 relative overflow-hidden transition-all duration-300"
-            style={{ borderColor: 'hsl(var(--border))' }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(157,0,255,0.14), 0 0 60px rgba(157,0,255,0.08)';
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
-              (e.currentTarget as HTMLElement).style.boxShadow = '';
-            }}
-          >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-5 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-            <div className="flex items-center gap-4 mb-6">
+          {/* Right: Jessica — open layout, no box */}
+          <div className="space-y-5">
+            <div className="flex items-center gap-4">
               <img
                 src="/jessica.png"
                 alt="Jessica Roccia"
@@ -129,30 +117,16 @@ export function Story() {
                 <p className="text-xs font-medium gradient-text leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
               </div>
             </div>
-            <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
+            <div className="space-y-4 text-muted-foreground text-base font-light leading-relaxed">
               <p>
-                Nella vita ho sempre avuto un problema: <strong className="text-primary font-bold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
+                Nella vita ho sempre avuto un problema: <strong className="text-foreground font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
               </p>
               <p>
                 E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
               </p>
               <p>
-                Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-primary font-bold">una questione di sopravvivenza.</strong>
+                Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-foreground font-semibold">una questione di sopravvivenza.</strong>
               </p>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
-              {[
-                { val: 'B2B', label: 'Focus principale' },
-                { val: '360°', label: 'Approccio' },
-                { val: 'ROI', label: 'Obiettivo reale' },
-              ].map(({ val, label }) => (
-                <div key={label} className="text-center">
-                  <p className="text-lg font-black gradient-text">{val}</p>
-                  <p className="text-xs text-muted-foreground">{label}</p>
-                </div>
-              ))}
             </div>
           </div>
         </div>
