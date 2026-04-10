@@ -200,10 +200,6 @@ export function Hero() {
         WebkitMaskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
       }} />
 
-      {/* Scanning beam */}
-      <div className="absolute hero-scan z-[3] left-0 right-0 h-[1.5px] pointer-events-none"
-        style={{ background:'linear-gradient(90deg,transparent 0%,rgba(255,0,122,0.6) 35%,rgba(157,0,255,0.6) 65%,transparent 100%)' }} />
-
       {/* Vignette */}
       <div className="absolute inset-0 z-[4] pointer-events-none"
         style={{ background:'radial-gradient(ellipse at 50% 42%,transparent 32%,rgba(0,0,0,0.88) 100%)' }} />
