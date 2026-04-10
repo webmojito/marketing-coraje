@@ -22,7 +22,18 @@ export function Contact() {
 
           {/* Right column - form + chiacchiere */}
           <div className="flex flex-col gap-5 md:gap-6">
-            <div className="bg-card border border-border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg">
+            <div
+              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
               <form className="space-y-4 md:space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
                 {/* Nome + Cognome: 1 col on mobile, 2 col on sm+ */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
@@ -58,7 +69,18 @@ export function Contact() {
             </div>
 
             {/* Chiacchiere block */}
-            <div className="bg-card border border-border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4">
+            <div
+              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.55)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
               <div className="flex items-center gap-3">
                 <img
                   src="/jessica.png"
