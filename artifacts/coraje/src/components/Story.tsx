@@ -112,7 +112,7 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">E sì, anche un po' di Spagna.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa. Da lì ho portato a casa il nome.
+                  Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa.
                 </p>
               </div>
             </div>
