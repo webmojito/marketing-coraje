@@ -46,13 +46,13 @@ export function Story() {
               <p className="text-[#FF007A] font-medium mb-6">Digital Marketing Strategist & Lead Generation Expert</p>
               <div className="space-y-4 text-gray-300 font-light leading-relaxed text-base">
                 <p>
-                  Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
+                  Nella vita ho sempre avuto un problema: <strong className="text-[#FF007A] font-bold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
                 </p>
                 <p>
                   <span className="text-white font-medium">E sì.</span> Ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
                 </p>
                 <p>
-                  Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma una questione di sopravvivenza.
+                  Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-[#FF007A] font-bold">una questione di sopravvivenza.</strong>
                 </p>
                 <p>
                   Ho gestito strategie multicanale, campagne adv, automation, CRM in contesti strutturati e multinazionali. Tradotto: se c'è un canale digitale che genera lead, probabilmente ci ho litigato almeno una volta.
