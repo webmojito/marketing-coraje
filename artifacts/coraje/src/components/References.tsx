@@ -1,39 +1,43 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Monitor, ShieldCheck, Megaphone, TrendingUp, type LucideIcon } from "lucide-react";
 
-const references: { id: number; role: string; sector: string; text: string; icon: LucideIcon }[] = [
+const references: { id: number; role: string; sector: string; highlight: string; text: string; icon: LucideIcon }[] = [
   {
     id: 1,
     role: "Senior Digital Marketing",
     sector: "Settore IT",
     icon: Monitor,
-    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare in una collega: entusiasmo, creatività e una forte concretezza negli obiettivi. Nel campo del digital marketing, Jessica è un vero punto di riferimento: esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco. È la classica persona che non si ferma mai davanti a una sfida, ma la affronta con sorriso, curiosità e grinta contagiosa.",
+    highlight: "Unisce strategia e creatività con risultati davvero tangibili.",
+    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco — con sorriso, curiosità e grinta contagiosa.",
   },
   {
     id: 2,
     role: "Product Manager",
     sector: "Settore Cybersecurity",
     icon: ShieldCheck,
-    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi riesce sempre a trovare il punto centrale: il valore reale di un prodotto, il messaggio giusto e la strategia Go-To-Market che lo porta davvero al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio.",
+    highlight: "Lavorare con Jessica è un enorme privilegio.",
+    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale — il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione.",
   },
   {
     id: 3,
     role: "Marketing & Communication Manager",
     sector: "Marketing Agency",
     icon: Megaphone,
-    text: "Jessica è una giovane professionista che farà molta strada. Determinata, precisa e proattiva, durante il tempo in cui abbiamo lavorato insieme ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e capacità di analisi. Nonostante la giovane età, Jessica possiede una maturità professionale che trascende i suoi anni. Ha gestito progetti di marketing complessi con una padronanza che di solito si osserva in professionisti senior. Oltre alle competenze tecniche, Jessica si è dimostrata una collega allegra e stimolante, sempre pronta a offrire nuove idee e a motivare il team. La sua energia positiva e il suo impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
+    highlight: "Una maturità professionale che trascende i suoi anni.",
+    text: "Determinata, precisa e proattiva. Ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e analisi. Ha gestito progetti complessi con una padronanza che di solito si osserva in professionisti senior. La sua energia positiva e l'impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
   },
   {
     id: 4,
     role: "Marketing & Sales Manager",
     sector: "Settore Finance",
     icon: TrendingUp,
-    text: "Ho avuto il piacere di lavorare con Jessica su diversi progetti digitali, e posso dire senza esitazione che è la collega ideale. Ho sempre apprezzato la sua capacità di sviluppare strategie efficaci e ben strutturate. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. È una professionista precisa, autonoma e con un'ottima comprensione del mercato. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la sua creatività e la capacità di dare un'identità riconoscibile ai progetti. Il suo stile — coerente e distintivo — diventa un vero e proprio marchio visivo e comunicativo, in grado di rafforzare il posizionamento del brand. Una risorsa preziosa in qualsiasi team di digital marketing.",
+    highlight: "Il suo stile diventa un vero e proprio marchio visivo e comunicativo.",
+    text: "Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti — coerente e distintiva, in grado di rafforzare il posizionamento del brand.",
   },
 ];
 
 const LinkedInIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
   </svg>
 );
@@ -53,7 +57,7 @@ export function References() {
 
   useEffect(() => {
     if (paused) return;
-    const t = setInterval(next, 5000);
+    const t = setInterval(next, 6000);
     return () => clearInterval(t);
   }, [paused, next]);
 
@@ -64,8 +68,8 @@ export function References() {
     <section id="references" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
 
-        <div className="text-center mb-10">
-          <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono</p>
+        <div className="text-center mb-10 md:mb-14">
+          <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono di me</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
             Referenze
           </h2>
@@ -83,43 +87,75 @@ export function References() {
           {/* Card */}
           <div
             key={current}
-            className="bg-card border border-border rounded-3xl p-8 md:p-12 flex flex-col gap-6 shadow-sm"
-            style={{ animation: 'fadeIn 0.4s ease' }}
+            className="relative overflow-hidden rounded-3xl flex flex-col"
+            style={{
+              animation: 'fadeIn 0.45s ease',
+              background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
+              border: '1px solid rgba(255,0,122,0.18)',
+              boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
+            }}
             data-testid={`reference-card-${ref.id}`}
           >
-            {/* Quote mark */}
-            <svg className="w-10 h-10 text-primary/20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-            </svg>
+            {/* Top accent bar */}
+            <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
 
-            <p className="text-foreground text-lg md:text-xl font-light leading-relaxed italic flex-1">
-              "{ref.text}"
-            </p>
+            {/* Ambient glow */}
+            <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-10"
+              style={{ background: 'radial-gradient(circle, #FF007A 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
+            <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
+              style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
 
-            <div className="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center shrink-0 shadow-sm">
-                  <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground text-sm">{ref.role}</p>
-                  <p className="text-muted-foreground text-xs">{ref.sector}</p>
-                </div>
+            <div className="relative p-8 md:p-12 flex flex-col gap-6">
+
+              {/* Quote mark + highlight */}
+              <div className="flex items-start gap-4">
+                <svg className="w-12 h-12 shrink-0 mt-1 opacity-90" fill="url(#quoteGrad)" viewBox="0 0 24 24">
+                  <defs>
+                    <linearGradient id="quoteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FF007A" />
+                      <stop offset="100%" stopColor="#9D00FF" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
+                  {ref.highlight}
+                </p>
               </div>
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#0A66C2] text-xs font-medium bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-3 py-1.5 transition-all"
-                data-testid={`reference-linkedin-${ref.id}`}
-              >
-                <LinkedInIcon />
-                Referenza verificata LinkedIn
-              </a>
+
+              {/* Full text */}
+              <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
+                {ref.text}
+              </p>
+
+              {/* Footer */}
+              <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
+                    <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-white text-sm">{ref.role}</p>
+                    <p className="text-gray-500 text-xs">{ref.sector}</p>
+                  </div>
+                </div>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+                  style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
+                  data-testid={`reference-linkedin-${ref.id}`}
+                >
+                  <LinkedInIcon />
+                  Verificata su LinkedIn
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Controls — visibili solo con più referenze */}
+          {/* Controls */}
           {references.length > 1 && (
             <div className="flex items-center justify-between mt-6">
               <button
@@ -130,13 +166,16 @@ export function References() {
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              {/* Dots */}
               <div className="flex gap-2">
                 {references.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => { setCurrent(i); setPaused(true); }}
-                    className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-8 bg-primary' : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'}`}
+                    className="h-2 rounded-full transition-all duration-300"
+                    style={{
+                      width: i === current ? '2rem' : '0.5rem',
+                      background: i === current ? 'linear-gradient(90deg, #FF007A, #9D00FF)' : 'rgba(255,255,255,0.15)',
+                    }}
                     aria-label={`Vai alla referenza ${i + 1}`}
                   />
                 ))}
