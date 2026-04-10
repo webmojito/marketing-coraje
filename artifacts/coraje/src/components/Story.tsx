@@ -43,7 +43,7 @@ export function Story() {
             <div className="bg-[#2d3748] rounded-3xl p-8 relative overflow-hidden shadow-xl">
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF007A] to-[#9D00FF] opacity-10 blur-[60px] rounded-full translate-x-1/3 -translate-y-1/3" />
               <h3 className="text-white text-2xl font-bold mb-1">Jessica Roccia</h3>
-              <p className="text-[#FF007A] font-medium mb-6">Digital Marketing Strategist & Lead Generation Expert</p>
+              <p className="gradient-text font-medium mb-6">Digital Marketing Strategist & Lead Generation Expert</p>
               <div className="space-y-4 text-gray-300 font-light leading-relaxed text-base">
                 <p>
                   Nella vita ho sempre avuto un problema: <strong className="text-[#FF007A] font-bold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
