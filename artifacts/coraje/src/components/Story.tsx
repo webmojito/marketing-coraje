@@ -171,6 +171,14 @@ export function Story() {
                 </div>
               </div>
             </div>
+
+            {/* Closing statement */}
+            <div className="flex items-stretch gap-4 pt-1">
+              <div className="w-0.5 rounded-full shrink-0" style={{ background: 'linear-gradient(180deg, #FF007A, #FF5E00)' }} />
+              <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                Coraje non è un acronimo, ma uno stile di vita che porto con me in ogni progetto.
+              </p>
+            </div>
           </div>
         </div>
 
