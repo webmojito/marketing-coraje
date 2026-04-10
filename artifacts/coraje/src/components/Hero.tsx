@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
 const NUM_STARS = 240;
@@ -10,16 +10,16 @@ function mkStar(W: number, H: number): Star {
 }
 
 const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&!?";
+const SCRAMBLE_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
 
 function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
-  const [display, setDisplay] = useState<string[]>(() => Array.from({ length: text.length }, () => ''));
+  const [display, setDisplay] = useState<string[]>(() => text.split('').map(() => ''));
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => {
       setVisible(true);
-      const totalFrames = 18;
+      const totalFrames = 16;
       let frame = 0;
 
       const tick = setInterval(() => {
@@ -27,7 +27,6 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
         const lockedAt = Math.floor((frame / totalFrames) * text.length);
         setDisplay(
           text.split('').map((ch, i) => {
-            if (ch === ' ') return ' ';
             if (i < lockedAt) return ch;
             return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
           })
@@ -46,12 +45,8 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
 
   return (
     <span
-      className={`inline-block transition-opacity duration-150 ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
-      style={{
-        opacity: visible ? 1 : 0,
-        fontVariantNumeric: 'tabular-nums',
-        letterSpacing: visible ? undefined : '0.02em',
-      }}
+      className={`inline-block ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
+      style={{ display: visible ? 'inline-block' : 'none' }}
     >
       {display.join('')}
     </span>
@@ -111,7 +106,8 @@ export function Hero() {
     const resize = () => {
       canvas.width  = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      starsRef.current = Array.from({ length: NUM_STARS }, () => mkStar(canvas.width, canvas.height));
+      const numStars = window.innerWidth < 768 ? 100 : NUM_STARS;
+      starsRef.current = Array.from({ length: numStars }, () => mkStar(canvas.width, canvas.height));
     };
     resize();
     window.addEventListener('resize', resize);
@@ -158,16 +154,16 @@ export function Hero() {
 
   /* Words with start delay (ms) for scramble stagger */
   const words: { text: string; gradient: boolean; br?: boolean; delay: number }[] = [
-    { text: 'Strategie',  gradient: false, delay: 500 },
-    { text: 'digitali',   gradient: false, delay: 650,  br: true },
-    { text: 'per',        gradient: true,  delay: 800  },
-    { text: 'aziende',    gradient: true,  delay: 920  },
-    { text: 'che',        gradient: true,  delay: 1030 },
-    { text: 'hanno',      gradient: true,  delay: 1130 },
-    { text: 'il',         gradient: true,  delay: 1220 },
-    { text: 'coraggio',   gradient: true,  delay: 1320, br: true },
-    { text: 'di',         gradient: false, delay: 1520 },
-    { text: 'crescere.',  gradient: false, delay: 1620 },
+    { text: 'Strategie',  gradient: false, delay: 400  },
+    { text: 'digitali',   gradient: false, delay: 520,  br: true },
+    { text: 'per',        gradient: true,  delay: 640  },
+    { text: 'aziende',    gradient: true,  delay: 740  },
+    { text: 'che',        gradient: true,  delay: 830  },
+    { text: 'hanno',      gradient: true,  delay: 910  },
+    { text: 'il',         gradient: true,  delay: 980  },
+    { text: 'coraggio',   gradient: true,  delay: 1060, br: true },
+    { text: 'di',         gradient: false, delay: 1230 },
+    { text: 'crescere.',  gradient: false, delay: 1310 },
   ];
 
   return (
@@ -206,7 +202,7 @@ export function Hero() {
 
       {/* ════ CONTENT ════ */}
       <div
-        className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative"
+        className="container mx-auto px-6 z-10 flex flex-col items-stretch text-center text-white relative"
         style={{ transform:`rotateX(${tiltX}deg) rotateY(${tiltY}deg)`, transformStyle:'preserve-3d' }}
       >
         {/* Badge typewriter */}
@@ -221,16 +217,14 @@ export function Hero() {
 
         {/* Headline — scramble decode effect */}
         <h1
-          className="font-bold tracking-tight text-center w-full max-w-5xl"
-          style={{ fontSize:'clamp(2.1rem,5.8vw,4.4rem)', lineHeight:1.18, transform:'translateZ(38px)', marginBottom:'0.5rem' }}
+          className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
+          style={{ fontSize:'clamp(0.9rem,4.5vw,4.4rem)', lineHeight:1.22, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
         >
           {words.map((w, i) => (
-            <span key={i} style={{ display:'inline' }}>
-              <span style={{ display:'inline-block', marginRight:'0.28em' }}>
-                <ScrambleWord text={w.text} startDelay={w.delay} gradient={w.gradient} />
-              </span>
-              {w.br && <br className="hidden md:block" />}
-            </span>
+            <Fragment key={i}>
+              <ScrambleWord text={w.text} startDelay={w.delay} gradient={w.gradient} />
+              {w.br && <span className="hidden md:block" style={{ flexBasis:'100%', height:0 }} />}
+            </Fragment>
           ))}
         </h1>
 

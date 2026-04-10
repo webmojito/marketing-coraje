@@ -123,7 +123,7 @@ export function Story() {
               />
               <div>
                 <h3 className="text-foreground text-lg font-bold">Jessica Roccia</h3>
-                <p className="text-xs font-medium gradient-text whitespace-nowrap">Digital Marketing Strategist & Lead Generation Expert</p>
+                <p className="text-xs font-medium gradient-text leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
               </div>
             </div>
             <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
