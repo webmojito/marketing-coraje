@@ -59,18 +59,25 @@ export function Story() {
               </p>
             </div>
 
-            {/* Jessica author block */}
-            <div className="flex items-center gap-4 pt-4 mt-2 border-t border-border">
-              <img
-                src="/jessica.png"
-                alt="Jessica Roccia"
-                className="w-14 h-14 rounded-full object-cover object-top shrink-0"
-                style={{ boxShadow: '0 0 0 2px rgba(255,0,122,0.3)' }}
-              />
-              <div>
-                <p className="text-foreground font-bold">Jessica Roccia</p>
-                <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
-              </div>
+            {/* Stats boxes */}
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              {[
+                { value: '6+', label: 'anni nel marketing', color: '#FF007A' },
+                { value: 'B2B', label: 'focus primario', color: '#00C2CB' },
+                { value: 'Lead Gen', label: 'specializzazione', color: '#9D00FF' },
+                { value: 'EU', label: 'contesti multinazionali', color: '#FF5E00' },
+              ].map(({ value, label, color }) => (
+                <div
+                  key={value}
+                  className="rounded-xl p-3 flex flex-col gap-1 transition-all duration-300"
+                  style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,255,255,0.07)' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.border = `1px solid ${color}55`; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.07)'; }}
+                >
+                  <p className="text-lg font-black leading-none" style={{ color }}>{value}</p>
+                  <p className="text-gray-400 text-xs leading-snug">{label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -150,34 +157,6 @@ export function Story() {
             </div>
 
           </div>
-        </div>
-
-        {/* Stats strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12 md:mb-20">
-          {[
-            { value: '6+', label: 'anni nel digital marketing', color: '#FF007A' },
-            { value: 'B2B', label: 'focus primario', color: '#00C2CB' },
-            { value: 'Lead Gen', label: 'specializzazione core', color: '#9D00FF' },
-            { value: 'EU', label: 'contesti multinazionali', color: '#FF5E00' },
-          ].map(({ value, label, color }) => (
-            <div
-              key={value}
-              className="relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between transition-all duration-300"
-              style={{ background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)', border: '1px solid rgba(255,255,255,0.07)' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.border = `1px solid ${color}44`;
-                (e.currentTarget as HTMLElement).style.boxShadow = `0 6px 24px ${color}18`;
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.07)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <div className="w-8 h-0.5 rounded-full mb-4" style={{ background: color }} />
-              <p className="text-2xl md:text-3xl font-black leading-none mb-2" style={{ color }}>{value}</p>
-              <p className="text-gray-400 text-xs leading-snug">{label}</p>
-            </div>
-          ))}
         </div>
 
         {/* Cosa faccio oggi */}
