@@ -185,7 +185,7 @@ export function Story() {
             <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-6">Il coraggio di scegliere</p>
             <h3 className="text-foreground text-3xl md:text-4xl font-bold mb-10 leading-tight">Perché oggi non basta più comunicare.</h3>
             <div className="max-w-xl mx-auto space-y-5 mb-12">
-              <p className="text-foreground text-2xl md:text-3xl font-bold">Serve scegliere.</p>
+              <p className="text-foreground text-2xl md:text-3xl">Serve scegliere.</p>
               <p className="text-muted-foreground text-xl font-light">
                 E chi sceglie di crescere davvero, prima o poi, incontra il coraggio.
               </p>
