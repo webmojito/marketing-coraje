@@ -19,9 +19,10 @@ export function Hero() {
           <span className="gradient-text">per aziende che hanno il coraggio</span> di crescere.
         </h1>
         
-        <p className="text-lg md:text-2xl text-gray-300 mb-10 max-w-2xl font-light">
-          Per aziende che fanno del coraggio una strategia.
-        </p>
+        <div className="mb-10 flex flex-col items-center gap-1">
+          <p className="text-xl md:text-2xl font-semibold text-white tracking-tight" data-testid="hero-name">Jessica Roccia</p>
+          <p className="text-base md:text-lg text-gray-300 font-light" data-testid="hero-title">Digital Marketing Strategist & Lead Generation Expert</p>
+        </div>
         
         <Button 
           size="lg" 
