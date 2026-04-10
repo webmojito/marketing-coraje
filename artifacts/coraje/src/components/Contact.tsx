@@ -11,7 +11,7 @@ export function Contact() {
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground tracking-tight" data-testid="contact-title">
               Hai il coraggio di crescere? <br />
-              <span className="gradient-text">Facciamo due chiacchiere.</span>
+              <span className="gradient-text">Parliamone.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
               Compila il modulo e verrai ricontattato per un <strong className="text-foreground font-semibold">test di coraggio</strong>: una chiamata strategica in cui analizzeremo il tuo processo di acquisizione e capiremo, senza filtri, se ha senso crescere insieme.
@@ -28,6 +28,7 @@ export function Contact() {
                 </div>
               </div>
 
+              <p className="text-sm font-semibold text-foreground">Vuoi fare prima due chiacchiere?</p>
               <div className="flex items-center gap-3">
                 <a
                   href="https://wa.me/393457020270"
