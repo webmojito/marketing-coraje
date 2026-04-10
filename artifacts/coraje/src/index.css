@@ -372,7 +372,15 @@
   animation-delay: 1.5s;
 }
 
-/* Badge shimmer border */
+/* Badge arrow pulse */
+@keyframes hero-arrow-pulse {
+  0%, 100% { transform: translateY(0) scale(1);   opacity: 1;    }
+  50%       { transform: translateY(-3px) scale(1.18); opacity: 0.75; }
+}
+.hero-arrow {
+  animation: hero-arrow-pulse 2s ease-in-out infinite;
+  transform-origin: center;
+}
 
 /* CTA button shimmer sweep */
 @keyframes hero-btn-sweep {
