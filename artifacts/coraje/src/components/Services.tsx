@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid } from "lucide-react";
+import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap } from "lucide-react";
 import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
@@ -300,6 +300,36 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             </Card>
           ))}
         </div>
+
+        {/* B2B sector strip */}
+        {serviceMode === 'b2b' && (
+          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
+            <p className="font-semibold uppercase tracking-widest text-xs mb-1 text-center" style={{ color: c.text }}>
+              Specializzazione settore
+            </p>
+            <p className="text-center text-muted-foreground text-xs mb-6">
+              Esperienza diretta nei mercati più esigenti.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {[
+                { label: 'Software House', Icon: Code2 },
+                { label: 'Cybersecurity',  Icon: ShieldCheck },
+                { label: 'Finance',        Icon: TrendingUp },
+                { label: 'Farma',          Icon: FlaskConical },
+                { label: 'Formazione',     Icon: GraduationCap },
+              ].map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className="inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 transition-all duration-200 cursor-default"
+                  style={{ background: c.light, borderColor: c.border, color: c.text }}
+                >
+                  <Icon className="w-4 h-4 shrink-0" style={{ color: c.text }} />
+                  <span className="text-sm font-semibold">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* B2C process strip */}
         {serviceMode === 'b2c' && (
