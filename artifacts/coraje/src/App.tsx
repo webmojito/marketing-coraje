@@ -7,7 +7,6 @@ import { CaseStudies } from './components/CaseStudies';
 import { References } from './components/References';
 import { Contact } from './components/Contact';
 import { CursorGlow } from './components/CursorGlow';
-import { BackToTop } from './components/BackToTop';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -84,7 +83,6 @@ function App() {
     <TooltipProvider>
       <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary">
         <CursorGlow />
-        <BackToTop />
 
         {/* Floating WhatsApp button */}
         <a
