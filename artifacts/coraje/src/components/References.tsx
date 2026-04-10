@@ -69,7 +69,7 @@ export function References() {
       <div className="container mx-auto px-4 max-w-4xl">
 
         <div className="text-center mb-10 md:mb-14">
-          <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono di me</p>
+          <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
             Referenze
           </h2>
