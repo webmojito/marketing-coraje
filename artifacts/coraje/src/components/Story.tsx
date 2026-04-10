@@ -147,7 +147,7 @@ export function Story() {
                   <p className="text-gray-400 font-light text-sm">Basta attività senza strategia. Basta visibilità senza conversioni.</p>
                 </div>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)]">
+              <div className="bg-white/5 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300" style={{ border: '1px solid rgba(157,0,255,0.35)', boxShadow: '0 0 0 0 transparent' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.7)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 30px rgba(157,0,255,0.12)'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 0 transparent'; }}>
                 <span className="text-2xl md:text-3xl font-black text-[#9D00FF] leading-none shrink-0">02</span>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg mb-1">Iniziare a generare opportunità vere</p>
