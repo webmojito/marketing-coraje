@@ -220,7 +220,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <p className="font-semibold uppercase tracking-widest text-xs mb-2" style={{ color: c.text }}>
-                  Il metodo CoraJE
+                  Il metodo
                 </p>
                 <h3 className="text-foreground text-2xl md:text-3xl font-bold mb-2 leading-snug">
                   Niente campagne spot.<br className="hidden md:block" /> Solo risultati che restano.
@@ -255,7 +255,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <p className="font-semibold uppercase tracking-widest text-xs mb-2" style={{ color: c.text }}>
-                  Il metodo Artigiano Digitale
+                  Il metodo
                 </p>
                 <h3 className="text-foreground text-2xl md:text-3xl font-bold mb-2 leading-snug">
                   Il tuo sito. Prima lo vedi,<br className="hidden md:block" /> poi decidi.
