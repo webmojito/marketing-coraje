@@ -40,6 +40,18 @@ const b2bServices = [
     ]
   },
   {
+    id: "advertising",
+    title: "Performance Marketing",
+    tagline: "Investimenti pubblicitari che generano risultati.",
+    description: "Campagne advertising orientate alla lead generation e al ROI.",
+    items: [
+      "Strategia advertising (Meta, Google, LinkedIn)",
+      "Creazione e gestione campagne e targeting avanzato",
+      "Ottimizzazione continua (CPC, CPL, ROI)",
+      "Reporting chiaro e orientato al business"
+    ]
+  },
+  {
     id: "outbound",
     title: "Outbound & Cold Calls",
     tagline: "Per aziende che hanno il coraggio di andare a prendere i clienti.",
@@ -61,18 +73,6 @@ const b2bServices = [
       "Copywriting strategico",
       "Ottimizzazione performance e CRO",
       "Integrazione con CRM e strumenti marketing"
-    ]
-  },
-  {
-    id: "advertising",
-    title: "Performance Marketing",
-    tagline: "Investimenti pubblicitari che generano risultati.",
-    description: "Campagne advertising orientate alla lead generation e al ROI.",
-    items: [
-      "Strategia advertising (Meta, Google, LinkedIn)",
-      "Creazione e gestione campagne e targeting avanzato",
-      "Ottimizzazione continua (CPC, CPL, ROI)",
-      "Reporting chiaro e orientato al business"
     ]
   }
 ];
