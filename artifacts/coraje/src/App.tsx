@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Story } from './components/Story';
@@ -10,7 +10,10 @@ import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+export type ServiceMode = 'b2b' | 'b2c';
+
 function App() {
+  const [serviceMode, setServiceMode] = useState<ServiceMode>('b2b');
 
   /* ── Scroll-reveal IntersectionObserver ── */
   useEffect(() => {
@@ -80,11 +83,11 @@ function App() {
     <TooltipProvider>
       <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary">
         <CursorGlow />
-        <Navbar />
+        <Navbar serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
         <main>
           <Hero />
           <Story />
-          <Services />
+          <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
           <CaseStudies />
           <References />
           <Contact />

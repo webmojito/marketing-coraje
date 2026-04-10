@@ -1,31 +1,11 @@
-import { useState, useRef, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, ChevronDown, Building2, Store } from "lucide-react";
+import { CheckCircle2, ArrowRight, Building2, Store } from "lucide-react";
+import type { ServiceMode } from '../App';
 
-const COLORS = {
-  b2b: {
-    hex: "#FF007A",
-    light: "rgba(255,0,122,0.10)",
-    border: "rgba(255,0,122,0.30)",
-    shadow: "rgba(255,0,122,0.12)",
-    bg: "rgba(255,0,122,0.08)",
-    text: "#FF007A",
-    label: "B2B — Aziende",
-    icon: Building2,
-  },
-  b2c: {
-    hex: "#2563EB",
-    light: "rgba(37,99,235,0.10)",
-    border: "rgba(37,99,235,0.30)",
-    shadow: "rgba(37,99,235,0.12)",
-    bg: "rgba(37,99,235,0.08)",
-    text: "#2563EB",
-    label: "B2C — Attività locali",
-    icon: Store,
-  },
-} as const;
-
-type Tab = keyof typeof COLORS;
+const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
+  b2b: { hex: '#FF007A', light: 'rgba(255,0,122,0.10)', border: 'rgba(255,0,122,0.30)', shadow: 'rgba(255,0,122,0.12)', text: '#FF007A' },
+  b2c: { hex: '#2563EB', light: 'rgba(37,99,235,0.10)',  border: 'rgba(37,99,235,0.30)',  shadow: 'rgba(37,99,235,0.12)',  text: '#2563EB' },
+};
 
 const b2bServices = [
   {
@@ -44,7 +24,7 @@ const b2bServices = [
     id: "s-marketing",
     title: "S-Marketing (Sales + Marketing)",
     tagline: "Marketing e vendite, finalmente dalla stessa parte.",
-    description: "Allineamento marketing e sales per eliminare dispersioni, incomprensioni e lead inutili. Un sistema in cui ogni attività di marketing supporta concretamente il processo commerciale.",
+    description: "Allineamento marketing e sales per eliminare dispersioni, incomprensioni e lead inutili.",
     items: [
       "Allineamento obiettivi marketing & sales",
       "Definizione funnel condiviso e processi di handover",
@@ -80,7 +60,7 @@ const b2bServices = [
     id: "outbound",
     title: "Outbound & Cold Calls",
     tagline: "Per aziende che hanno il coraggio di andare a prendere i clienti.",
-    description: "Costruzione di strategie outbound efficaci, dove il contatto diretto diventa un'opportunità. Dalla lista in excel alla presa di un appuntamento.",
+    description: "Costruzione di strategie outbound efficaci. Dalla lista in excel alla presa di un appuntamento.",
     items: [
       "Definizione target e liste qualificate",
       "Script e framework di contatto",
@@ -92,7 +72,7 @@ const b2bServices = [
     id: "web",
     title: "Siti Web & Landing Page",
     tagline: "Non solo belli: progettati per convertire.",
-    description: "Siti e landing page pensati per trasformare il traffico in contatti. Ogni elemento guida l'utente verso l'azione.",
+    description: "Siti e landing page pensati per trasformare il traffico in contatti.",
     items: [
       "Struttura UX/UI orientata alla conversione",
       "Copywriting strategico",
@@ -119,7 +99,7 @@ const b2cServices = [
     id: "visibilita",
     title: "Visibilità su Google",
     tagline: "Se non sei su Google, non esisti.",
-    description: "Un sito professionale è il biglietto da visita digitale della tua attività. Lo ottimizziamo per essere trovati dai clienti locali.",
+    description: "Un sito professionale ottimizzato per essere trovato dai clienti locali che cercano esattamente quello che offri.",
     items: [
       "SEO locale per comparire nelle ricerche di zona",
       "Google Business Profile configurato e ottimizzato",
@@ -128,15 +108,15 @@ const b2cServices = [
     ]
   },
   {
-    id: "prenotazioni",
-    title: "Prenotazioni & Contatti Online",
-    tagline: "I tuoi clienti prenotano, tu lavori.",
-    description: "Integriamo sistemi di prenotazione, form di contatto e chat WhatsApp direttamente nel sito, così non perdi nessuna opportunità.",
+    id: "sponsorizzazione",
+    title: "Sponsorizzazione Contenuti",
+    tagline: "Raggiungi i tuoi clienti dove passano il tempo.",
+    description: "Campagne pubblicitarie su Meta (Facebook e Instagram) e Google Ads pensate per portare clienti reali alla tua attività locale.",
     items: [
-      "Sistema di prenotazione online integrato",
-      "Form di contatto e richiesta preventivo",
-      "Collegamento diretto WhatsApp Business",
-      "Gestione orari, menu e servizi sempre aggiornati"
+      "Campagne Meta Ads su Facebook e Instagram geolocalizzate",
+      "Google Ads: ricerca locale, display e Performance Max",
+      "Creazione grafiche e contenuti per le inserzioni",
+      "Monitoraggio budget, risultati e ottimizzazione continua"
     ]
   },
   {
@@ -147,8 +127,8 @@ const b2cServices = [
     items: [
       "Strategia Instagram e Facebook per attività locali",
       "Contenuti che mostrano il vero valore del tuo lavoro",
-      "Campagne sponsorizzate geolocalizzate",
-      "Integrazione social nel sito per coerenza del brand"
+      "Integrazione social nel sito per coerenza del brand",
+      "Piano editoriale e gestione della community"
     ]
   },
   {
@@ -164,49 +144,33 @@ const b2cServices = [
     ]
   },
   {
-    id: "settori",
-    title: "Settori Supportati",
-    tagline: "Il metodo si adatta ad ogni realtà locale.",
-    description: "Lavoriamo con attività locali di ogni tipo, portando lo stesso approccio artigianale e orientato ai risultati.",
+    id: "prenotazioni",
+    title: "Prenotazioni & Contatti Online",
+    tagline: "I tuoi clienti prenotano, tu lavori.",
+    description: "Integriamo sistemi di prenotazione, form di contatto e chat WhatsApp direttamente nel sito.",
     items: [
-      "Ristoranti, bar e attività ristorative",
-      "Parrucchieri, barberie e centri estetici",
-      "Dentisti, medici e professionisti sanitari",
-      "Palestre, studi pilates e centri sportivi"
+      "Sistema di prenotazione online integrato",
+      "Form di contatto e richiesta preventivo",
+      "Collegamento diretto WhatsApp Business",
+      "Gestione orari, menu e servizi sempre aggiornati"
     ]
   }
 ];
 
-export function Services() {
-  const [tab, setTab] = useState<Tab>("b2b");
-  const [open, setOpen] = useState(false);
-  const dropRef = useRef<HTMLDivElement>(null);
-  const c = COLORS[tab];
-  const Icon = c.icon;
+interface ServicesProps {
+  serviceMode: ServiceMode;
+  onServiceModeChange: (mode: ServiceMode) => void;
+}
 
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropRef.current && !dropRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  const select = (t: Tab) => { setTab(t); setOpen(false); };
-
-  const services = tab === "b2b" ? b2bServices : b2cServices;
+export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
+  const c = COLORS[serviceMode];
+  const services = serviceMode === 'b2b' ? b2bServices : b2cServices;
 
   return (
-    <section
-      id="services"
-      aria-label="Servizi di Digital Marketing offerti da CORAJE"
-      className="py-16 md:py-24 bg-muted/30 transition-colors duration-500"
-    >
+    <section id="services" aria-label="Servizi di Digital Marketing offerti da CORAJE" className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-6xl">
 
-        {/* Header + dropdown */}
+        {/* Header */}
         <div className="text-center mb-10 md:mb-14">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground tracking-tight" data-testid="services-title">
             I Servizi
@@ -215,75 +179,40 @@ export function Services() {
             Per aziende che hanno il coraggio nel DNA.
           </p>
 
-          {/* Dropdown selector */}
+          {/* Tab pills — synchronized with navbar */}
           <div className="flex justify-center">
-            <div ref={dropRef} className="relative inline-block text-left">
-              {/* Trigger button */}
-              <button
-                onClick={() => setOpen(v => !v)}
-                data-testid={`tab-${tab}`}
-                className="inline-flex items-center gap-3 rounded-full px-6 py-3 font-semibold text-sm md:text-base border-2 transition-all duration-300 shadow-lg"
-                style={{
-                  color: c.text,
-                  borderColor: c.hex,
-                  background: c.light,
-                  boxShadow: open ? `0 0 0 4px ${c.light}, 0 8px 30px ${c.shadow}` : `0 4px 16px ${c.shadow}`,
-                }}
-              >
-                <Icon className="w-4 h-4 shrink-0" style={{ color: c.text }} />
-                <span>{c.label}</span>
-                <ChevronDown
-                  className="w-4 h-4 shrink-0 transition-transform duration-200"
-                  style={{ color: c.text, transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                />
-              </button>
-
-              {/* Dropdown menu */}
-              {open && (
-                <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl border border-border bg-background shadow-2xl overflow-hidden z-50">
-                  {(Object.keys(COLORS) as Tab[]).map((t) => {
-                    const ct = COLORS[t];
-                    const It = ct.icon;
-                    const isActive = t === tab;
-                    return (
-                      <button
-                        key={t}
-                        onClick={() => select(t)}
-                        data-testid={`tab-${t}`}
-                        className="w-full flex items-center gap-3 px-5 py-4 text-sm font-medium transition-all duration-150 text-left"
-                        style={{
-                          background: isActive ? ct.light : "transparent",
-                          color: isActive ? ct.text : undefined,
-                        }}
-                        onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = ct.light; }}
-                        onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = "transparent"; }}
-                      >
-                        <span
-                          className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-                          style={{ background: ct.light }}
-                        >
-                          <It className="w-4 h-4" style={{ color: ct.text }} />
-                        </span>
-                        <div className="text-left">
-                          <p className="font-semibold" style={{ color: ct.text }}>{ct.label}</p>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {t === "b2b" ? "Strategie per crescere nel B2B" : "Siti e visibilità per locali"}
-                          </p>
-                        </div>
-                        {isActive && (
-                          <span className="ml-auto w-2 h-2 rounded-full shrink-0" style={{ background: ct.hex }} />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+            <div className="inline-flex p-1 bg-muted rounded-full gap-1">
+              {([
+                { key: 'b2b' as ServiceMode, label: 'B2B — Aziende',         Icon: Building2 },
+                { key: 'b2c' as ServiceMode, label: 'B2C — Attività locali', Icon: Store },
+              ] as const).map(({ key, label, Icon }) => {
+                const isActive = serviceMode === key;
+                const col = COLORS[key];
+                return (
+                  <button
+                    key={key}
+                    onClick={() => onServiceModeChange(key)}
+                    data-testid={`tab-${key}`}
+                    className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300"
+                    style={isActive ? {
+                      background: col.light,
+                      color: col.text,
+                      boxShadow: `0 2px 12px ${col.shadow}`,
+                    } : {
+                      color: undefined,
+                    }}
+                  >
+                    <Icon className="w-3.5 h-3.5" style={{ color: isActive ? col.text : undefined }} />
+                    {label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* B2C intro banner */}
-        {tab === "b2c" && (
+        {serviceMode === 'b2c' && (
           <div
             className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border"
             style={{ borderColor: c.border, background: c.light }}
@@ -306,7 +235,7 @@ export function Services() {
                   <span
                     key={badge}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border"
-                    style={{ color: c.text, background: c.bg, borderColor: c.border }}
+                    style={{ color: c.text, background: 'white', borderColor: c.border }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.hex }} />
                     {badge}
@@ -322,16 +251,15 @@ export function Services() {
           {services.map((service) => (
             <Card
               key={service.id}
-              className="border-border shadow-sm bg-card group/card transition-all duration-300"
-              style={{ ["--hover-border" as string]: c.border }}
+              className="border-border shadow-sm bg-card transition-all duration-300"
               data-testid={`service-card-${service.id}`}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = c.border;
                 (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${c.shadow}`;
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "";
-                (e.currentTarget as HTMLElement).style.boxShadow = "";
+                (e.currentTarget as HTMLElement).style.borderColor = '';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
               <CardHeader>
@@ -343,7 +271,7 @@ export function Services() {
                     style={{ background: c.light, color: c.text }}
                     onMouseEnter={e => {
                       (e.currentTarget as HTMLElement).style.background = c.hex;
-                      (e.currentTarget as HTMLElement).style.color = "#fff";
+                      (e.currentTarget as HTMLElement).style.color = '#fff';
                     }}
                     onMouseLeave={e => {
                       (e.currentTarget as HTMLElement).style.background = c.light;
@@ -374,20 +302,17 @@ export function Services() {
         </div>
 
         {/* B2C process strip */}
-        {tab === "b2c" && (
+        {serviceMode === 'b2c' && (
           <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
-            <p
-              className="font-semibold uppercase tracking-widest text-xs mb-5 text-center"
-              style={{ color: c.text }}
-            >
+            <p className="font-semibold uppercase tracking-widest text-xs mb-5 text-center" style={{ color: c.text }}>
               Il processo in 4 passi
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { num: "01", title: "Contatto rapido", desc: "Compila il form o scrivici su WhatsApp. Bastano poche info sulla tua attività." },
+                { num: "01", title: "Contatto rapido",  desc: "Compila il form o scrivici su WhatsApp. Bastano poche info sulla tua attività." },
                 { num: "02", title: "Analisi & Design", desc: "Studiamo il tuo settore e i competitor per creare una struttura che converte." },
-                { num: "03", title: "Preview in 24h", desc: "Ricevi un link per navigare la tua futura casa digitale. Senza impegno." },
-                { num: "04", title: "Messa online", desc: "Se ti piace, lanciamo il sito. Altrimenti, nessun problema — amici come prima." },
+                { num: "03", title: "Preview in 24h",   desc: "Ricevi un link per navigare la tua futura casa digitale. Senza impegno." },
+                { num: "04", title: "Messa online",     desc: "Se ti piace, lanciamo il sito. Altrimenti, nessun problema — amici come prima." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-3">
                   <span className="text-2xl font-black shrink-0 leading-none" style={{ color: c.hex }}>{step.num}</span>
