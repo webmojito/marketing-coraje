@@ -37,7 +37,7 @@ export function Story() {
             <button
               onClick={() => setPronunciaOpen(o => !o)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-              style={{ color: '#FF007A' }}
+              style={{ color: '#9D00FF' }}
             >
               <svg
                 viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
@@ -91,7 +91,7 @@ export function Story() {
               <button
                 onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#FF007A' }}
+                style={{ color: '#9D00FF' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
@@ -117,7 +117,7 @@ export function Story() {
               <button
                 onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#FF007A' }}
+                style={{ color: '#9D00FF' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
