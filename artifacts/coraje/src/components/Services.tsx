@@ -214,7 +214,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         {/* B2B intro banner */}
         {serviceMode === 'b2b' && (
           <div
-            className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border"
+            className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border anim-fade-up"
             style={{ borderColor: c.border, background: c.light }}
           >
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -249,7 +249,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         {/* B2C intro banner */}
         {serviceMode === 'b2c' && (
           <div
-            className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border"
+            className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border anim-fade-up"
             style={{ borderColor: c.border, background: c.light }}
           >
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -338,7 +338,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
 
         {/* B2B sector strip */}
         {serviceMode === 'b2b' && (
-          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
+          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7 anim-fade-up anim-fade-up-d2">
             <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
               Specializzazione settoriale
             </p>
@@ -352,10 +352,11 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 { label: 'Finance',        Icon: TrendingUp },
                 { label: 'Farma',          Icon: FlaskConical },
                 { label: 'Formazione',     Icon: GraduationCap },
-              ].map(({ label, Icon }) => (
+              ].map(({ label, Icon }, i) => (
                 <div
                   key={label}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:bg-muted/70 cursor-default"
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:bg-muted/70 cursor-default anim-scale-in"
+                  style={{ animationDelay: `${0.24 + i * 0.07}s` }}
                 >
                   <span
                     className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -372,12 +373,12 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
 
         {/* B2B CTA */}
         {serviceMode === 'b2b' && (
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center anim-fade-up anim-fade-up-d3">
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-              style={{ background: c.hex, boxShadow: `0 4px 24px ${c.shadow}` }}
+              className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
+              style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
             >
               Parliamo di strategia per ottenere lead
               <ArrowRight className="w-5 h-5" />
@@ -387,7 +388,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
 
         {/* B2C process strip */}
         {serviceMode === 'b2c' && (
-          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
+          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7 anim-fade-up anim-fade-up-d1">
             {/* Settori */}
             <div className="mt-8">
               <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
@@ -406,11 +407,11 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                   { label: 'Agenzie Immobiliari',Icon: Home },
                   { label: 'B&B',                Icon: BedDouble },
                   { label: 'Altre Attività',     Icon: LayoutGrid },
-                ].map(({ label, Icon }) => (
+                ].map(({ label, Icon }, i) => (
                   <div
                     key={label}
-                    className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:border-current hover:bg-muted/70 group cursor-default"
-                    style={{ '--hover-color': c.hex } as React.CSSProperties}
+                    className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-200 hover:bg-muted/70 cursor-default anim-scale-in"
+                    style={{ animationDelay: `${0.12 + i * 0.06}s` }}
                   >
                     <span
                       className="w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-200"
@@ -429,8 +430,8 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
               <a
                 href="#contact"
                 onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-                className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-                style={{ background: c.hex, boxShadow: `0 4px 24px ${c.shadow}` }}
+                className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
+                style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
               >
                 Richiedi la tua preview gratuita
                 <ArrowRight className="w-5 h-5" />
