@@ -95,10 +95,27 @@ export function Story() {
               </div>
             </div>
 
-            {/* Spain note */}
-            <blockquote className="border-l-2 border-primary pl-4 text-muted-foreground font-medium text-sm md:text-base leading-relaxed">
-              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
-            </blockquote>
+            {/* Spain card */}
+            <div
+              className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
+              style={{ borderColor: 'hsl(var(--border))' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
+              <span className="text-3xl shrink-0 leading-none mt-0.5">🇪🇸</span>
+              <div>
+                <p className="text-foreground font-semibold mb-1">E sì, anche un po' di Spagna.</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Ho vissuto vicino a Siviglia - e ho deciso che una parte della mia vita doveva avere sangria inclusa. Da lì ho portato a casa il nome.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Right: Jessica card */}
