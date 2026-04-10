@@ -24,7 +24,7 @@ export function Story() {
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Label */}
-        <p className="text-primary font-semibold uppercase tracking-widest text-xs mb-6 text-center">Perché CoraJE?</p>
+        <p className="text-muted-foreground font-semibold uppercase tracking-widest text-xs mb-6 text-center">Perché CoraJE?</p>
 
         {/* Headline */}
         <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground tracking-tight mb-12" data-testid="story-title">
@@ -42,7 +42,7 @@ export function Story() {
             <button
               onClick={() => setPronunciaOpen(o => !o)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-              style={{ color: '#9D00FF' }}
+              style={{ color: 'rgb(148 163 184)' }}
             >
               <svg
                 viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
@@ -108,7 +108,7 @@ export function Story() {
               <button
                 onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#9D00FF' }}
+                style={{ color: 'rgb(148 163 184)' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
@@ -134,7 +134,7 @@ export function Story() {
               <button
                 onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#9D00FF' }}
+                style={{ color: 'rgb(148 163 184)' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
@@ -165,12 +165,12 @@ export function Story() {
         {/* Cosa faccio oggi */}
         <div className="mt-12 md:mt-24 relative rounded-2xl md:rounded-3xl overflow-hidden" data-testid="story-whatido-title">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2d3748] via-[#2d3748] to-[#1a1f2e]" />
-          <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0 opacity-[0.07]">
             <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF007A] blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
           </div>
           <div className="relative p-6 md:p-14">
-            <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
+            <p className="text-gray-400 font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
             <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
               Cosa faccio oggi
             </h3>
@@ -178,15 +178,15 @@ export function Story() {
               Aiuto aziende a fare una cosa semplice da dire, ma difficile da fare:
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-8 md:mb-10">
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)]">
-                <span className="text-2xl md:text-3xl font-black text-[#FF007A] leading-none shrink-0">01</span>
+              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:border-white/20">
+                <span className="text-2xl md:text-3xl font-black text-white/40 leading-none shrink-0">01</span>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg mb-1">Smettere di "fare marketing"</p>
                   <p className="text-gray-400 font-light text-sm">Basta attività senza strategia. Basta visibilità senza conversioni.</p>
                 </div>
               </div>
-              <div className="bg-white/5 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300" style={{ border: '1px solid rgba(157,0,255,0.35)' }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.7)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 30px rgba(157,0,255,0.12)'; }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.35)'; (e.currentTarget as HTMLElement).style.boxShadow = ''; }}>
-                <span className="text-2xl md:text-3xl font-black text-[#9D00FF] leading-none shrink-0">02</span>
+              <div className="bg-white/5 rounded-xl md:rounded-2xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 border border-white/10 hover:border-white/20">
+                <span className="text-2xl md:text-3xl font-black text-white/40 leading-none shrink-0">02</span>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg mb-1">Iniziare a generare opportunità vere</p>
                   <p className="text-gray-400 font-light text-sm">Lead reali, pipeline attiva, risultati misurabili.</p>
@@ -202,7 +202,7 @@ export function Story() {
 
         {/* Il senso di CORAJE */}
         <div className="mt-12 md:mt-16" data-testid="story-sense-title">
-          <p className="text-primary font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
+          <p className="text-muted-foreground font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
           <h3 className="text-foreground text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Il senso di CORAJE</h3>
           <p className="text-muted-foreground text-center text-base md:text-lg font-light mb-2 max-w-2xl mx-auto">
             Un mix di strategia, concretezza e intuito umano.
@@ -212,27 +212,27 @@ export function Story() {
           </p>
 
           <div className="sr-grid grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="group rounded-2xl border border-border bg-background hover:border-gray-500/50 transition-all duration-300 p-6 md:p-7">
+              <div className="w-10 h-10 rounded-xl bg-white/6 flex items-center justify-center mb-4 md:mb-5">
+                <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
               </div>
               <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Evolvere, non solo esserci</p>
               <p className="text-muted-foreground font-light text-sm leading-relaxed">Lavorare con aziende che non si accontentano della visibilità, ma vogliono crescita vera.</p>
             </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="group rounded-2xl border border-border bg-background hover:border-gray-500/50 transition-all duration-300 p-6 md:p-7">
+              <div className="w-10 h-10 rounded-xl bg-white/6 flex items-center justify-center mb-4 md:mb-5">
+                <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
               <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Strategie per chi ha coraggio nel DNA</p>
               <p className="text-muted-foreground font-light text-sm leading-relaxed">Chi ha paura di cambiare approccio non è il mio cliente ideale. E va bene così.</p>
             </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7 sm:col-span-2 md:col-span-1">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="group rounded-2xl border border-border bg-background hover:border-gray-500/50 transition-all duration-300 p-6 md:p-7 sm:col-span-2 md:col-span-1">
+              <div className="w-10 h-10 rounded-xl bg-white/6 flex items-center justify-center mb-4 md:mb-5">
+                <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
