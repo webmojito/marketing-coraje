@@ -40,7 +40,7 @@ export function Navbar() {
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-sm' : 'bg-transparent'}`} style={isScrolled ? { borderBottom: '1px solid transparent', backgroundImage: 'linear-gradient(hsl(var(--background)/0.95), hsl(var(--background)/0.95)), linear-gradient(90deg,#FF007A,#FF5E00,#9D00FF)', backgroundOrigin: 'border-box', backgroundClip: 'padding-box, border-box' } : {}}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' : 'bg-transparent'}`}>
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center cursor-pointer" onClick={() => scrollTo('home')} data-testid="nav-logo">
             <img src="/coraje-logo.png" alt="CORAJE Logo" className="h-9 w-auto object-contain" />
