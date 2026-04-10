@@ -191,7 +191,7 @@ export function Story() {
             Un mix di strategia, concretezza e intuito umano.
           </p>
           <p className="text-muted-foreground text-center font-light text-sm md:text-base mb-8 md:mb-10 max-w-2xl mx-auto">
-            Nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
+            Nel digital marketing puoi avere tutti i tool del mondo, ma senza la giusta spinta… restano solo strumenti.
           </p>
 
           <div className="sr-grid grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
@@ -210,8 +210,8 @@ export function Story() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Strategie per chi ha coraggio nel DNA</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Chi ha paura di cambiare approccio non è il mio cliente ideale. E va bene così.</p>
+              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Per chi non teme di cambiare approccio</p>
+              <p className="text-muted-foreground font-light text-sm leading-relaxed">Chi preferisce restare nella zona di comfort non è il mio cliente ideale. E va bene così.</p>
             </div>
             <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7 sm:col-span-2 md:col-span-1">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
