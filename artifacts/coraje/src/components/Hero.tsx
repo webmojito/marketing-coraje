@@ -221,7 +221,7 @@ export function Hero() {
         {/* Headline - scramble decode effect */}
         <h1
           className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
-          style={{ fontSize:'clamp(2rem,6vw,5.5rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
+          style={{ fontSize:'clamp(1.6rem,4vw,4rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
         >
           {words.map((w, i) => (
             <Fragment key={i}>
