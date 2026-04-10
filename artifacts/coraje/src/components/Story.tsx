@@ -88,9 +88,9 @@ export function Story() {
             >
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
               <div>
-                <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
+                <p className="text-foreground font-semibold mb-1">Ed è anche "Je": un po' di "sano" egocentrismo.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ed è anche "Je": un po' di "sano" egocentrismo. A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
+                  A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
                 </p>
               </div>
             </div>
