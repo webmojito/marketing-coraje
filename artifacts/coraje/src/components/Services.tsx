@@ -234,8 +234,8 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 {["Lead Qualificati", "ROI Misurabile", "Approccio Concreto"].map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border"
-                    style={{ color: c.text, background: 'white', borderColor: c.border }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border bg-card"
+                    style={{ color: c.text, borderColor: c.border }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.hex }} />
                     {badge}
@@ -269,8 +269,8 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 {["24h Preview", "0€ Anticipo", "Nessun Impegno"].map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border"
-                    style={{ color: c.text, background: 'white', borderColor: c.border }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border bg-card"
+                    style={{ color: c.text, borderColor: c.border }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.hex }} />
                     {badge}
