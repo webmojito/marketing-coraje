@@ -373,13 +373,6 @@
 }
 
 /* Badge shimmer border */
-@keyframes hero-badge-glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(255,0,122,0.25), inset 0 0 8px rgba(255,0,122,0.05); }
-  50%       { box-shadow: 0 0 22px rgba(255,0,122,0.55), inset 0 0 14px rgba(157,0,255,0.1); }
-}
-.hero-badge {
-  animation: hero-badge-glow 2.8s ease-in-out infinite;
-}
 
 /* CTA button shimmer sweep */
 @keyframes hero-btn-sweep {
