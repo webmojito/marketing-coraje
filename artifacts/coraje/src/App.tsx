@@ -2,7 +2,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Story } from './components/Story';
 import { Services } from './components/Services';
-import { CaseStudies } from './components/CaseStudies';
+import { References } from './components/References';
 import { Contact } from './components/Contact';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,7 +16,7 @@ function App() {
           <Hero />
           <Story />
           <Services />
-          <CaseStudies />
+          <References />
           <Contact />
         </main>
         

@@ -40,7 +40,7 @@ export function Navbar() {
           {[
             { id: 'story', label: 'Perché CoraJE?' },
             { id: 'services', label: 'Servizi' },
-            { id: 'cases', label: 'Casi Studio' }
+            { id: 'cases', label: 'Referenze' }
           ].map(item => (
             <button
               key={item.id}
