@@ -95,27 +95,27 @@ export function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="nome">Nome</Label>
-                    <Input id="nome" placeholder="Mario" className="bg-background" data-testid="input-nome" />
+                    <Input id="nome" placeholder="Mario" className="bg-background text-base" data-testid="input-nome" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="cognome">Cognome</Label>
-                    <Input id="cognome" placeholder="Rossi" className="bg-background" data-testid="input-cognome" />
+                    <Input id="cognome" placeholder="Rossi" className="bg-background text-base" data-testid="input-cognome" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="azienda">Azienda</Label>
-                  <Input id="azienda" placeholder="Acme Srl" className="bg-background" data-testid="input-azienda" />
+                  <Input id="azienda" placeholder="Acme Srl" className="bg-background text-base" data-testid="input-azienda" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Professionale</Label>
-                  <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background" />
+                  <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background text-base" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
                   <Textarea
                     id="messaggio"
                     placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
-                    className="min-h-[110px] md:min-h-[120px] bg-background"
+                    className="min-h-[110px] md:min-h-[120px] bg-background text-base"
                   />
                 </div>
                 <Button type="submit" className="w-full font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105 hover:brightness-110" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 100%)', color: '#fff', border: 'none', boxShadow: '0 0 24px rgba(255,0,122,0.35)' }} data-testid="contact-submit">

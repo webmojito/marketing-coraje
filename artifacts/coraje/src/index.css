@@ -448,3 +448,41 @@ section[id] {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ── Scroll-reveal ── */
+.sr {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sr.sr-visible {
+  opacity: 1;
+  transform: none;
+}
+.sr-delay-1 { transition-delay: 0.05s; }
+.sr-delay-2 { transition-delay: 0.13s; }
+.sr-delay-3 { transition-delay: 0.21s; }
+.sr-delay-4 { transition-delay: 0.29s; }
+.sr-delay-5 { transition-delay: 0.37s; }
+
+/* ── Mobile: disable hover lift on touch devices ── */
+@media (hover: none) {
+  .hover\:-translate-y-1:hover {
+    transform: none !important;
+  }
+}
+
+/* ── iOS: prevent zoom on input focus ── */
+@media screen and (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Mobile safe touch targets ── */
+@media (max-width: 640px) {
+  button, a[href], [role="button"] {
+    min-height: 44px;
+  }
+}

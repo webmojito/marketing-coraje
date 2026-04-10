@@ -207,7 +207,7 @@ export function Hero() {
       >
         {/* Badge typewriter */}
         <div style={{ transform:'translateZ(10px)', marginBottom:'1.5rem' }}>
-          <span className="hero-badge inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[0.65rem] md:text-xs font-semibold tracking-[0.22em] uppercase"
+          <span className="hero-badge inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
             style={{ border:'1px solid rgba(255,0,122,0.4)', background:'rgba(255,0,122,0.07)', backdropFilter:'blur(8px)', color:'rgba(255,255,255,0.80)' }}>
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF007A] animate-pulse shrink-0" />
             {SUBTITLE.slice(0, typeIdx)}
