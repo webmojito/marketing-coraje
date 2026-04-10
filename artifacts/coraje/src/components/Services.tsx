@@ -282,7 +282,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         )}
 
         {/* Service cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="sr-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
             <Card
               key={service.id}

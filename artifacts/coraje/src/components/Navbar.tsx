@@ -18,11 +18,23 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const dropRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.classList.add('mobile-menu-open');
+    } else {
+      document.body.classList.remove('mobile-menu-open');
+    }
+    return () => document.body.classList.remove('mobile-menu-open');
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
       const sections = ['home', 'story', 'services', 'cases', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -75,6 +87,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
   return (
     <>
+      <div className="fixed top-0 left-0 z-[60] h-0.5 transition-all duration-150" style={{ width: `${scrollProgress}%`, background: 'linear-gradient(90deg, #FF007A, #9D00FF)' }} />
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm' : 'bg-transparent'}`}>
         <div className="container mx-auto px-4 h-20 flex items-center justify-between gap-4">
           <div className="flex items-center cursor-pointer" onClick={() => scrollTo('home')} data-testid="nav-logo">

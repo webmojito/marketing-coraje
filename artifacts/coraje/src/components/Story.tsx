@@ -173,7 +173,7 @@ export function Story() {
             Nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
           </p>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+          <div className="sr-grid grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
             <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
                 <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
