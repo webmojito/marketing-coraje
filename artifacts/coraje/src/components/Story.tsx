@@ -97,7 +97,7 @@ export function Story() {
 
             {/* Spain note */}
             <blockquote className="border-l-2 border-primary pl-4 text-muted-foreground font-medium italic text-sm md:text-base leading-relaxed">
-              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa. 🇪🇸
+              E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
             </blockquote>
           </div>
 
