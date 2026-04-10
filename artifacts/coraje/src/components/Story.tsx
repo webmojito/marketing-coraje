@@ -62,6 +62,9 @@ export function Story() {
           <div className="space-y-3 text-muted-foreground font-light leading-relaxed text-sm md:text-base max-w-xl mx-auto">
             <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
             <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 mx-auto mt-2 text-muted-foreground/50">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
           </div>
 
         </div>
