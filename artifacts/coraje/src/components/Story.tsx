@@ -28,7 +28,7 @@ export function Story() {
         </h2>
         {/* CORAJE card — same style as Co·ra / JE */}
         <div
-          className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full"
+          className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)]"
         >
           <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
           <div className="p-6 text-center">

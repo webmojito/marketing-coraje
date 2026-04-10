@@ -23,7 +23,7 @@ export function Contact() {
 
             {/* Chiacchiere block - spostato sotto il testo */}
             <div
-              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300"
+              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1"
               style={{ borderColor: 'hsl(var(--border))' }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
@@ -79,7 +79,7 @@ export function Contact() {
           {/* Right column - solo form */}
           <div className="flex flex-col gap-5 md:gap-6">
             <div
-              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300"
+              className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300 hover:-translate-y-1"
               style={{ borderColor: 'hsl(var(--border))' }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
