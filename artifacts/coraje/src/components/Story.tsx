@@ -58,8 +58,8 @@ export function Story() {
               className="flex items-start gap-4 p-5 rounded-2xl border bg-card transition-all duration-300"
               style={{ borderColor: 'hsl(var(--border))' }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.6)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(255,0,122,0.14)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 28px rgba(157,0,255,0.14)';
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
@@ -106,8 +106,8 @@ export function Story() {
             className="rounded-2xl border bg-card p-6 md:p-8 relative overflow-hidden transition-all duration-300"
             style={{ borderColor: 'hsl(var(--border))' }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.5)';
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.10), 0 0 60px rgba(157,0,255,0.08)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(157,0,255,0.60)';
+              (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(157,0,255,0.14), 0 0 60px rgba(157,0,255,0.08)';
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))';
