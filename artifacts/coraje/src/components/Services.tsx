@@ -231,7 +231,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                {["Lead Qualificati", "ROI Misurabile", "Zero Sprechi"].map((badge) => (
+                {["Lead Qualificati", "ROI Misurabile", "Approccio Concreto"].map((badge) => (
                   <span
                     key={badge}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 border"
