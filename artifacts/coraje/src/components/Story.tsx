@@ -90,7 +90,7 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Le mie iniziali, nascoste nel nome. Perché un brand costruito su ciò che sei è il brand più difficile da copiare.
+                  Ed è anche "Je": le mie iniziali nel nome. Perché credo che dietro ogni strategia ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
                 </p>
               </div>
             </div>
