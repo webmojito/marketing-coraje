@@ -24,7 +24,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Jessica</h4>
-                  <p className="text-sm text-muted-foreground">Founder & Lead Gen Specialist</p>
+                  <p className="text-sm text-muted-foreground">Digital Marketing Strategist & Lead Generation Expert</p>
                 </div>
               </div>
             </div>
