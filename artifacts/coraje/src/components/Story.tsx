@@ -171,12 +171,12 @@ export function Story() {
         </div>
 
         {/* Cosa faccio oggi */}
-        <div className="mt-12 md:mt-24" data-testid="story-whatido-title">
+        <div className="mt-12 md:mt-24 text-center" data-testid="story-whatido-title">
             <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
             <h3 className="text-foreground text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
               Cosa faccio oggi
             </h3>
-            <p className="text-muted-foreground text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
+            <p className="text-muted-foreground text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl mx-auto">
               Aiuto aziende a fare una cosa semplice da dire, ma difficile da fare:
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-8 md:mb-10">
@@ -195,7 +195,7 @@ export function Story() {
                 </div>
               </div>
             </div>
-            <p className="text-muted-foreground font-light text-sm md:text-base max-w-2xl leading-relaxed">
+            <p className="text-muted-foreground font-light text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
               Lavoro con aziende che hanno un obiettivo chiaro: crescere. E che sanno che, per farlo, serve una cosa spesso sottovalutata: il coraggio (sì, il famoso{" "}
               <span className="text-[#FF007A] font-semibold italic">coraje</span>) di cambiare approccio.
             </p>
