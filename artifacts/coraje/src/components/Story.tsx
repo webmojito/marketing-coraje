@@ -63,15 +63,14 @@ export function Story() {
               style={{
                 background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
                 border: '1px solid rgba(255,0,122,0.18)',
-                boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
               <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
@@ -113,15 +112,14 @@ export function Story() {
               style={{
                 background: 'linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%)',
                 border: '1px solid rgba(255,0,122,0.18)',
-                boxShadow: '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)',
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.45)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.16), 0 8px 32px rgba(0,0,0,0.4)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.35)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(255,0,122,0.12)';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,0,122,0.18)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px rgba(255,0,122,0.06), 0 8px 32px rgba(0,0,0,0.3)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,0,122,0.18)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
               <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
