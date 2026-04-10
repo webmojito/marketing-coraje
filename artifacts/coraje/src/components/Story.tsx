@@ -56,7 +56,8 @@ export function Story() {
               </p>
             </div>
 
-            {/* Cards Co·ra + JE */}
+            {/* Cards Co·ra + JE — side by side */}
+            <div className="grid grid-cols-2 gap-4 items-start">
             {/* Co·ra card with Spain curiosity widget */}
             <div
               className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300"
@@ -169,6 +170,7 @@ export function Story() {
                 </div>
               </div>
             </div>
+            </div>{/* end grid */}
 
             {/* Closing statement */}
             <div className="flex items-stretch gap-4 pt-1">
