@@ -74,7 +74,7 @@ export function Story() {
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
           </div>
           <div className="relative p-10 md:p-14">
-            <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-sm mb-3">Il mio lavoro oggi</p>
+            <p className="text-[#FF007A] font-semibold uppercase tracking-widest text-sm mb-3">Niente tattica vuota. Solo opportunità reali.</p>
             <h3 className="text-white text-3xl md:text-4xl font-bold mb-8 max-w-2xl leading-tight">
               Cosa faccio oggi
             </h3>
@@ -152,7 +152,7 @@ export function Story() {
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0 bg-gradient-to-br from-[#FF007A] via-transparent to-[#9D00FF]" />
             </div>
-            <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-6">Il manifesto</p>
+            <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-6">Esisti o cresci? Scegli.</p>
             <h3 className="text-foreground text-3xl md:text-5xl font-bold mb-10 leading-tight">Perché esistiamo</h3>
             <div className="max-w-xl mx-auto space-y-5 mb-12">
               <p className="text-muted-foreground text-xl font-light">Perché oggi non basta più comunicare.</p>
