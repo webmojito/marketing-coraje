@@ -90,7 +90,7 @@ export function Story() {
               <div>
                 <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Ed è anche "Je": le mie iniziali nel nome. Perché credo che dietro ogni strategia ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
+                  Ed è anche "Je": un po' di "sano" egocentrismo. A parte gli scherzi, credo che dietro ogni strategia efficace ci siano le persone — e che l'empatia non sia un valore aggiunto, ma la base di qualsiasi risultato vero.
                 </p>
               </div>
             </div>
