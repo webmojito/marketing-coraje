@@ -4,7 +4,7 @@ import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
   b2b: { hex: '#00C2CB', light: 'rgba(0,194,203,0.10)', border: 'rgba(0,194,203,0.35)', shadow: 'rgba(0,194,203,0.12)', text: '#00C2CB' },
-  b2c: { hex: '#10B981', light: 'rgba(16,185,129,0.10)', border: 'rgba(16,185,129,0.35)', shadow: 'rgba(16,185,129,0.12)', text: '#10B981' },
+  b2c: { hex: '#F59E0B', light: 'rgba(245,158,11,0.10)', border: 'rgba(245,158,11,0.35)', shadow: 'rgba(245,158,11,0.12)', text: '#F59E0B' },
 };
 
 const b2bServices = [
