@@ -121,7 +121,7 @@ export function Story() {
               { num: '01', color: '#FF5E00', title: 'Basta attività senza strategia', desc: 'Visibilità senza conversioni non è marketing — è rumore.' },
               { num: '02', color: '#9D00FF', title: 'Lead reali, pipeline attiva', desc: 'Risultati misurabili che il tuo team commerciale può davvero lavorare.' },
             ].map(({ num, color, title, desc }) => (
-              <div key={num} className="flex items-start gap-4 p-4 rounded-xl border border-border bg-background">
+              <div key={num} className="flex items-start gap-4 p-4 rounded-xl border border-border bg-background hover:border-primary/40 transition-all duration-300">
                 <span className="text-2xl font-black shrink-0 leading-none mt-0.5" style={{ color }}>{num}</span>
                 <div>
                   <p className="text-foreground font-semibold text-sm mb-1">{title}</p>
