@@ -1,3 +1,5 @@
+import { useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const references = [
   {
@@ -26,6 +28,15 @@ const references = [
     relation: "Collaboratrice",
     text: "Jessica porta un mix raro: pensiero strategico e concretezza operativa. Ha costruito un sistema di automation che finalmente ci permette di tracciare ogni lead dalla prima interazione alla chiusura. Un cambio di paradigma.",
     initials: "NC"
+  },
+  {
+    id: 4,
+    name: "Nome Cognome",
+    role: "Head of Sales",
+    company: "Tech Company",
+    relation: "Cliente diretto",
+    text: "Finalmente un professionista che unisce visione strategica e operatività concreta. Jessica ha ridisegnato il nostro funnel di acquisizione da zero, portando risultati misurabili già nel primo trimestre.",
+    initials: "NC"
   }
 ];
 
@@ -36,13 +47,31 @@ const LinkedInIcon = () => (
 );
 
 export function References() {
-  const linkedinUrl = "https://www.linkedin.com/in/jessica-roccia/";
+  const linkedinUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const prev = useCallback(() => {
+    setCurrent(c => (c - 1 + references.length) % references.length);
+  }, []);
+
+  const next = useCallback(() => {
+    setCurrent(c => (c + 1) % references.length);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(next, 5000);
+    return () => clearInterval(t);
+  }, [paused, next]);
+
+  const ref = references[current];
 
   return (
     <section id="cases" className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4 max-w-5xl">
+      <div className="container mx-auto px-4 max-w-4xl">
 
-        <div className="text-center mb-4">
+        <div className="text-center mb-10">
           <p className="text-primary font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono di me</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
             Referenze
@@ -52,70 +81,100 @@ export function References() {
           </p>
         </div>
 
-        <div className="flex justify-center mb-14">
+        {/* Slideshow */}
+        <div
+          className="relative"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Card */}
+          <div
+            key={current}
+            className="bg-card border border-border rounded-3xl p-8 md:p-12 flex flex-col gap-6 shadow-sm"
+            style={{ animation: 'fadeIn 0.4s ease' }}
+            data-testid={`reference-card-${ref.id}`}
+          >
+            {/* Quote mark */}
+            <svg className="w-10 h-10 text-primary/20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+
+            <p className="text-foreground text-lg md:text-xl font-light leading-relaxed italic flex-1">
+              "{ref.text}"
+            </p>
+
+            <div className="flex items-center justify-between flex-wrap gap-4 pt-2 border-t border-border">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center text-white font-bold shrink-0">
+                  {ref.initials}
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground">{ref.name}</p>
+                  <p className="text-muted-foreground text-sm">{ref.role} · {ref.company}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-medium text-[#0A66C2] bg-[#0A66C2]/8 border border-[#0A66C2]/15 rounded-full px-3 py-1">
+                  {ref.relation}
+                </span>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#0A66C2] text-xs font-medium hover:underline"
+                  data-testid={`reference-linkedin-${ref.id}`}
+                >
+                  <LinkedInIcon />
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center justify-between mt-6">
+            <button
+              onClick={prev}
+              className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
+              aria-label="Precedente"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            {/* Dots */}
+            <div className="flex gap-2">
+              {references.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => { setCurrent(i); setPaused(true); }}
+                  className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-8 bg-primary' : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'}`}
+                  aria-label={`Vai alla referenza ${i + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={next}
+              className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
+              aria-label="Successiva"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* LinkedIn CTA */}
+        <div className="flex justify-center mt-10">
           <a
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#0A66C2] hover:text-[#0A66C2]/80 bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-5 py-2 transition-all"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#0A66C2] hover:text-[#0A66C2]/80 bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-5 py-2.5 transition-all"
             data-testid="linkedin-profile-link"
           >
             <LinkedInIcon />
             Leggi tutte le referenze su LinkedIn
           </a>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {references.map((ref) => (
-            <div
-              key={ref.id}
-              className="group bg-card border border-border rounded-2xl p-7 flex flex-col gap-5 hover:border-primary/30 hover:shadow-[0_4px_30px_rgba(255,0,122,0.06)] transition-all duration-300"
-              data-testid={`reference-card-${ref.id}`}
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] flex items-center justify-center text-white font-bold text-sm shrink-0">
-                  {ref.initials}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-foreground text-sm leading-tight">{ref.name}</p>
-                  <p className="text-muted-foreground text-xs mt-0.5 truncate">{ref.role} · {ref.company}</p>
-                  <span className="inline-block mt-1.5 text-[10px] font-medium text-[#0A66C2] bg-[#0A66C2]/8 border border-[#0A66C2]/15 rounded-full px-2 py-0.5">
-                    {ref.relation}
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative flex-1">
-                <svg className="absolute -top-1 -left-1 w-6 h-6 text-primary/20" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                </svg>
-                <p className="text-muted-foreground font-light text-sm leading-relaxed pl-5 italic">
-                  {ref.text}
-                </p>
-              </div>
-
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#0A66C2] text-xs font-medium hover:underline mt-auto"
-                data-testid={`reference-linkedin-${ref.id}`}
-              >
-                <LinkedInIcon />
-                Vedi su LinkedIn
-              </a>
-            </div>
-          ))}
-        </div>
-
-        <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-6 text-center">
-          <p className="text-muted-foreground text-sm font-light">
-            Queste sono referenze reali provenienti dal mio profilo LinkedIn.{" "}
-            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
-              Visita il profilo
-            </a>{" "}
-            per leggerle tutte.
-          </p>
         </div>
 
       </div>
