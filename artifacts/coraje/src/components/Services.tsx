@@ -340,7 +340,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         {serviceMode === 'b2b' && (
           <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7">
             <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
-              Specializzazione settore IT
+              Specializzazione settoriale
             </p>
             <p className="text-center text-muted-foreground text-sm mb-6">
               Esperienza diretta nei mercati più esigenti.
