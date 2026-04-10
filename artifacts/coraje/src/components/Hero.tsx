@@ -130,8 +130,8 @@ export function Hero() {
         const sx=(star.x/star.z)*W+cx+s.x*45, sy=(star.y/star.z)*H+cy+s.y*45;
         const px=(star.x/star.pz)*W+cx+s.x*45, py=(star.y/star.pz)*H+cy+s.y*45;
         const life=1-star.z/W, op=Math.min(1,life*1.4+0.05), sz=Math.max(0.4,life*3);
-        let r=210,g=220,b=255;
-        if(life>0.6){const t=(life-0.6)/0.4;r=Math.round(210+t*15);g=Math.round(220+t*5);b=255;}
+        let r=200,g=180,b=255;
+        if(life>0.5){const t=(life-0.5)*2;r=Math.round(200+t*55);g=Math.round(180-t*150);b=Math.round(255-t*133);}
         ctx.strokeStyle=`rgba(${r},${g},${b},${op})`; ctx.lineWidth=sz; ctx.lineCap='round';
         ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(sx,sy); ctx.stroke();
       }
@@ -177,11 +177,11 @@ export function Hero() {
 
       {/* Nebula orbs */}
       <div className="absolute inset-0 z-[1] pointer-events-none">
-        <div className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[220px] opacity-[0.13]"
+        <div className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[220px] opacity-30"
           style={{ animation:'hero-orb-1 10s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-28}px,${smooth.y*-28}px)` }} />
-        <div className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[220px] opacity-[0.10]"
+        <div className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[220px] opacity-30"
           style={{ animation:'hero-orb-2 13s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*28}px,${smooth.y*28}px)` }} />
-        <div className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A] blur-[180px] opacity-[0.06]"
+        <div className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A] blur-[180px] opacity-14"
           style={{ animation:'hero-orb-3 8s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-18}px,${smooth.y*-18}px)` }} />
       </div>
 
@@ -243,8 +243,8 @@ export function Hero() {
               borderColor:'#FF007A',
               background: btnHover ? '#FF007A' : 'rgba(255,0,122,0.10)',
               boxShadow: btnHover
-                ? '0 0 40px rgba(255,0,122,0.45),0 0 80px rgba(255,0,122,0.18)'
-                : '0 0 20px rgba(255,0,122,0.22)',
+                ? '0 0 60px rgba(255,0,122,0.75),0 0 130px rgba(255,0,122,0.35),0 0 220px rgba(157,0,255,0.2)'
+                : '0 0 34px rgba(255,0,122,0.32)',
               transition:'background 0.3s ease,color 0.3s ease,box-shadow 0.35s ease',
             }}
             onMouseEnter={() => setBtnHover(true)}
