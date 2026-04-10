@@ -44,6 +44,7 @@ const LinkedInIcon = () => (
 
 export function References() {
   const linkedinUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+  const linkedinRecommendationsUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/";
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -195,7 +196,7 @@ export function References() {
         {/* LinkedIn CTA */}
         <div className="flex justify-center mt-10">
           <a
-            href={linkedinUrl}
+            href={linkedinRecommendationsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-[#0A66C2] hover:text-[#0A66C2]/80 bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-5 py-2.5 transition-all"
