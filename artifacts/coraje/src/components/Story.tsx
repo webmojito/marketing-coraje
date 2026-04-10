@@ -30,40 +30,52 @@ export function Story() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16 md:mb-24">
 
           {/* Left: name breakdown */}
-          <div className="space-y-6">
+          <div className="space-y-5">
+            {/* Intro */}
+            <div className="space-y-3 text-base md:text-lg text-muted-foreground font-light leading-relaxed">
+              <p className="text-foreground font-medium flex items-center gap-2 flex-wrap">
+                CORAJE (si legge <em>co-ra-he</em>, sì, proprio in spagnolo)
+                <button
+                  onClick={pronounceCoraje}
+                  title="Ascolta la pronuncia in spagnolo"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                </button>
+              </p>
+              <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
+              <p className="font-medium text-foreground">È una storia.</p>
+              <p>
+                In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).
+              </p>
+            </div>
+
+            {/* Cards Co·ra + JE */}
             <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">Co·ra</span>
               <div>
                 <p className="text-foreground font-semibold mb-1">La radice di <em>corazón</em></p>
-                <p className="text-muted-foreground text-sm leading-relaxed">Perché anche nel digital marketing, prima o poi, ci metti sempre il cuore.</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  È la radice di <em>corazón</em>, perché anche nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no).
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-card">
               <span className="text-3xl font-black gradient-text shrink-0 leading-none mt-0.5">JE</span>
               <div>
                 <p className="text-foreground font-semibold mb-1">Jessica — sono io.</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">E un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Ed è anche "Je": Jessica. E sì, anche un po' di Spagna, perché ho deciso che una parte della mia vita doveva avere sangria inclusa.
+                </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
-              <p className="text-muted-foreground text-sm">
-                <span className="text-foreground font-medium">CORAJE</span> si legge <em>co-ra-he</em> — in spagnolo.
-              </p>
-              <button
-                onClick={pronounceCoraje}
-                title="Ascolta la pronuncia"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-card hover:border-primary/50 text-muted-foreground hover:text-primary transition-all shrink-0"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                </svg>
-              </button>
-            </div>
-
-            <blockquote className="border-l-2 border-primary pl-4 text-foreground font-medium italic text-sm md:text-base leading-relaxed text-muted-foreground">
+            {/* Quote */}
+            <blockquote className="border-l-2 border-primary pl-4 text-muted-foreground font-medium italic text-sm md:text-base leading-relaxed">
               "CORAJE non è un acronimo. Sono io, ma soprattutto è ciò che porto nei progetti che costruisco."
             </blockquote>
           </div>
