@@ -41,8 +41,8 @@ export function Story() {
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">La convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.</p>
             <button
               onClick={() => setPronunciaOpen(o => !o)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-              style={{ color: '#9D00FF' }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
+              style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
             >
               <svg
                 viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
@@ -107,8 +107,8 @@ export function Story() {
               <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no).</p>
               <button
                 onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#9D00FF' }}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
+                style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
@@ -133,8 +133,8 @@ export function Story() {
               <p className="text-muted-foreground text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
                 onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all"
-                style={{ color: '#9D00FF' }}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
+                style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
@@ -200,47 +200,6 @@ export function Story() {
           </div>
         </div>
 
-        {/* Il senso di CORAJE */}
-        <div className="mt-12 md:mt-16" data-testid="story-sense-title">
-          <p className="text-[#9D00FF] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3 text-center">La filosofia</p>
-          <h3 className="text-foreground text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Il senso di CORAJE</h3>
-          <p className="text-muted-foreground text-center text-base md:text-lg font-light mb-2 max-w-2xl mx-auto">
-            Un mix di strategia, concretezza e intuito umano.
-          </p>
-          <p className="text-muted-foreground text-center font-light text-sm md:text-base mb-8 md:mb-10 max-w-2xl mx-auto">
-            Nel digital marketing puoi avere tutti i tool del mondo, ma senza coraggio… restano solo strumenti.
-          </p>
-
-          <div className="sr-grid grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Evolvere, non solo esserci</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Lavorare con aziende che non si accontentano della visibilità, ma vogliono crescita vera.</p>
-            </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Strategie per chi ha coraggio nel DNA</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Chi ha paura di cambiare approccio non è il mio cliente ideale. E va bene così.</p>
-            </div>
-            <div className="group rounded-2xl border border-border bg-background hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,122,0.08)] transition-all duration-300 p-6 md:p-7 sm:col-span-2 md:col-span-1">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5">
-                <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="text-foreground font-semibold text-base md:text-lg mb-2 leading-snug">Marketing come leva reale</p>
-              <p className="text-muted-foreground font-light text-sm leading-relaxed">Trasformare ogni attività di marketing in un generatore di opportunità concrete e misurabili.</p>
-            </div>
-          </div>
-        </div>
 
       </div>
     </section>

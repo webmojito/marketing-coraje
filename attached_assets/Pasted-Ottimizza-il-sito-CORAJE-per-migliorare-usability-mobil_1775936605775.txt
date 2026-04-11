@@ -1,0 +1,75 @@
+Ottimizza il sito CORAJE per migliorare usability, mobile responsiveness e Google PageSpeed / Core Web Vitals senza alterare il design attuale.
+
+Obiettivi principali:
+Migliorare performance mobile
+Ridurre tempo di caricamento iniziale
+Migliorare responsive rendering su smartphone/tablet
+Ottimizzare Core Web Vitals
+Interventi richiesti:
+
+1. Ottimizzazione Mobile Responsiveness
+
+Verifica e correggi layout responsive per smartphone e tablet
+Migliora spacing, font-size, button-size e padding mobile-first
+Assicurati che tutti gli elementi siano perfettamente leggibili/interagibili su mobile
+
+2. Performance Optimization
+
+Riduci Largest Contentful Paint (target < 2.5s)
+Ottimizza First Contentful Paint
+Migliora Time to Interactive
+
+3. JavaScript Optimization
+
+Rimuovi JavaScript inutilizzato
+Riduci bundle JS dove possibile
+Applica lazy loading / deferred loading agli script non critici
+
+4. Redirect Optimization
+
+Elimina redirect multipli non necessari
+Assicurati che ogni URL punti direttamente alla destinazione finale
+
+5. Asset Optimization
+
+Comprimi immagini e convertili in WebP/AVIF dove possibile
+Implementa lazy loading per immagini below-the-fold
+Ottimizza SVG / icone
+
+6. CSS Optimization
+
+Minifica CSS
+Rimuovi CSS inutilizzato
+Inline critical CSS above-the-fold
+
+7. Font Optimization
+
+Preload font critici
+Riduci varianti font inutilizzate
+Usa font-display: swap
+
+8. Layout Stability
+
+Correggi eventuali cause di Cumulative Layout Shift
+Imposta width/height espliciti per immagini/media
+Vincoli:
+Non modificare branding/design/UX generale
+Mantieni animazioni solo se non impattano significativamente le performance mobile
+Priorità assoluta a performance mobile e responsive usability
+
+Obiettivo finale:
+Portare il sito ad almeno:
+
+Mobile PageSpeed > 85
+Desktop PageSpeed > 95
+Core Web Vitals compliant
+Extra consiglio strategico
+
+Nel tuo caso, visto il sito immersivo / visual:
+
+👉 probabilmente i colli di bottiglia sono:
+
+immagini troppo pesanti
+animazioni non ottimizzate
+JS superfluo
+font / assets caricati male

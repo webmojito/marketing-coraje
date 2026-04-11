@@ -1,0 +1,39 @@
+Usability
+C+
+Your usability could be better
+Your page is OK but could be more usable across devices. Usability is important to maximize your available audience and minimize user bounce rates (which can indirectly affect your search engine rankings).
+Device Rendering
+This check visually demonstrates how your page renders on different devices. It is important that your page is optimized for mobile and tablet experiences as today the majority of web traffic comes from these sources.
+Google's Core Web Vitals
+Google is indicating that they do not have 'sufficient real-world speed data for this page' in order to make a Core Web Vitals assessment. This can occur for smaller websites or those that are not crawl-able by Google.
+Use of Mobile Viewports
+Your page specifies a Viewport matching the device's size, allowing it to render appropriately across devices.
+Google's PageSpeed Insights - Mobile
+Google is indicating that your page is scoring poorly on their Mobile PageSpeed Insights evaluation.
+
+Note that this evaluation is being performed from US servers and the results may differ slightly from an evaluation carried out from Google's PageSpeed Web Interface as that reporting localizes to the region in which you are running the report.
+Google has indicated that the performance of a webpage is becoming more important from a user and subsequently ranking perspective.
+56
+LAB DATA	VALUE
+First Contentful Paint	4.1 s
+Speed Index	5.3 s
+Largest Contentful Paint	8.8 s
+Time to Interactive	9.1 s
+Total Blocking Time	0.03 s
+Cumulative Layout Shift	0.05
+OPPORTUNITIES	ESTIMATED SAVINGS
+Avoid multiple page redirects	0.63 s
+Reduce unused JavaScript	0.6 s
+Google's PageSpeed Insights - Desktop
+Google is indicating that your page is scoring poorly on their Desktop PageSpeed Insights evaluation.
+Google has indicated that the performance of a webpage is becoming more important from a user and subsequently ranking perspective.
+88
+LAB DATA	VALUE
+First Contentful Paint	0.9 s
+Speed Index	1.4 s
+Largest Contentful Paint	1.6 s
+Time to Interactive	1.7 s
+Total Blocking Time	0 s
+Cumulative Layout Shift	0.148
+OPPORTUNITIES	ESTIMATED SAVINGS
+Avoid multiple page redirects	0.19 s

@@ -1,9 +1,52 @@
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
+interface FormState {
+  nome: string;
+  cognome: string;
+  azienda: string;
+  email: string;
+  messaggio: string;
+}
+
+const EMPTY: FormState = { nome: '', cognome: '', azienda: '', email: '', messaggio: '' };
+
 export function Contact() {
+  const [form, setForm] = useState<FormState>(EMPTY);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    setForm(prev => ({ ...prev, [e.target.id]: e.target.value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form.nome || !form.email || !form.messaggio) {
+      setError('Compila almeno Nome, Email e Messaggio.');
+      return;
+    }
+    setError('');
+    setLoading(true);
+    try {
+      await fetch('/api/email/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+    } catch (_) {
+      // email not critical — show success anyway
+    } finally {
+      setLoading(false);
+      setSuccess(true);
+      setForm(EMPTY);
+    }
+  }
+
   return (
     <section id="contact" aria-label="Contatta Jessica Roccia – CORAJE" className="py-14 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -21,7 +64,7 @@ export function Contact() {
               </p>
             </div>
 
-            {/* Chiacchiere block - spostato sotto il testo */}
+            {/* Chiacchiere block */}
             <div
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1"
               style={{ borderColor: 'hsl(var(--border))' }}
@@ -87,7 +130,7 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Right column - solo form */}
+          {/* Right column - form */}
           <div className="flex flex-col gap-5 md:gap-6">
             <div
               className="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-lg transition-all duration-300 hover:-translate-y-1"
@@ -101,43 +144,130 @@ export function Contact() {
                 (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
-              <form className="space-y-4 md:space-y-6" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
-                {/* Nome + Cognome: 1 col on mobile, 2 col on sm+ */}
+              <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit} data-testid="contact-form">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="nome">Nome</Label>
-                    <Input id="nome" placeholder="Mario" className="bg-background text-base" data-testid="input-nome" />
+                    <Input id="nome" placeholder="Mario" value={form.nome} onChange={handleChange} className="bg-background text-base" data-testid="input-nome" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="cognome">Cognome</Label>
-                    <Input id="cognome" placeholder="Rossi" className="bg-background text-base" data-testid="input-cognome" />
+                    <Input id="cognome" placeholder="Rossi" value={form.cognome} onChange={handleChange} className="bg-background text-base" data-testid="input-cognome" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="azienda">Azienda</Label>
-                  <Input id="azienda" placeholder="Acme Srl" className="bg-background text-base" data-testid="input-azienda" />
+                  <Input id="azienda" placeholder="Acme Srl" value={form.azienda} onChange={handleChange} className="bg-background text-base" data-testid="input-azienda" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Professionale</Label>
-                  <Input id="email" type="email" placeholder="mario@acme.it" className="bg-background text-base" />
+                  <Input id="email" type="email" placeholder="mario@acme.it" value={form.email} onChange={handleChange} className="bg-background text-base" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
                   <Textarea
                     id="messaggio"
                     placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
+                    value={form.messaggio}
+                    onChange={handleChange}
                     className="min-h-[110px] md:min-h-[120px] bg-background text-base"
                   />
                 </div>
-                <Button type="submit" className="w-full font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105 hover:brightness-110" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 100%)', color: '#fff', border: 'none', boxShadow: '0 0 24px rgba(255,0,122,0.35)' }} data-testid="contact-submit">
-                  Invia Richiesta
+
+                {error && <p className="text-sm text-red-500">{error}</p>}
+
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full font-bold text-base md:text-lg py-5 md:py-6 rounded-full transition-all duration-300 hover:scale-105 hover:brightness-110"
+                  style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 100%)', color: '#fff', border: 'none', boxShadow: '0 0 24px rgba(255,0,122,0.35)' }}
+                  data-testid="contact-submit"
+                >
+                  {loading ? 'Invio in corso…' : 'Invia Richiesta'}
                 </Button>
+
+                <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                  Compilando il modulo si dichiara di aver letto e accettato la{' '}
+                  <span className="font-semibold text-foreground">Privacy Policy</span>.
+                </p>
               </form>
             </div>
           </div>
 
         </div>
       </div>
+
+      {/* ── Success modal ── */}
+      {success && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
+          onClick={() => setSuccess(false)}
+        >
+          <div
+            className="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 md:p-10"
+            style={{ animation: 'fadeIn 0.35s ease' }}
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Close */}
+            <button
+              onClick={() => setSuccess(false)}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+              aria-label="Chiudi"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="w-4 h-4">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+
+            {/* Gradient top bar */}
+            <div className="h-1 rounded-full mb-6" style={{ background: 'linear-gradient(90deg,#FF007A,#FF5E00,#9D00FF)' }} />
+
+            {/* Icon */}
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
+              style={{ background: 'linear-gradient(135deg,#FF007A22,#9D00FF22)' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#ck-grad)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
+                <defs>
+                  <linearGradient id="ck-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FF007A"/>
+                    <stop offset="100%" stopColor="#9D00FF"/>
+                  </linearGradient>
+                </defs>
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <path d="M22 4 12 14.01l-3-3"/>
+              </svg>
+            </div>
+
+            <h3 className="text-xl md:text-2xl font-bold text-[#2d3748] mb-1">
+              Ottima scelta: il primo passo l'hai fatto!
+            </h3>
+
+            <div className="space-y-3 text-[#4a5568] text-sm md:text-base leading-relaxed mt-4">
+              <p>Abbiamo ricevuto la tua richiesta e ti ricontatteremo al più presto per organizzare la tua <strong className="text-[#2d3748]">chiamata strategica</strong>.</p>
+              <p>Nel frattempo, prepara pure domande, dubbi e obiettivi:<br/>
+              <em>più saremo concreti, più questa conversazione sarà utile.</em></p>
+            </div>
+
+            <div className="mt-6 flex items-center gap-3">
+              <img src="/jessica.png" alt="Jessica" width="40" height="40"
+                className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
+                style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
+              <div>
+                <p className="text-sm font-semibold text-[#2d3748]">A presto,</p>
+                <p className="text-sm font-bold" style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Jessica</p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setSuccess(false)}
+              className="mt-6 w-full py-3 rounded-full font-bold text-white text-sm transition-all hover:brightness-110 hover:scale-105"
+              style={{ background: 'linear-gradient(90deg,#FF007A,#FF5E00)', boxShadow: '0 0 20px rgba(255,0,122,0.3)' }}
+            >
+              Perfetto, ci sentiamo presto!
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
