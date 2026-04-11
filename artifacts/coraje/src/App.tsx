@@ -192,9 +192,9 @@ function App() {
               <a
                 href="mailto:jessica.roccia@coraje.it"
                 aria-label="Email"
-                className="w-11 h-11 rounded-full bg-gray-100 hover:bg-[#FF007A] flex items-center justify-center transition-colors group"
+                className="w-11 h-11 rounded-full bg-gray-100 hover:bg-[#9D00FF] flex items-center justify-center transition-colors group"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#FF007A] group-hover:text-white">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#9D00FF] group-hover:text-white">
                   <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
               </a>
