@@ -97,16 +97,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <img
-              src="/coraje-logo.png"
-              alt="CORAJE"
-              width="148"
-              height="30"
-              fetchPriority="high"
-              decoding="async"
-              className="h-8 md:h-9 w-auto transition-all duration-300"
-              style={!isScrolled ? { filter: 'brightness(0) invert(1)' } : undefined}
-            />
+            <span
+              className="font-bold text-xl tracking-tight transition-colors duration-300"
+              style={{ color: !isScrolled ? '#ffffff' : '#2d3748' }}
+            >
+              CORAJE
+            </span>
           </div>
 
           {/* Desktop nav */}
