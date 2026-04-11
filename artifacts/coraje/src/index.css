@@ -487,10 +487,8 @@ section[id] {
   }
 }
 
-/* ── Section paint containment ── */
-section {
-  contain: layout paint;
-}
+/* ── Section paint containment (solo Hero – gestito inline) ── */
+/* Non applicato globalmente per evitare anomalie stacking/shadow */
 
 /* ── prefers-reduced-motion: disabilita tutte le animazioni ── */
 @media (prefers-reduced-motion: reduce) {
