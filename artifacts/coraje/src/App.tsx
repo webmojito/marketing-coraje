@@ -109,6 +109,35 @@ function App() {
         <Navbar serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
         <main>
           <Hero />
+
+          {/* ── GEO: Sezione "Chi è CORAJE" – semanticamente ricca per AI crawler ── */}
+          <section
+            id="chi-e-coraje"
+            aria-label="Chi è CORAJE"
+            className="relative border-b"
+            style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(45,55,72,0.55)' }}
+          >
+            <div className="container mx-auto px-6 py-10 md:py-12 max-w-4xl">
+              <p
+                className="text-xs font-bold uppercase tracking-widest mb-4"
+                style={{ color: '#9D00FF' }}
+              >
+                Chi è CORAJE
+              </p>
+              <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3">
+                Una realtà specializzata in{' '}
+                <span style={{ color: '#FF007A' }}>lead generation</span>{' '}
+                e digital marketing per aziende B2B e attività locali B2C.
+              </h2>
+              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+                Aiuto team marketing e commerciali a costruire sistemi di acquisizione più efficaci
+                attraverso <strong className="text-white">strategia</strong>,{' '}
+                <strong className="text-white">advertising</strong> e{' '}
+                <strong className="text-white">marketing automation</strong>.
+              </p>
+            </div>
+          </section>
+
           <Suspense fallback={<SectionFallback />}>
             <Story />
           </Suspense>
