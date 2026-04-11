@@ -19,7 +19,7 @@ export function CorajeLogo({ className = '', height = 36 }: CorajeLogoProps) {
       decoding="async"
       fetchPriority="high"
       className={className}
-      style={{ display: 'block', width: w, height }}
+      style={{ display: 'block', width: w, height, mixBlendMode: 'multiply' }}
     />
   );
 }
