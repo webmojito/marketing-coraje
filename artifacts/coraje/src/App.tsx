@@ -132,6 +132,10 @@ function App() {
               <img
                 src="/coraje-logo.png"
                 alt="CORAJE"
+                width="164"
+                height="40"
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-auto"
                 style={{ filter: 'brightness(0) invert(1)', opacity: 0.85 }}
               />

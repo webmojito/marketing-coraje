@@ -100,6 +100,10 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             <img
               src="/coraje-logo.png"
               alt="CORAJE"
+              width="148"
+              height="30"
+              fetchPriority="high"
+              decoding="async"
               className="h-8 md:h-9 w-auto transition-all duration-300"
               style={!isScrolled ? { filter: 'brightness(0) invert(1)' } : undefined}
             />

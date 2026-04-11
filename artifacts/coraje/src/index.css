@@ -360,17 +360,6 @@
   50%       { transform: translate(-25px, -35px) scale(1.04); }
 }
 
-/* Scanning light beam */
-@keyframes hero-scan {
-  0%   { top: -4%; opacity: 0; }
-  5%   { opacity: 1; }
-  95%  { opacity: 0.6; }
-  100% { top: 104%; opacity: 0; }
-}
-.hero-scan {
-  animation: hero-scan 9s cubic-bezier(0.4,0,0.6,1) infinite;
-  animation-delay: 1.5s;
-}
 
 /* Badge arrow pulse */
 @keyframes hero-arrow-pulse {
@@ -495,5 +484,34 @@ section[id] {
 @media (max-width: 640px) {
   button, a[href], [role="button"] {
     min-height: 44px;
+  }
+}
+
+/* ── Section paint containment ── */
+section {
+  contain: layout paint;
+}
+
+/* ── prefers-reduced-motion: disabilita tutte le animazioni ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .sr {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Mobile: riduce animazioni pesanti ── */
+@media (max-width: 767px) {
+  .hero-btn-sweep::before {
+    display: none;
+  }
+  .gradient-text-shimmer {
+    animation-duration: 4s;
   }
 }

@@ -1,16 +1,17 @@
 import { Fragment, useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-const NUM_STARS = 240;
-const BASE_SPEED = 3.5;
+const NUM_STARS        = 200;
+const NUM_STARS_MOBILE = 60;
+const BASE_SPEED       = 3.5;
 
 type Star = { x: number; y: number; z: number; pz: number };
 function mkStar(W: number, H: number): Star {
   return { x: (Math.random()-0.5)*W*2.5, y: (Math.random()-0.5)*H*2.5, z: Math.random()*W, pz: 0 };
 }
 
-const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
-const SCRAMBLE_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
+const SUBTITLE        = "DIGITAL MARKETING & LEAD GENERATION";
+const SCRAMBLE_CHARS  = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
 
 function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
   const [display, setDisplay] = useState<string[]>(() => text.split('').map(() => ''));
@@ -21,7 +22,6 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
       setVisible(true);
       const totalFrames = 16;
       let frame = 0;
-
       const tick = setInterval(() => {
         frame++;
         const lockedAt = Math.floor((frame / totalFrames) * text.length);
@@ -31,15 +31,10 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
             return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
           })
         );
-        if (frame >= totalFrames) {
-          clearInterval(tick);
-          setDisplay(text.split(''));
-        }
+        if (frame >= totalFrames) { clearInterval(tick); setDisplay(text.split('')); }
       }, 30);
-
       return () => clearInterval(tick);
     }, startDelay);
-
     return () => clearTimeout(t);
   }, [text, startDelay]);
 
@@ -54,20 +49,28 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
 }
 
 export function Hero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const starsRef  = useRef<Star[]>([]);
-  const frameRef  = useRef(0);
-  const mouseRef  = useRef({ x: 0, y: 0 });
-  const smoothRef = useRef({ x: 0, y: 0 });
-  const btnRef    = useRef<HTMLButtonElement>(null);
+  const canvasRef   = useRef<HTMLCanvasElement>(null);
+  const starsRef    = useRef<Star[]>([]);
+  const frameRef    = useRef(0);
+  const mouseRef    = useRef({ x: 0, y: 0 });
+  const smoothRef   = useRef({ x: 0, y: 0 });
+  const btnRef      = useRef<HTMLButtonElement>(null);
 
-  const [smooth,   setSmooth]   = useState({ x: 0, y: 0 });
+  /* DOM refs — updated directly to avoid re-renders */
+  const orb1Ref     = useRef<HTMLDivElement>(null);
+  const orb2Ref     = useRef<HTMLDivElement>(null);
+  const orb3Ref     = useRef<HTMLDivElement>(null);
+  const contentRef  = useRef<HTMLDivElement>(null);
+  const btnWrapRef  = useRef<HTMLDivElement>(null);
+
   const [isMobile, setIsMobile] = useState(false);
   const [typeIdx,  setTypeIdx]  = useState(0);
-  const [btnMag,   setBtnMag]   = useState({ x: 0, y: 0 });
   const [btnHover, setBtnHover] = useState(false);
+  const reducedMotion = useRef(
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-  /* ── Mobile ── */
+  /* ── Mobile detection ── */
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
@@ -75,24 +78,28 @@ export function Hero() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* ── Mouse + magnetic button ── */
+  /* ── Mouse + magnetic button — direct DOM update, no setState ── */
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile || reducedMotion.current) return;
     const onMove = (e: MouseEvent) => {
       mouseRef.current = {
         x: (e.clientX / window.innerWidth  - 0.5) * 2,
         y: (e.clientY / window.innerHeight - 0.5) * 2,
       };
+      /* Magnetic CTA */
       const btn = btnRef.current;
-      if (btn) {
+      if (btn && btnWrapRef.current) {
         const r = btn.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top  + r.height / 2);
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        setBtnMag(dist < 160 ? { x: dx*(1-dist/160)*0.42, y: dy*(1-dist/160)*0.42 } : { x:0, y:0 });
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const mx = dist < 160 ? dx*(1-dist/160)*0.42 : 0;
+        const my = dist < 160 ? dy*(1-dist/160)*0.42 : 0;
+        btnWrapRef.current.style.transform =
+          `translateZ(80px) translate(${mx}px,${my}px)`;
       }
     };
-    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
   }, [isMobile]);
 
@@ -106,18 +113,30 @@ export function Hero() {
     const resize = () => {
       canvas.width  = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      const numStars = window.innerWidth < 768 ? 100 : NUM_STARS;
-      starsRef.current = Array.from({ length: numStars }, () => mkStar(canvas.width, canvas.height));
+      const n = window.innerWidth < 768 ? NUM_STARS_MOBILE : NUM_STARS;
+      starsRef.current = Array.from({ length: n }, () => mkStar(canvas.width, canvas.height));
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     const tick = () => {
       const W = canvas.width, H = canvas.height, cx = W/2, cy = H/2;
       const s = smoothRef.current, m = mouseRef.current;
       s.x += (m.x - s.x) * 0.04;
       s.y += (m.y - s.y) * 0.04;
-      setSmooth({ x: s.x, y: s.y });
+
+      /* Tilt + orbs — direct DOM, zero re-renders */
+      if (!isMobile && !reducedMotion.current) {
+        const tX = s.y * -5, tY = s.x * 5;
+        if (contentRef.current)
+          contentRef.current.style.transform = `rotateX(${tX}deg) rotateY(${tY}deg)`;
+        if (orb1Ref.current)
+          orb1Ref.current.style.transform = `translate(${s.x*-28}px,${s.y*-28}px)`;
+        if (orb2Ref.current)
+          orb2Ref.current.style.transform = `translate(${s.x*28}px,${s.y*28}px)`;
+        if (orb3Ref.current)
+          orb3Ref.current.style.transform = `translate(${s.x*-18}px,${s.y*-18}px)`;
+      }
 
       ctx.fillStyle = 'rgba(0,0,0,0.26)';
       ctx.fillRect(0, 0, W, H);
@@ -139,7 +158,7 @@ export function Hero() {
     };
     frameRef.current = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frameRef.current); window.removeEventListener('resize', resize); };
-  }, []);
+  }, [isMobile]);
 
   /* ── Typewriter ── */
   useEffect(() => {
@@ -148,79 +167,129 @@ export function Hero() {
     return () => clearTimeout(t);
   }, [typeIdx]);
 
-  const tiltX = isMobile ? 0 : smooth.y * -5;
-  const tiltY = isMobile ? 0 : smooth.x *  5;
   const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
 
-  /* Words with start delay (ms) for scramble stagger */
+  /* Words */
   const words: { text: string; gradient: boolean; br?: boolean; delay: number }[] = [
-    { text: 'Strategie',     gradient: false, delay: 400  },
-    { text: 'di',            gradient: false, delay: 500  },
-    { text: 'lead',          gradient: false, delay: 580  },
-    { text: 'generation',    gradient: false, delay: 670,  br: true },
-    { text: 'per',           gradient: false, delay: 760  },
-    { text: 'aziende',       gradient: false, delay: 840  },
-    { text: 'che',           gradient: false, delay: 910  },
-    { text: 'hanno',         gradient: false, delay: 970  },
-    { text: 'il',            gradient: false, delay: 1030 },
-    { text: 'coraggio',      gradient: true,  delay: 1100, br: true },
-    { text: 'di',            gradient: false, delay: 1260 },
-    { text: 'crescere.',     gradient: false, delay: 1340 },
+    { text: 'Strategie',   gradient: false, delay: 400  },
+    { text: 'di',          gradient: false, delay: 500  },
+    { text: 'lead',        gradient: false, delay: 580  },
+    { text: 'generation',  gradient: false, delay: 670,  br: true },
+    { text: 'per',         gradient: false, delay: 760  },
+    { text: 'aziende',     gradient: false, delay: 840  },
+    { text: 'che',         gradient: false, delay: 910  },
+    { text: 'hanno',       gradient: false, delay: 970  },
+    { text: 'il',          gradient: false, delay: 1030 },
+    { text: 'coraggio',    gradient: true,  delay: 1100, br: true },
+    { text: 'di',          gradient: false, delay: 1260 },
+    { text: 'crescere.',   gradient: false, delay: 1340 },
   ];
+
+  /* Orb blur: lighter on mobile */
+  const orbBlur = isMobile ? '100px' : '220px';
+  const orbOpacity = isMobile ? 0.20 : 0.30;
 
   return (
     <section
       id="home"
+      aria-label="Hero CORAJE"
       className="min-h-[88dvh] md:min-h-[100dvh] pt-16 md:pt-20 pb-10 md:pb-0 flex items-center justify-center bg-black relative overflow-hidden"
-      style={{ perspective: '1200px' }}
+      style={{ perspective: '1200px', contain: 'layout paint' }}
     >
       {/* Starfield */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full z-0" />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full z-0"
+        aria-hidden="true"
+      />
 
       {/* Nebula orbs */}
-      <div className="absolute inset-0 z-[1] pointer-events-none">
-        <div className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] blur-[220px] opacity-30"
-          style={{ animation:'hero-orb-1 10s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-28}px,${smooth.y*-28}px)` }} />
-        <div className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00] blur-[220px] opacity-30"
-          style={{ animation:'hero-orb-2 13s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*28}px,${smooth.y*28}px)` }} />
-        <div className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A] blur-[180px] opacity-14"
-          style={{ animation:'hero-orb-3 8s ease-in-out infinite', transform: isMobile?'':` translate(${smooth.x*-18}px,${smooth.y*-18}px)` }} />
+      <div className="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
+        <div
+          ref={orb1Ref}
+          className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] rounded-full"
+          style={{
+            filter: `blur(${orbBlur})`,
+            opacity: orbOpacity,
+            animation: reducedMotion.current ? 'none' : 'hero-orb-1 10s ease-in-out infinite',
+            willChange: 'transform',
+          }}
+        />
+        <div
+          ref={orb2Ref}
+          className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00]"
+          style={{
+            filter: `blur(${orbBlur})`,
+            opacity: orbOpacity,
+            animation: reducedMotion.current ? 'none' : 'hero-orb-2 13s ease-in-out infinite',
+            willChange: 'transform',
+          }}
+        />
+        {!isMobile && (
+          <div
+            ref={orb3Ref}
+            className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A]"
+            style={{
+              filter: 'blur(180px)',
+              opacity: 0.14,
+              animation: reducedMotion.current ? 'none' : 'hero-orb-3 8s ease-in-out infinite',
+              willChange: 'transform',
+            }}
+          />
+        )}
       </div>
 
-      {/* Perspective grid floor */}
-      <div className="absolute z-[2] pointer-events-none" style={{
-        bottom:'-3%', left:'-20%', right:'-20%', height:'50%',
-        backgroundImage:
-          'repeating-linear-gradient(transparent,transparent calc(55px - 1px),rgba(255,0,122,0.10) calc(55px - 1px),rgba(255,0,122,0.10) 55px),' +
-          'repeating-linear-gradient(90deg,transparent,transparent calc(55px - 1px),rgba(157,0,255,0.07) calc(55px - 1px),rgba(157,0,255,0.07) 55px)',
-        transform:'perspective(480px) rotateX(74deg)',
-        maskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
-        WebkitMaskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
-      }} />
+      {/* Perspective grid floor — desktop only */}
+      {!isMobile && (
+        <div
+          className="absolute z-[2] pointer-events-none"
+          aria-hidden="true"
+          style={{
+            bottom:'-3%', left:'-20%', right:'-20%', height:'50%',
+            backgroundImage:
+              'repeating-linear-gradient(transparent,transparent calc(55px - 1px),rgba(255,0,122,0.10) calc(55px - 1px),rgba(255,0,122,0.10) 55px),' +
+              'repeating-linear-gradient(90deg,transparent,transparent calc(55px - 1px),rgba(157,0,255,0.07) calc(55px - 1px),rgba(157,0,255,0.07) 55px)',
+            transform:'perspective(480px) rotateX(74deg)',
+            maskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
+            WebkitMaskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
+          }}
+        />
+      )}
 
       {/* Vignette */}
-      <div className="absolute inset-0 z-[4] pointer-events-none"
-        style={{ background:'radial-gradient(ellipse at 50% 42%,transparent 32%,rgba(0,0,0,0.88) 100%)' }} />
+      <div
+        className="absolute inset-0 z-[4] pointer-events-none"
+        aria-hidden="true"
+        style={{ background:'radial-gradient(ellipse at 50% 42%,transparent 32%,rgba(0,0,0,0.88) 100%)' }}
+      />
 
       {/* ════ CONTENT ════ */}
       <div
+        ref={contentRef}
         className="container mx-auto px-6 z-10 flex flex-col items-stretch text-center text-white relative"
-        style={{ transform:`rotateX(${tiltX}deg) rotateY(${tiltY}deg)`, transformStyle:'preserve-3d' }}
+        style={{ transformStyle: isMobile ? 'flat' : 'preserve-3d' }}
       >
         {/* Badge typewriter */}
         <div style={{ transform:'translateZ(10px)', marginBottom:'clamp(1rem, 3vw, 2.5rem)' }}>
-          <span className="inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
-            style={{ color:'rgba(255,255,255,0.80)' }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#9D00FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0 hero-arrow">
+          <span
+            className="inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
+            style={{ color:'rgba(255,255,255,0.80)' }}
+          >
+            <svg
+              viewBox="0 0 24 24" fill="none" stroke="#9D00FF"
+              strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+              className="w-3.5 h-3.5 shrink-0 hero-arrow"
+              aria-hidden="true"
+            >
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
               <polyline points="16 7 22 7 22 13" />
             </svg>
             {SUBTITLE.slice(0, typeIdx)}
-            {typeIdx < SUBTITLE.length && <span className="hero-cursor">|</span>}
+            {typeIdx < SUBTITLE.length && <span className="hero-cursor" aria-hidden="true">|</span>}
           </span>
         </div>
 
-        {/* Headline - scramble decode effect */}
+        {/* Headline */}
         <h1
           aria-label="Strategie di lead generation per aziende che hanno il coraggio di crescere."
           className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
@@ -229,13 +298,20 @@ export function Hero() {
           {words.map((w, i) => (
             <Fragment key={i}>
               <ScrambleWord text={w.text} startDelay={w.delay} gradient={w.gradient} />
-              {w.br && <span className="hidden md:block" style={{ flexBasis:'100%', height:0 }} />}
+              {w.br && <span className="hidden md:block" style={{ flexBasis:'100%', height:0 }} aria-hidden="true" />}
             </Fragment>
           ))}
         </h1>
 
         {/* CTA */}
-        <div style={{ transform:`translateZ(80px) translate(${btnMag.x}px,${btnMag.y}px)`, transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)', marginTop:'clamp(1.25rem, 4vw, 2.5rem)' }}>
+        <div
+          ref={btnWrapRef}
+          style={{
+            transform: 'translateZ(80px)',
+            transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)',
+            marginTop:'clamp(1.25rem, 4vw, 2.5rem)',
+          }}
+        >
           <Button
             ref={btnRef}
             size="lg"
@@ -257,7 +333,6 @@ export function Hero() {
             <span className="relative z-10">Parliamo di Strategia</span>
           </Button>
         </div>
-
       </div>
     </section>
   );

@@ -38,6 +38,10 @@ export function Contact() {
                 <img
                   src="/jessica.png"
                   alt="Jessica Roccia"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
                   className="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover object-top ring-2 ring-primary/40 shrink-0"
                 />
                 <div>
