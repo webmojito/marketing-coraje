@@ -177,6 +177,11 @@ export function Contact() {
                   />
                 </div>
 
+                <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                  Compilando il modulo si dichiara di aver letto e accettato la{' '}
+                  <span className="font-semibold text-foreground">Privacy Policy</span>.
+                </p>
+
                 {error && <p className="text-sm text-red-500">{error}</p>}
 
                 <Button
@@ -188,11 +193,6 @@ export function Contact() {
                 >
                   {loading ? 'Invio in corso…' : 'Invia Richiesta'}
                 </Button>
-
-                <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                  Compilando il modulo si dichiara di aver letto e accettato la{' '}
-                  <span className="font-semibold text-foreground">Privacy Policy</span>.
-                </p>
               </form>
             </div>
           </div>
