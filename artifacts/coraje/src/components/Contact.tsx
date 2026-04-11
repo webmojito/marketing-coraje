@@ -177,9 +177,8 @@ export function Contact() {
                   />
                 </div>
 
-                <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                  Compilando il modulo si dichiara di aver letto e accettato la{' '}
-                  <span className="font-semibold text-foreground">Privacy Policy</span>.
+                <p className="text-xs text-muted-foreground text-center leading-relaxed whitespace-nowrap">
+                  Compilando il modulo si dichiara di aver letto e accettato la Privacy Policy.
                 </p>
 
                 {error && <p className="text-sm text-red-500">{error}</p>}
