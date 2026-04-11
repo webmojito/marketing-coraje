@@ -161,7 +161,7 @@ function App() {
         <footer className="bg-[#2d3748] text-gray-400 py-12 border-t border-white/10">
           <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-2">
-              <CorajeLogo dark={false} height={38} />
+              <CorajeLogo height={38} />
             </div>
 
             <div className="flex items-center gap-4">
