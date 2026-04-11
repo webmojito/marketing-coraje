@@ -35,7 +35,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       setIsScrolled(window.scrollY > 50);
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
-      const sections = ['home', 'story', 'services', 'cases', 'contact'];
+      const sections = ['home', 'story', 'services', 'case-study', 'cases', 'faq', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -219,6 +219,24 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             >
               Referenze
             </button>
+
+            {/* FAQ */}
+            <button
+              onClick={() => scrollTo('faq')}
+              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'faq' ? 'font-semibold' : ''}`}
+              style={{ color: activeSection === 'faq' ? '#9D00FF' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)' }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.color = '#9D00FF';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(157,0,255,0.08)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.color = activeSection === 'faq' ? '#9D00FF' : isScrolled ? '#2d3748' : 'rgba(255,255,255,0.75)';
+                (e.currentTarget as HTMLElement).style.background = '';
+              }}
+              data-testid="nav-link-faq"
+            >
+              FAQ
+            </button>
           </div>
 
           {/* CTA */}
@@ -299,6 +317,13 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'cases' ? 'text-primary' : 'text-foreground'}`}
             >
               Referenze
+            </button>
+
+            <button
+              onClick={() => scrollTo('faq')}
+              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors ${activeSection === 'faq' ? 'text-[#9D00FF]' : 'text-foreground hover:text-[#9D00FF]'}`}
+            >
+              FAQ
             </button>
           </nav>
 
