@@ -1,0 +1,35 @@
+Your On-Page SEO could be better
+Your page has some level of On-Page SEO optimization but could be improved further. On-Page SEO is important to ensure Search Engines can understand your content appropriately and help it rank for relevant keywords. You should ensure that HTML Tag Content is completed correctly and align text content to target keywords.
+Title Tag
+You have a Title Tag, but ideally it should be shortened to between 50 and 60 characters (including spaces).
+CORAJE | Consulenza Digital Marketing & Lead Generation B2B – Jessica Roccia
+Length : 76
+Title Tags are very important for search engines to correctly understand and categorize your content.
+Meta Description Tag
+Your page has a Meta Description Tag however, your Meta Description should ideally be between 120 and 160 characters (including spaces).
+CORAJE è la consulenza di digital marketing e lead generation B2B di Jessica Roccia. Strategie su misura per generare lead qualificati, automatizzare il funnel e far crescere aziende B2B in Italia.
+Length : 197
+A Meta Description is important for search engines to understand the content of your page, and is often shown as the description text blurb in search results.
+SERP Snippet Preview
+This illustrates how your page may appear in Search Results. Note, this is intended as a guide and Search Engines are more frequently generating this content dynamically.
+
+CORAJE
+https://marketing-coraje.replit.app
+CORAJE
+CORAJE è la consulenza di digital marketing e lead generation B2B di Jessica Roccia. Strategie su misura per generare lead qualificati, automatizzare ...
+Hreflang Usage
+Your page is making use of Hreflang attributes.
+Language
+Your page is using the Lang Attribute.
+Declared: Italian
+H1 Header Tag Usage
+Your page has more than one H1 Tag. It is generally recommended to only use one H1 Tag on a page.
+The H1 Header Tag is an important way of signaling to search engines what your content is about, and subsequently the keywords it should rank for.
+Tag	Value
+H1	Strategiedigitaliperaziendechehannoilcoraggiodicrescere.
+H1	CORAJE – Consulenza Digital Marketing & Lead Generation B2B
+The H1 Header Tag is one of the most important ways of signaling to Search Engines the topic of a page and subsequently the keywords it should rank for. The H1 Tag normally appears as visible text in the largest font size on the page.
+
+We recommend adding a H1 Header Tag near the top of your page content and include important keywords you would like to rank for. You should have one, and only one H1 tag on each page. If you are using a CMS, this would normally be entered into the core content section of the page.
+
+Learn more in our guide
