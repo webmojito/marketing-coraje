@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Lavori solo con aziende B2B?",
-    a: "CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. È qui che strategia, lead generation e marketing strutturato fanno davvero la differenza.",
+    a: "CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. È qui che strategia, lead generation e marketing strutturato fanno davvero la differenza. Tuttavia aiuto anche le piccole attività locali ad avere una presenza digitale per farsi trovare da nuovi clienti.",
   },
   {
     q: "Come capire se CORAJE è il partner giusto per la mia azienda?",
