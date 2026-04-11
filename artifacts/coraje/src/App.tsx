@@ -126,9 +126,7 @@ function App() {
                 Chi è CORAJE
               </p>
               <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3">
-                Una realtà specializzata in{' '}
-                <span style={{ color: '#FF007A' }}>lead generation</span>{' '}
-                e digital marketing per aziende B2B e attività locali B2C.
+                Una realtà specializzata in lead generation e digital marketing per aziende B2B e attività locali B2C.
               </h2>
               <p className="text-gray-300 text-base md:text-lg leading-relaxed">
                 Aiuto team marketing e commerciali a costruire sistemi di acquisizione più efficaci
