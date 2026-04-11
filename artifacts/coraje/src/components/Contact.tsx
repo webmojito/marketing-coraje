@@ -78,15 +78,18 @@ export function Contact() {
               }}
             >
               <div className="flex items-center gap-3">
-                <img
-                  src="/jessica.png"
-                  alt="Jessica Roccia"
-                  width="48"
-                  height="48"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover object-top ring-2 ring-primary/40 shrink-0"
-                />
+                <picture>
+                  <source srcSet="/jessica.webp" type="image/webp" />
+                  <img
+                    src="/jessica.png"
+                    alt="Jessica Roccia"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover object-top ring-2 ring-primary/40 shrink-0"
+                  />
+                </picture>
                 <div>
                   <p className="font-bold text-foreground text-sm"><em>Jessica</em> Roccia</p>
                   <p className="text-xs font-medium gradient-text leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
@@ -249,9 +252,12 @@ export function Contact() {
             </div>
 
             <div className="mt-6 flex items-center gap-3">
-              <img src="/jessica.png" alt="Jessica" width="40" height="40"
-                className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
-                style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
+              <picture>
+                <source srcSet="/jessica.webp" type="image/webp" />
+                <img src="/jessica.png" alt="Jessica" width="40" height="40"
+                  className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
+                  style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
+              </picture>
               <div>
                 <p className="text-sm font-semibold text-[#2d3748]">A presto,</p>
                 <p className="text-sm font-bold" style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Jessica</p>

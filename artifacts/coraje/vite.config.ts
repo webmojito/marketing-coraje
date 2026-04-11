@@ -60,15 +60,22 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'ui': [
-            '@/components/ui/toaster',
-            '@/components/ui/tooltip',
-          ],
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/scheduler')) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/lucide-react')) {
+            return 'vendor-lucide';
+          }
+          if (id.includes('node_modules/@radix-ui')) {
+            return 'vendor-radix';
+          }
         },
       },
     },
+    minify: 'esbuild',
+    target: 'es2020',
+    reportCompressedSize: false,
   },
   server: {
     port,

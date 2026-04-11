@@ -107,14 +107,23 @@ export function Hero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Skip canvas animation entirely on mobile — saves RAF loop + GPU paint
+    if (isMobile) {
+      canvas.style.display = 'none';
+      return;
+    }
+    if (reducedMotion.current) {
+      canvas.style.display = 'none';
+      return;
+    }
+    canvas.style.display = '';
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const resize = () => {
       canvas.width  = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      const n = window.innerWidth < 768 ? NUM_STARS_MOBILE : NUM_STARS;
-      starsRef.current = Array.from({ length: n }, () => mkStar(canvas.width, canvas.height));
+      starsRef.current = Array.from({ length: NUM_STARS }, () => mkStar(canvas.width, canvas.height));
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });

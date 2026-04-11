@@ -512,4 +512,27 @@ section[id] {
   .gradient-text-shimmer {
     animation-duration: 4s;
   }
+  /* Disable expensive blur animations on mobile */
+  .hero-blob {
+    animation: none;
+  }
+  /* Reduce orb animations on mobile */
+  [style*="hero-orb"] {
+    animation-duration: 20s !important;
+  }
+  /* Simpler sr transition on mobile for TTI */
+  .sr {
+    transition-duration: 0.45s !important;
+  }
+  .sr-delay-1, .sr-delay-2, .sr-delay-3, .sr-delay-4, .sr-delay-5 {
+    transition-delay: 0s !important;
+  }
+  /* Better text sizing */
+  h1 { line-height: 1.2 !important; }
+  h2 { line-height: 1.25 !important; }
+}
+
+/* ── Reduce layout shift: explicit aspect ratio for logo ── */
+.logo-container {
+  aspect-ratio: 2.89;
 }

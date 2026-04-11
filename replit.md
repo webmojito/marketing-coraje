@@ -4,6 +4,24 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### CORAJE Marketing Website (`artifacts/coraje`)
+Italian-language single-page marketing website for Jessica Roccia's Digital Marketing & Lead Generation consultancy.
+- **Framework**: React + Vite + Tailwind CSS v4
+- **Sections**: Home (Hero), Chi è CORAJE, Perché CoraJE? (Story), Servizi (B2B/B2C toggle), Case Study, Referenze, FAQ, Contatti
+- **Brand palette**: charcoal `#2d3748`, magenta `#FF007A`, orange `#FF5E00`, purple `#9D00FF`
+- **Font**: Plus Jakarta Sans (Google Fonts, `display=swap`)
+- **Images**: WebP with PNG fallback via `<picture>` elements
+- **Performance**: Canvas starfield disabled on mobile, `content-visibility: auto` on below-fold sections, lazy-loaded chunks
+- **Contact form**: POSTs to `/api/email/contact` → API server sends via nodemailer (requires `SMTP_USER` + `SMTP_PASS` env vars)
+
+### API Server (`artifacts/api-server`)
+Express 5 API server on port 8080.
+- `POST /api/email/contact` — sends contact form emails via nodemailer (SMTP)
+- `GET /api/health` — health check
+- Env vars needed: `SMTP_USER`, `SMTP_PASS`, optionally `SMTP_HOST` (default: smtp.gmail.com), `SMTP_PORT` (default: 587)
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

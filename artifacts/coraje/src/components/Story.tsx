@@ -144,7 +144,10 @@ export function Story() {
               {jessicaOpen && (
                 <div className="mt-4 pt-4 border-t space-y-3" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
                   <div className="flex items-center gap-3">
-                    <img src="/jessica.png" alt="Jessica Roccia" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
+                    <picture>
+                      <source srcSet="/jessica.webp" type="image/webp" />
+                      <img src="/jessica.png" alt="Jessica Roccia" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
+                    </picture>
                     <div>
                       <p className="text-foreground font-bold text-sm"><em>Jessica</em> Roccia</p>
                       <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
