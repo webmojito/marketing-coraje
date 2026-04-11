@@ -1,0 +1,133 @@
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+
+const FAQS = [
+  {
+    q: "Quando un'azienda ha bisogno di una strategia di lead generation?",
+    a: "Quando il marketing genera attività ma non opportunità concrete. Se investi in campagne, contenuti o advertising senza riuscire a trasformare l'interesse in lead qualificati, probabilmente non ti manca effort: ti manca un sistema strutturato di lead generation.",
+  },
+  {
+    q: "Cosa fa una consulente di digital marketing B2B?",
+    a: "Una consulente di digital marketing B2B aiuta le aziende a progettare e ottimizzare strategie digitali orientate alla crescita, integrando attività come lead generation, advertising, funnel, CRM, marketing automation e supporto al processo commerciale.",
+  },
+  {
+    q: "Come capire se il mio marketing sta performando davvero?",
+    a: "Il marketing performa quando contribuisce concretamente alla crescita del business, non solo quando genera traffico o engagement. Se non sai da dove arrivano i lead, quanto ti costano o perché convertono (o non convertono), hai un problema di misurazione o di strategia.",
+  },
+  {
+    q: "Quanto tempo serve per vedere risultati da una strategia di lead generation?",
+    a: "Dipende dal punto di partenza, dal mercato e dalla complessità del processo commerciale. In genere, una strategia ben costruita inizia a produrre insight e primi segnali concreti nei primi 30–90 giorni, ma la vera crescita arriva con ottimizzazione e continuità.",
+  },
+  {
+    q: "Qual è la differenza tra fare advertising e avere una strategia di digital marketing?",
+    a: "L'advertising è uno strumento. La strategia è il sistema che decide come, dove e perché usarlo. Fare campagne senza strategia significa investire budget senza una direzione chiara. Una strategia di digital marketing coordina canali, messaggi, funnel e obiettivi per generare risultati sostenibili.",
+  },
+  {
+    q: "Lavori solo con aziende B2B?",
+    a: "CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. È qui che strategia, lead generation e marketing strutturato fanno davvero la differenza.",
+  },
+  {
+    q: "Come capire se CORAJE è il partner giusto per la mia azienda?",
+    a: "Con una chiamata strategica. Analizziamo insieme il tuo attuale processo di acquisizione, gli obiettivi di crescita e le criticità del tuo marketing. Se c'è fit, costruiamo insieme un percorso. Se non c'è, te lo diremo con trasparenza.",
+  },
+];
+
+function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
+  const [open, setOpen] = useState(false);
+  const id = `faq-${index}`;
+
+  return (
+    <div
+      className="border rounded-2xl overflow-hidden transition-all duration-300"
+      style={{
+        borderColor: open ? 'rgba(255,0,122,0.35)' : 'rgba(255,255,255,0.08)',
+        background: open ? 'rgba(255,0,122,0.04)' : 'rgba(255,255,255,0.02)',
+      }}
+    >
+      <button
+        id={`${id}-btn`}
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={() => setOpen(o => !o)}
+        className="w-full flex items-start justify-between gap-4 px-5 py-5 text-left group"
+      >
+        <h3 className="text-sm md:text-base font-semibold text-foreground leading-snug group-hover:text-white transition-colors">
+          {q}
+        </h3>
+        <span
+          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300"
+          style={{
+            background: open ? '#FF007A' : 'rgba(255,255,255,0.08)',
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+          }}
+        >
+          <ChevronDown className="w-3.5 h-3.5 text-white" />
+        </span>
+      </button>
+
+      <div
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-btn`}
+        style={{
+          maxHeight: open ? '500px' : '0',
+          overflow: 'hidden',
+          transition: 'max-height 0.35s cubic-bezier(0.4,0,0.2,1)',
+        }}
+      >
+        <p className="px-5 pb-5 text-sm md:text-base text-muted-foreground leading-relaxed">
+          {a}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function FAQ() {
+  return (
+    <section
+      id="faq"
+      aria-label="Domande frequenti sul Digital Marketing B2B e la Lead Generation"
+      className="py-14 md:py-24 bg-background"
+    >
+      <div className="container mx-auto px-4 max-w-3xl">
+
+        <p className="text-xs font-bold uppercase tracking-widest text-center mb-4" style={{ color: '#9D00FF' }}>
+          FAQ
+        </p>
+        <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-3 leading-tight">
+          Domande frequenti sul<br className="hidden md:block" />{' '}
+          <span style={{ color: '#FF007A' }}>Digital Marketing B2B</span>{' '}
+          e la Lead Generation
+        </h2>
+        <p className="text-center text-muted-foreground text-sm md:text-base mb-10 md:mb-14 max-w-xl mx-auto">
+          Risposte chiare alle domande più comuni di chi sta valutando di strutturare il proprio marketing.
+        </p>
+
+        <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
+          {FAQS.map(({ q, a }, i) => (
+            <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
+              <meta itemProp="name" content={q} />
+              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                <meta itemProp="text" content={a} />
+              </div>
+              <FaqItem q={q} a={a} index={i} />
+            </div>
+          ))}
+        </div>
+
+        <p className="text-center text-muted-foreground text-sm mt-10">
+          Hai un'altra domanda?{' '}
+          <button
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="font-semibold underline underline-offset-2 transition-colors hover:text-white"
+            style={{ color: '#FF007A' }}
+          >
+            Scrivimi direttamente →
+          </button>
+        </p>
+
+      </div>
+    </section>
+  );
+}

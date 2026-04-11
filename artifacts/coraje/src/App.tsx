@@ -9,6 +9,7 @@ const Story       = lazy(() => import('./components/Story').then(m => ({ default
 const Services    = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
 const CaseStudies = lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
 const References  = lazy(() => import('./components/References').then(m => ({ default: m.References })));
+const FAQ         = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
 const Contact     = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
 
 export type ServiceMode = 'b2b' | 'b2c';
@@ -149,6 +150,9 @@ function App() {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <References />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <FAQ />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <Contact />
