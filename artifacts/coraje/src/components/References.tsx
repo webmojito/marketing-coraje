@@ -111,7 +111,7 @@ export function References() {
               {/* Animated content — key changes on each slide so animation re-triggers without unmounting the card shell */}
               <div
                 key={animKey}
-                className="relative p-8 md:p-12 flex flex-col gap-6"
+                className="relative p-6 md:p-12 flex flex-col gap-6"
                 style={{ animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.55s cubic-bezier(0.16,1,0.3,1) both` }}
               >
 

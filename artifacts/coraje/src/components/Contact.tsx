@@ -177,7 +177,7 @@ export function Contact() {
                   />
                 </div>
 
-                <p className="text-xs text-muted-foreground text-center leading-relaxed whitespace-nowrap">
+                <p className="text-[11px] text-muted-foreground text-center leading-relaxed sm:whitespace-nowrap">
                   Compilando il modulo si dichiara di aver letto e accettato la Privacy Policy.
                 </p>
 

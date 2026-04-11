@@ -176,7 +176,7 @@ function App() {
               <CorajeLogo height={38} />
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
                 target="_blank"

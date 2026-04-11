@@ -183,9 +183,9 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           <div className="flex justify-center">
             <div className="inline-flex p-1 bg-muted rounded-full gap-1">
               {([
-                { key: 'b2b' as ServiceMode, label: 'B2B - Aziende',         Icon: Building2 },
-                { key: 'b2c' as ServiceMode, label: 'B2C - Attività locali', Icon: Store },
-              ] as const).map(({ key, label, Icon }) => {
+                { key: 'b2b' as ServiceMode, label: 'B2B - Aziende',     shortLabel: 'B2B',   Icon: Building2 },
+                { key: 'b2c' as ServiceMode, label: 'B2C - Locali',       shortLabel: 'B2C',   Icon: Store },
+              ] as const).map(({ key, label, shortLabel, Icon }) => {
                 const isActive = serviceMode === key;
                 const col = COLORS[key];
                 return (
@@ -193,7 +193,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                     key={key}
                     onClick={() => onServiceModeChange(key)}
                     data-testid={`tab-${key}`}
-                    className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300"
+                    className="inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 text-sm font-medium transition-all duration-300"
                     style={isActive ? {
                       background: col.light,
                       color: col.text,
@@ -203,7 +203,8 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                     }}
                   >
                     <Icon className="w-3.5 h-3.5" style={{ color: isActive ? col.text : undefined }} />
-                    {label}
+                    <span className="sm:hidden">{shortLabel}</span>
+                    <span className="hidden sm:inline">{label}</span>
                   </button>
                 );
               })}

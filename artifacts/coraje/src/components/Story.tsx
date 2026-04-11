@@ -33,7 +33,7 @@ export function Story() {
         </h2>
         {/* CORAJE card — same style as Co·ra / JE */}
         <div
-          className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)]"
+          className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)] bg-card border border-border"
         >
           <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
           <div className="p-6 text-center">
@@ -99,7 +99,7 @@ export function Story() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16 md:mb-24">
 
           {/* Co·ra card */}
-          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)]">
+          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)] bg-card border border-border">
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Co·ra</span>
@@ -125,7 +125,7 @@ export function Story() {
           </div>
 
           {/* JE card */}
-          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(157,0,255,0.12)]">
+          <div className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(157,0,255,0.12)] bg-card border border-border">
             <div className="h-0.5 w-full shrink-0" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
             <div className="p-6 flex flex-col flex-1">
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>JE</span>
