@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Navbar } from './components/Navbar';
+import { CorajeLogo } from './components/CorajeLogo';
 import { Hero } from './components/Hero';
 import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
@@ -160,7 +161,7 @@ function App() {
         <footer className="bg-[#2d3748] text-gray-400 py-12 border-t border-white/10">
           <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-2xl tracking-tight text-white/85">CORAJE</span>
+              <CorajeLogo dark={false} height={34} />
             </div>
 
             <div className="flex items-center gap-4">

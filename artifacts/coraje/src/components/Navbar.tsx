@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { X, Menu, ChevronDown, Building2, Store } from "lucide-react";
+import { CorajeLogo } from './CorajeLogo';
 import type { ServiceMode } from '../App';
 
 const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: string; icon: typeof Building2 }> = {
@@ -97,12 +98,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <span
-              className="font-bold text-xl tracking-tight transition-colors duration-300"
-              style={{ color: !isScrolled ? '#ffffff' : '#2d3748' }}
-            >
-              CORAJE
-            </span>
+            <CorajeLogo dark={isScrolled} height={32} />
           </div>
 
           {/* Desktop nav */}
