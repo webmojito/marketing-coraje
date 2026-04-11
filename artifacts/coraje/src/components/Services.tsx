@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap } from "lucide-react";
+import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket } from "lucide-react";
 import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
@@ -395,13 +395,14 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <p className="text-center text-muted-foreground text-sm mb-6">
               Esperienza diretta nei mercati più esigenti.
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {[
                 { label: 'Software House', Icon: Code2 },
                 { label: 'Cybersecurity',  Icon: ShieldCheck },
                 { label: 'Finance',        Icon: TrendingUp },
                 { label: 'Farma',          Icon: FlaskConical },
                 { label: 'Formazione',     Icon: GraduationCap },
+                { label: 'Startup',        Icon: Rocket },
               ].map(({ label, Icon }, i) => (
                 <div
                   key={label}
