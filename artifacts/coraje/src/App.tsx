@@ -1,16 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Story } from './components/Story';
-import { Services } from './components/Services';
-import { CaseStudies } from './components/CaseStudies';
-import { References } from './components/References';
-import { Contact } from './components/Contact';
 import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const Story       = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
+const Services    = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
+const CaseStudies = lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
+const References  = lazy(() => import('./components/References').then(m => ({ default: m.References })));
+const Contact     = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
+
 export type ServiceMode = 'b2b' | 'b2c';
+
+function SectionFallback() {
+  return <div style={{ minHeight: '200px' }} aria-hidden="true" />;
+}
 
 function App() {
   const [serviceMode, setServiceMode] = useState<ServiceMode>('b2b');
@@ -104,11 +109,21 @@ function App() {
         <Navbar serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
         <main>
           <Hero />
-          <Story />
-          <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
-          <CaseStudies />
-          <References />
-          <Contact />
+          <Suspense fallback={<SectionFallback />}>
+            <Story />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <CaseStudies />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <References />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <Contact />
+          </Suspense>
         </main>
 
         <footer className="bg-[#2d3748] text-gray-400 py-12 border-t border-white/10">
