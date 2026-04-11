@@ -54,8 +54,14 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
+          "@type": ["Organization", "ProfessionalService"],
           "@id": "https://coraje.replit.app/#organization",
+          "priceRange": "€€",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IT",
+            "addressRegion": "Italia"
+          },
           "name": "CORAJE",
           "alternateName": "CORAJE Digital Marketing",
           "url": "https://coraje.replit.app/",
@@ -277,8 +283,12 @@
         </section>
         <section>
           <h2>Contatti</h2>
-          <p>Telefono / WhatsApp: <a href="tel:+393457020270">+39 345 7020270</a></p>
-          <p>LinkedIn: <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager">Jessica Roccia su LinkedIn</a></p>
+          <address>
+            <p>CORAJE – <em>Jessica</em> Roccia</p>
+            <p>Italia · Consulenza da remoto</p>
+            <p>Telefono / WhatsApp: <a href="tel:+393457020270">+39 345 7020270</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager">Jessica Roccia su LinkedIn</a></p>
+          </address>
         </section>
       </main>
     </noscript>

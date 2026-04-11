@@ -46,6 +46,13 @@ export function Contact() {
                 </div>
               </div>
 
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0 text-[#9D00FF]">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <address className="not-italic">Italia · Consulenza da remoto</address>
+              </div>
+
               <p className="text-base md:text-lg font-bold text-foreground">Vuoi fare prima due chiacchiere?</p>
 
               <div className="flex items-center gap-3">
