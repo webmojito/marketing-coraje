@@ -96,9 +96,7 @@ export function FAQ() {
           FAQ
         </p>
         <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-3 leading-tight">
-          Domande frequenti sul<br className="hidden md:block" />{' '}
-          <span style={{ color: '#FF007A' }}>Digital Marketing B2B</span>{' '}
-          e la Lead Generation
+          Domande frequenti sul Digital Marketing B2B e la Lead Generation
         </h2>
         <p className="text-center text-muted-foreground text-sm md:text-base mb-10 md:mb-14 max-w-xl mx-auto">
           Risposte chiare alle domande più comuni di chi sta valutando di strutturare il proprio marketing.
