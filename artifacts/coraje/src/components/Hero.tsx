@@ -154,16 +154,19 @@ export function Hero() {
 
   /* Words with start delay (ms) for scramble stagger */
   const words: { text: string; gradient: boolean; br?: boolean; delay: number }[] = [
-    { text: 'Strategie',  gradient: false, delay: 400  },
-    { text: 'digitali',   gradient: false, delay: 520,  br: true },
-    { text: 'per',        gradient: false, delay: 640  },
-    { text: 'aziende',    gradient: false, delay: 740  },
-    { text: 'che',        gradient: false, delay: 830  },
-    { text: 'hanno',      gradient: false, delay: 910  },
-    { text: 'il',         gradient: false, delay: 980  },
-    { text: 'coraggio',   gradient: true,  delay: 1060, br: true },
-    { text: 'di',         gradient: false, delay: 1230 },
-    { text: 'crescere.',  gradient: false, delay: 1310 },
+    { text: 'Lead',        gradient: false, delay: 400  },
+    { text: 'Generation',  gradient: false, delay: 500  },
+    { text: 'e',           gradient: false, delay: 590  },
+    { text: 'Digital',     gradient: false, delay: 660  },
+    { text: 'Marketing',   gradient: false, delay: 750,  br: true },
+    { text: 'per',         gradient: false, delay: 840  },
+    { text: 'aziende',     gradient: false, delay: 910  },
+    { text: 'che',         gradient: false, delay: 970  },
+    { text: 'hanno',       gradient: false, delay: 1030 },
+    { text: 'il',          gradient: false, delay: 1090 },
+    { text: 'coraggio',    gradient: true,  delay: 1160, br: true },
+    { text: 'di',          gradient: false, delay: 1320 },
+    { text: 'crescere.',   gradient: false, delay: 1400 },
   ];
 
   return (
@@ -220,7 +223,7 @@ export function Hero() {
 
         {/* Headline - scramble decode effect */}
         <h1
-          aria-label="Strategie digitali per aziende che hanno il coraggio di crescere."
+          aria-label="Lead Generation e Digital Marketing per aziende che hanno il coraggio di crescere."
           className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
           style={{ fontSize:'clamp(1.6rem,7vw,4rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
         >

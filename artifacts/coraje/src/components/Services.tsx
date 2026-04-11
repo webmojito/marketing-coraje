@@ -173,7 +173,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
         {/* Header */}
         <div className="text-center mb-10 md:mb-14">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground tracking-tight" data-testid="services-title">
-            I Servizi
+            Servizi di Digital Marketing e Lead Generation
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             Per aziende che hanno il coraggio nel DNA.

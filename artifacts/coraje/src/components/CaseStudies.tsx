@@ -53,7 +53,7 @@ export function CaseStudies() {
         <div className="text-center mb-4">
           <p className="text-[#9D00FF] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
-            Case Study
+            Case Study: Acquisizione Clienti B2B
           </h2>
           <p className="text-muted-foreground font-light text-lg max-w-xl mx-auto">
             Numeri reali, strategie concrete, aziende che hanno avuto il coraggio di cambiare.
