@@ -10,13 +10,9 @@ export function CorajeLogo({ className = '', height = 36 }: CorajeLogoProps) {
   const w = Math.round(height * ASPECT);
   return (
     <picture>
-      <source
-        type="image/webp"
-        srcSet="/coraje-logo-240.webp 240w, /coraje-logo-480.webp 480w"
-        sizes="(max-width: 768px) 120px, 240px"
-      />
+      <source srcSet="/coraje-logo-new-transparent.webp" type="image/webp" />
       <img
-        src="/coraje-logo-480.webp"
+        src="/coraje-logo-new-transparent.png"
         alt="CORAJE Digital Marketing"
         width={w}
         height={height}

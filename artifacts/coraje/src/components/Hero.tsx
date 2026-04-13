@@ -14,12 +14,12 @@ const SUBTITLE        = "DIGITAL MARKETING & LEAD GENERATION";
 const SCRAMBLE_CHARS  = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
 
 function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
-  const [display, setDisplay] = useState<string[]>(() => text.split(''));
-  const [scrambling, setScrambling] = useState(false);
+  const [display, setDisplay] = useState<string[]>(() => text.split('').map(() => ''));
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => {
-      setScrambling(true);
+      setVisible(true);
       const totalFrames = 16;
       let frame = 0;
       const tick = setInterval(() => {
@@ -31,7 +31,7 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
             return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
           })
         );
-        if (frame >= totalFrames) { clearInterval(tick); setDisplay(text.split('')); setScrambling(false); }
+        if (frame >= totalFrames) { clearInterval(tick); setDisplay(text.split('')); }
       }, 30);
       return () => clearInterval(tick);
     }, startDelay);
@@ -41,7 +41,7 @@ function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay
   return (
     <span
       className={`inline-block ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
-      style={{ visibility: scrambling || startDelay === 0 ? 'visible' : 'visible' }}
+      style={{ display: visible ? 'inline-block' : 'none' }}
     >
       {display.join('')}
     </span>

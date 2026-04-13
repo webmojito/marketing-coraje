@@ -62,29 +62,26 @@ function App() {
     );
     elements.forEach(el => io.observe(el));
 
-    /* ── Card tilt-on-hover (mouse only — skip on touch devices) ── */
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    if (!isTouch) {
-      const cards = document.querySelectorAll('[data-testid^="service-card"], [data-testid^="case-card"]');
-      cards.forEach(card => {
-        const el = card as HTMLElement;
-        const onEnter = (e: MouseEvent) => {
-          const rect = el.getBoundingClientRect();
-          const cx = (e.clientX - rect.left) / rect.width  - 0.5;
-          const cy = (e.clientY - rect.top)  / rect.height - 0.5;
-          el.style.transform = `translateY(-6px) rotateX(${-cy * 8}deg) rotateY(${cx * 8}deg) scale(1.015)`;
-          el.style.transition = 'transform 0.15s ease';
-          el.style.boxShadow  = '0 24px 60px rgba(255,0,122,0.14)';
-        };
-        const onLeave = () => {
-          el.style.transform  = '';
-          el.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
-          el.style.boxShadow  = '';
-        };
-        el.addEventListener('mousemove', onEnter as EventListener);
-        el.addEventListener('mouseleave', onLeave);
-      });
-    }
+    /* ── Card tilt-on-hover (mouse tracking per card) ── */
+    const cards = document.querySelectorAll('[data-testid^="service-card"], [data-testid^="case-card"]');
+    cards.forEach(card => {
+      const el = card as HTMLElement;
+      const onEnter = (e: MouseEvent) => {
+        const rect = el.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) / rect.width  - 0.5;
+        const cy = (e.clientY - rect.top)  / rect.height - 0.5;
+        el.style.transform = `translateY(-6px) rotateX(${-cy * 8}deg) rotateY(${cx * 8}deg) scale(1.015)`;
+        el.style.transition = 'transform 0.15s ease';
+        el.style.boxShadow  = '0 24px 60px rgba(255,0,122,0.14)';
+      };
+      const onLeave = () => {
+        el.style.transform  = '';
+        el.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+        el.style.boxShadow  = '';
+      };
+      el.addEventListener('mousemove', onEnter as EventListener);
+      el.addEventListener('mouseleave', onLeave);
+    });
 
     return () => io.disconnect();
   }, []);
@@ -141,32 +138,32 @@ function App() {
             </div>
           </section>
 
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 1600px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
             <Suspense fallback={<SectionFallback />}>
               <Story />
             </Suspense>
           </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 2200px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
             <Suspense fallback={<SectionFallback />}>
               <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
             </Suspense>
           </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 1800px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
             <Suspense fallback={<SectionFallback />}>
               <CaseStudies />
             </Suspense>
           </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 750px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
             <Suspense fallback={<SectionFallback />}>
               <References />
             </Suspense>
           </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 900px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
             <Suspense fallback={<SectionFallback />}>
               <FAQ />
             </Suspense>
           </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 500px' }}>
             <Suspense fallback={<SectionFallback />}>
               <Contact />
             </Suspense>
