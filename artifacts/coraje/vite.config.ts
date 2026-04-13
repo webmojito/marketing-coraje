@@ -26,12 +26,30 @@ if (!basePath) {
   );
 }
 
+/* ── Plugin: make Tailwind CSS non-render-blocking in production ── */
+const deferCssPlugin = {
+  name: 'defer-main-css',
+  apply: 'build' as const,
+  transformIndexHtml: {
+    order: 'post' as const,
+    handler(html: string) {
+      return html.replace(
+        /<link rel="stylesheet" crossorigin href="(\/assets\/index[^"]+\.css)"\s*\/>/g,
+        (_match: string, href: string) =>
+          `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'" />` +
+          `<noscript><link rel="stylesheet" href="${href}" /></noscript>`
+      );
+    },
+  },
+};
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    deferCssPlugin,
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
@@ -61,16 +79,22 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/scheduler')) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) {
             return 'vendor-react';
           }
           if (id.includes('node_modules/lucide-react')) {
             return 'vendor-lucide';
           }
-          if (id.includes('node_modules/@radix-ui')) {
-            return 'vendor-radix';
+          // Let Radix UI be tree-shaken per lazy chunk instead of one big eager chunk
+          // Only group the slot primitive which is used eagerly by Button
+          if (id.includes('node_modules/@radix-ui/react-slot')) {
+            return 'vendor-react';
           }
         },
+      },
+      treeshake: {
+        moduleSideEffects: false,
+        propertyReadSideEffects: false,
       },
     },
     minify: 'esbuild',

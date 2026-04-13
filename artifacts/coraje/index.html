@@ -42,8 +42,19 @@
     <meta name="msapplication-TileColor" content="#FF007A" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
+    <!-- ═══ Critical CSS inline – prevents white FOUC before bundle loads ═══ -->
+    <style>
+      *,::before,::after{box-sizing:border-box;margin:0;padding:0}
+      html{scroll-behavior:smooth}
+      body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+      #root{min-height:100vh}
+      nav.fixed{position:fixed;top:0;width:100%;z-index:50;background:rgba(255,255,255,0.95);height:4rem}
+    </style>
+
     <!-- ═══ Preload critical assets ═══ -->
-    <link rel="preload" as="image" href="/coraje-logo-new-transparent.webp" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/coraje-logo-240.webp" fetchpriority="high" type="image/webp"
+          imagesrcset="/coraje-logo-240.webp 240w, /coraje-logo-480.webp 480w"
+          imagesizes="(max-width:768px) 120px, 240px" />
 
     <!-- ═══ Favicon ═══ -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
