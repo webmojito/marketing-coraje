@@ -33,11 +33,12 @@ const deferCssPlugin = {
   transformIndexHtml: {
     order: 'post' as const,
     handler(html: string) {
+      // Vite generates <link rel="stylesheet" crossorigin href="..."> (no self-closing slash)
       return html.replace(
-        /<link rel="stylesheet" crossorigin href="(\/assets\/index[^"]+\.css)"\s*\/>/g,
+        /<link rel="stylesheet" crossorigin href="(\/assets\/index[^"]+\.css)">/g,
         (_match: string, href: string) =>
-          `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'" />` +
-          `<noscript><link rel="stylesheet" href="${href}" /></noscript>`
+          `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'">` +
+          `<noscript><link rel="stylesheet" href="${href}"></noscript>`
       );
     },
   },
@@ -91,10 +92,6 @@ export default defineConfig({
             return 'vendor-react';
           }
         },
-      },
-      treeshake: {
-        moduleSideEffects: false,
-        propertyReadSideEffects: false,
       },
     },
     minify: 'esbuild',
