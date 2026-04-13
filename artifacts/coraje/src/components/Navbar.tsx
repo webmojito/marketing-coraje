@@ -39,24 +39,29 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
   }, [mobileOpen]);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
-      const sections = ['home', 'story', 'services', 'case-study', 'cases', 'faq', 'contact'];
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(section);
-            break;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        setIsScrolled(window.scrollY > 50);
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
+        const sections = ['home', 'story', 'services', 'case-study', 'cases', 'faq', 'contact'];
+        for (const section of sections) {
+          const el = document.getElementById(section);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+              setActiveSection(section);
+              break;
+            }
           }
         }
-      }
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => { window.removeEventListener('scroll', handleScroll); cancelAnimationFrame(rafId); };
   }, []);
 
   useEffect(() => {
