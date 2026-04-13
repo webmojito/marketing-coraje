@@ -3,18 +3,17 @@ interface CorajeLogoProps {
   height?: number;
 }
 
-// Transparent-background logo — no mix-blend-mode needed on any background.
-// Original size: 3904 × 1353 (aspect 2.89), trimmed WebP may vary slightly.
-const ASPECT = 3904 / 1353;
+// New transparent logo: 2495×792px, aspect 3.151
+const ASPECT = 2495 / 792;
 
 export function CorajeLogo({ className = '', height = 36 }: CorajeLogoProps) {
   const w = Math.round(height * ASPECT);
   return (
     <picture>
-      <source srcSet="/coraje-logo-transparent.webp" type="image/webp" />
+      <source srcSet="/coraje-logo-new-transparent.webp" type="image/webp" />
       <img
-        src="/coraje-logo-transparent.png"
-        alt="CORAJE"
+        src="/coraje-logo-new-transparent.png"
+        alt="CORAJE Digital Marketing"
         width={w}
         height={height}
         decoding="async"

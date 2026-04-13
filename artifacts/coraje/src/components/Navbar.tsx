@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { X, Menu, ChevronDown, Building2, Store } from "lucide-react";
+import { X, Menu, ChevronDown, Building2, Store, ArrowRight, BookOpen, Star, HelpCircle, Zap } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
 import type { ServiceMode } from '../App';
 
@@ -9,16 +9,23 @@ const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: s
   b2c: { label: 'B2C - Attività locali', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)', icon: Store },
 };
 
+const MOBILE_NAV = [
+  { id: 'story',      label: 'Perché CoraJE?',  icon: Zap,       color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
+  { id: 'case-study', label: 'Case Study',       icon: BookOpen,  color: '#FF5E00', bg: 'rgba(255,94,0,0.08)' },
+  { id: 'cases',      label: 'Referenze',        icon: Star,      color: '#0A66C2', bg: 'rgba(10,102,194,0.08)' },
+  { id: 'faq',        label: 'FAQ',              icon: HelpCircle,color: '#9D00FF', bg: 'rgba(157,0,255,0.08)' },
+];
+
 interface NavbarProps {
   serviceMode: ServiceMode;
   onServiceModeChange: (mode: ServiceMode) => void;
 }
 
 export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
-  const [isScrolled, setIsScrolled]     = useState(false);
+  const [isScrolled, setIsScrolled]       = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [mobileOpen, setMobileOpen]     = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileOpen, setMobileOpen]       = useState(false);
+  const [servicesOpen, setServicesOpen]   = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const servicesRef = useRef<HTMLDivElement>(null);
 
@@ -76,12 +83,6 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     }, 80);
   };
 
-  const simpleNavItems = [
-    { id: 'story',      label: 'Perché CoraJE?' },
-    { id: 'case-study', label: 'Case Study' },
-    { id: 'cases',      label: 'Referenze' },
-  ];
-
   const cur = SERVICE_OPTIONS[serviceMode];
   const isServicesActive = activeSection === 'services';
 
@@ -98,39 +99,27 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <CorajeLogo height={38} />
+            <CorajeLogo height={36} />
           </div>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1 font-medium">
-
-            {/* Perché CoraJE? */}
             <button
               onClick={() => scrollTo('story')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'story' ? '#FF007A' : '#2d3748' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.color = '#FF007A';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.08)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'story' ? '#FF007A' : '#2d3748';
-                (e.currentTarget as HTMLElement).style.background = '';
-              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF007A'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.08)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'story' ? '#FF007A' : '#2d3748'; (e.currentTarget as HTMLElement).style.background = ''; }}
               data-testid="nav-link-story"
             >
               Perché CoraJE?
             </button>
 
-            {/* Servizi dropdown - integrato con B2B/B2C */}
             <div ref={servicesRef} className="relative">
               <button
                 onClick={() => setServicesOpen(v => !v)}
                 className="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg font-semibold transition-all duration-300"
-                style={{
-                  color: cur.color,
-                  background: isServicesActive ? cur.bg : servicesOpen ? cur.bg : 'transparent',
-                }}
+                style={{ color: cur.color, background: isServicesActive ? cur.bg : servicesOpen ? cur.bg : 'transparent' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = cur.bg; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = isServicesActive || servicesOpen ? cur.bg : 'transparent'; }}
                 data-testid="nav-link-services"
@@ -138,13 +127,9 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
                 aria-expanded={servicesOpen}
               >
                 Servizi
-                <ChevronDown
-                  className="w-3.5 h-3.5 transition-transform duration-200"
-                  style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                />
+                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200" style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
               </button>
 
-              {/* Dropdown panel */}
               {servicesOpen && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-60 rounded-2xl border border-border bg-background shadow-2xl overflow-hidden z-50">
                   <div className="px-4 pt-3 pb-2">
@@ -166,9 +151,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
                           <Ic className="w-3.5 h-3.5" style={{ color: opt.color }} />
                         </span>
                         <span style={{ color: opt.color }}>{opt.label}</span>
-                        {isActive && (
-                          <span className="ml-auto w-1.5 h-1.5 rounded-full shrink-0" style={{ background: opt.color }} />
-                        )}
+                        {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full shrink-0" style={{ background: opt.color }} />}
                       </button>
                     );
                   })}
@@ -176,62 +159,41 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
               )}
             </div>
 
-            {/* Case Study - hover arancione */}
             <button
               onClick={() => scrollTo('case-study')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'case-study' ? '#FF5E00' : '#2d3748' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.color = '#FF5E00';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.08)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : '#2d3748';
-                (e.currentTarget as HTMLElement).style.background = '';
-              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF5E00'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.08)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : '#2d3748'; (e.currentTarget as HTMLElement).style.background = ''; }}
               data-testid="nav-link-case-study"
             >
               Case Study
             </button>
 
-            {/* Referenze - hover LinkedIn blu */}
             <button
               onClick={() => scrollTo('cases')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'cases' ? '#0A66C2' : '#2d3748' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.color = '#0A66C2';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.08)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : '#2d3748';
-                (e.currentTarget as HTMLElement).style.background = '';
-              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0A66C2'; (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.08)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : '#2d3748'; (e.currentTarget as HTMLElement).style.background = ''; }}
               data-testid="nav-link-cases"
             >
               Referenze
             </button>
 
-            {/* FAQ */}
             <button
               onClick={() => scrollTo('faq')}
               className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'faq' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'faq' ? '#9D00FF' : '#2d3748' }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.color = '#9D00FF';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(157,0,255,0.08)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = activeSection === 'faq' ? '#9D00FF' : '#2d3748';
-                (e.currentTarget as HTMLElement).style.background = '';
-              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#9D00FF'; (e.currentTarget as HTMLElement).style.background = 'rgba(157,0,255,0.08)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'faq' ? '#9D00FF' : '#2d3748'; (e.currentTarget as HTMLElement).style.background = ''; }}
               data-testid="nav-link-faq"
             >
               FAQ
             </button>
           </div>
 
-          {/* CTA */}
+          {/* Desktop CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <Button
               onClick={() => scrollTo('contact')}
@@ -245,89 +207,89 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             </Button>
           </div>
 
-          {/* Hamburger (mobile) */}
+          {/* Hamburger — gradient pill, very visible on mobile */}
           <button
-            className="md:hidden p-2 rounded-lg transition-colors hover:text-primary"
-            style={{ color: '#2d3748' }}
+            className="md:hidden inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold text-white transition-all duration-200 active:scale-95 shrink-0"
+            style={{ background: mobileOpen ? '#9D00FF' : 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 2px 12px rgba(255,0,122,0.35)' }}
             onClick={() => setMobileOpen(v => !v)}
-            aria-label="Menu"
+            aria-label={mobileOpen ? 'Chiudi menu' : 'Apri menu'}
+            data-testid="mobile-menu-toggle"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen
+              ? <X className="w-4 h-4" />
+              : <Menu className="w-4 h-4" />
+            }
+            <span>{mobileOpen ? 'Chiudi' : 'Menu'}</span>
           </button>
         </div>
       </nav>
 
       {/* Mobile menu overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-md flex flex-col pt-20 px-6 pb-10 md:hidden overflow-y-auto">
-          <nav className="flex flex-col gap-1 flex-1">
+        <div className="fixed inset-0 z-40 flex flex-col md:hidden" style={{ background: 'rgba(255,255,255,0.98)', backdropFilter: 'blur(16px)' }}>
 
-            <button
-              onClick={() => scrollTo('story')}
-              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'story' ? 'text-primary' : 'text-foreground'}`}
-            >
-              Perché CoraJE?
-            </button>
+          {/* Header spacer */}
+          <div className="h-16" />
 
-            {/* Servizi con subtoggle B2B/B2C */}
-            <div className="border-b border-border py-4">
-              <p className={`text-xl font-semibold mb-3 ${isServicesActive ? 'text-primary' : 'text-foreground'}`}>
-                Servizi
-              </p>
-              <div className="flex gap-2">
-                {(Object.entries(SERVICE_OPTIONS) as [ServiceMode, typeof cur][]).map(([key, opt]) => {
-                  const Ic = opt.icon;
-                  const isActive = key === serviceMode;
-                  return (
-                    <button
-                      key={key}
-                      onClick={() => scrollToServices(key)}
-                      className="flex-1 flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold border-2 transition-all"
-                      style={{
-                        color: opt.color,
-                        borderColor: isActive ? opt.color : 'transparent',
-                        background: isActive ? opt.bg : 'rgba(255,255,255,0.04)',
-                      }}
-                    >
-                      <Ic className="w-4 h-4" style={{ color: opt.color }} />
-                      <span>{key === 'b2b' ? 'B2B' : 'B2C'}</span>
-                    </button>
-                  );
-                })}
+          {/* Scrollable content */}
+          <div className="flex-1 overflow-y-auto px-5 pb-6">
+
+            {/* Section label */}
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mt-5 mb-3">Naviga il sito</p>
+
+            {/* Main nav items */}
+            <div className="flex flex-col gap-2">
+              {MOBILE_NAV.map(({ id, label, icon: Icon, color, bg }) => (
+                <button
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className="flex items-center gap-4 w-full rounded-2xl px-4 py-4 text-left transition-all duration-150 active:scale-[0.98]"
+                  style={{ background: activeSection === id ? bg : 'rgba(0,0,0,0.03)', border: `1.5px solid ${activeSection === id ? color : 'rgba(0,0,0,0.06)'}` }}
+                >
+                  <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: bg }}>
+                    <Icon className="w-5 h-5" style={{ color }} />
+                  </span>
+                  <span className="font-semibold text-base" style={{ color: activeSection === id ? color : '#2d3748' }}>{label}</span>
+                  <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-muted-foreground" />
+                </button>
+              ))}
+
+              {/* Servizi row */}
+              <div className="rounded-2xl overflow-hidden" style={{ border: `1.5px solid ${isServicesActive ? cur.color : 'rgba(0,0,0,0.06)'}`, background: isServicesActive ? cur.bg : 'rgba(0,0,0,0.03)' }}>
+                <p className="px-4 pt-4 pb-2 font-semibold text-base" style={{ color: isServicesActive ? cur.color : '#2d3748' }}>Servizi</p>
+                <div className="flex gap-2 px-4 pb-4">
+                  {(Object.entries(SERVICE_OPTIONS) as [ServiceMode, typeof cur][]).map(([key, opt]) => {
+                    const Ic = opt.icon;
+                    const isActive = key === serviceMode;
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => scrollToServices(key)}
+                        className="flex-1 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold border-2 transition-all"
+                        style={{
+                          color: isActive ? '#fff' : opt.color,
+                          borderColor: opt.color,
+                          background: isActive ? opt.color : 'transparent',
+                        }}
+                      >
+                        <Ic className="w-4 h-4" />
+                        <span>{key === 'b2b' ? 'B2B' : 'B2C'}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
+            {/* CTA */}
             <button
-              onClick={() => scrollTo('case-study')}
-              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'case-study' ? 'text-primary' : 'text-foreground'}`}
+              onClick={() => scrollTo('contact')}
+              className="mt-5 w-full rounded-2xl py-4 text-base font-bold text-white transition-all duration-200 active:scale-[0.98]"
+              style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 4px 20px rgba(255,0,122,0.35)' }}
             >
-              Case Study
+              Parliamo di Strategia →
             </button>
-
-            <button
-              onClick={() => scrollTo('cases')}
-              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors hover:text-primary ${activeSection === 'cases' ? 'text-primary' : 'text-foreground'}`}
-            >
-              Referenze
-            </button>
-
-            <button
-              onClick={() => scrollTo('faq')}
-              className={`text-left text-xl font-semibold py-4 border-b border-border transition-colors ${activeSection === 'faq' ? 'text-[#9D00FF]' : 'text-foreground hover:text-[#9D00FF]'}`}
-            >
-              FAQ
-            </button>
-          </nav>
-
-          <Button
-            onClick={() => scrollTo('contact')}
-            className="w-full rounded-full py-6 text-lg font-bold mt-6 border-2 transition-all duration-300"
-            style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; (e.currentTarget as HTMLElement).style.color = '#FF007A'; }}
-          >
-            Parliamo di Strategia
-          </Button>
+          </div>
         </div>
       )}
     </>
