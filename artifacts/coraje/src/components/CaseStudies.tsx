@@ -53,11 +53,12 @@ const softwareHouse = {
   objective:
     "Generare lead altamente qualificati per il team sales attraverso campagne LinkedIn Ads rivolte a decision maker e PMI interessate a soluzioni software ERP.",
   interventions: [
-    "Strategia LinkedIn Document Ads con lead magnet premium",
+    "Strategia LinkedIn Document Ads con lead magnet premium (Ebook)",
     "Segmentazione avanzata per ruolo, settore e dimensione aziendale",
     "A/B test su 6 copy e 3 creatività differenti",
     "Ottimizzazione continua di targeting, messaggi e funnel di conversione",
   ],
+  budget: "8.000 €",
   metrics: [
     { value: "45.000 €", label: "Pipeline commerciale generata" },
     { value: "10.000 €", label: "Closed-won nei primi 6 mesi" },
@@ -229,7 +230,7 @@ function SoftwareHouseCard() {
       <div className="p-6 md:p-7 flex flex-col gap-5 flex-1">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 flex-1">
             <TypeTag type={c.type} sector={c.sector} />
             <h3 className="text-xl font-black text-foreground leading-snug">
               {c.client}
@@ -237,6 +238,20 @@ function SoftwareHouseCard() {
             <p className="text-muted-foreground text-sm leading-relaxed">
               {c.subtitle}
             </p>
+            {/* Budget badge */}
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="text-xs text-muted-foreground">Budget investito:</span>
+              <span
+                className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full border"
+                style={{
+                  background: "linear-gradient(90deg,rgba(157,0,255,0.10),rgba(255,0,122,0.10))",
+                  borderColor: "rgba(157,0,255,0.30)",
+                  color: "#9D00FF",
+                }}
+              >
+                💰 {c.budget}
+              </span>
+            </div>
           </div>
           <div
             className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl select-none"
