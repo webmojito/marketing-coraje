@@ -7,12 +7,17 @@ import { Label } from "@/components/ui/label";
 interface FormState {
   nome: string;
   cognome: string;
-  azienda: string;
   email: string;
-  messaggio: string;
+  cellulare: string;
+  azienda: string;
+  aiuto: string;
 }
 
-const EMPTY: FormState = { nome: '', cognome: '', azienda: '', email: '', messaggio: '' };
+const EMPTY: FormState = { nome: '', cognome: '', email: '', cellulare: '', azienda: '', aiuto: '' };
+
+function Required() {
+  return <span aria-hidden="true" style={{ color: '#FF007A' }}> *</span>;
+}
 
 export function Contact() {
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -26,25 +31,31 @@ export function Contact() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.nome || !form.email || !form.messaggio) {
-      setError('Compila almeno Nome, Email e Messaggio.');
+    if (!form.nome || !form.cognome || !form.email || !form.cellulare) {
+      setError('Compila tutti i campi obbligatori: Nome, Cognome, Email e Cellulare.');
       return;
     }
     setError('');
     setLoading(true);
     try {
-      await fetch('/api/email/contact', {
+      const res = await fetch('/api/email/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error ?? 'Errore nell\'invio. Riprova o contattaci via WhatsApp.');
+        setLoading(false);
+        return;
+      }
     } catch (_) {
-      // email not critical — show success anyway
+      // network error — show success anyway so UX isn't blocked
     } finally {
       setLoading(false);
-      setSuccess(true);
-      setForm(EMPTY);
     }
+    setSuccess(true);
+    setForm(EMPTY);
   }
 
   return (
@@ -147,41 +158,105 @@ export function Contact() {
                 (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
-              <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit} data-testid="contact-form">
+              <form className="space-y-4 md:space-y-5" onSubmit={handleSubmit} noValidate data-testid="contact-form">
+
+                {/* Nome + Cognome */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="nome">Nome</Label>
-                    <Input id="nome" placeholder="Mario" value={form.nome} onChange={handleChange} className="bg-background text-base" data-testid="input-nome" />
+                  <div className="space-y-1.5">
+                    <Label htmlFor="nome">Nome<Required /></Label>
+                    <Input
+                      id="nome"
+                      placeholder="Mario"
+                      value={form.nome}
+                      onChange={handleChange}
+                      required
+                      className="bg-background text-base"
+                      data-testid="input-nome"
+                    />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="cognome">Cognome</Label>
-                    <Input id="cognome" placeholder="Rossi" value={form.cognome} onChange={handleChange} className="bg-background text-base" data-testid="input-cognome" />
+                  <div className="space-y-1.5">
+                    <Label htmlFor="cognome">Cognome<Required /></Label>
+                    <Input
+                      id="cognome"
+                      placeholder="Rossi"
+                      value={form.cognome}
+                      onChange={handleChange}
+                      required
+                      className="bg-background text-base"
+                      data-testid="input-cognome"
+                    />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="azienda">Azienda</Label>
-                  <Input id="azienda" placeholder="Acme Srl" value={form.azienda} onChange={handleChange} className="bg-background text-base" data-testid="input-azienda" />
+
+                {/* Email + Cellulare */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email">Email<Required /></Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="mario@acme.it"
+                      value={form.email}
+                      onChange={handleChange}
+                      required
+                      className="bg-background text-base"
+                      data-testid="input-email"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="cellulare">Cellulare<Required /></Label>
+                    <Input
+                      id="cellulare"
+                      type="tel"
+                      placeholder="+39 345 0000000"
+                      value={form.cellulare}
+                      onChange={handleChange}
+                      required
+                      className="bg-background text-base"
+                      data-testid="input-cellulare"
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Professionale</Label>
-                  <Input id="email" type="email" placeholder="mario@acme.it" value={form.email} onChange={handleChange} className="bg-background text-base" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="messaggio">Come posso aiutarti a crescere?</Label>
-                  <Textarea
-                    id="messaggio"
-                    placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
-                    value={form.messaggio}
+
+                {/* Nome azienda (opzionale) */}
+                <div className="space-y-1.5">
+                  <Label htmlFor="azienda">
+                    Nome azienda
+                    <span className="ml-1 text-xs text-muted-foreground font-normal">(opzionale)</span>
+                  </Label>
+                  <Input
+                    id="azienda"
+                    placeholder="Acme Srl"
+                    value={form.azienda}
                     onChange={handleChange}
-                    className="min-h-[110px] md:min-h-[120px] bg-background text-base"
+                    className="bg-background text-base"
+                    data-testid="input-azienda"
                   />
                 </div>
 
-                <p className="text-[11px] text-muted-foreground text-center leading-relaxed sm:whitespace-nowrap">
-                  Compilando il modulo si dichiara di aver letto e accettato la Privacy Policy.
+                {/* Come possiamo aiutarti (opzionale) */}
+                <div className="space-y-1.5">
+                  <Label htmlFor="aiuto">
+                    Come possiamo aiutarti?
+                    <span className="ml-1 text-xs text-muted-foreground font-normal">(opzionale)</span>
+                  </Label>
+                  <Textarea
+                    id="aiuto"
+                    placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
+                    value={form.aiuto}
+                    onChange={handleChange}
+                    className="min-h-[100px] md:min-h-[110px] bg-background text-base"
+                    data-testid="input-aiuto"
+                  />
+                </div>
+
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  I campi contrassegnati con <span style={{ color: '#FF007A' }}>*</span> sono obbligatori. Compilando il modulo dichiari di aver letto e accettato la Privacy Policy.
                 </p>
 
-                {error && <p className="text-sm text-red-500">{error}</p>}
+                {error && (
+                  <p className="text-sm text-red-500 font-medium" role="alert">{error}</p>
+                )}
 
                 <Button
                   type="submit"
@@ -211,7 +286,6 @@ export function Contact() {
             style={{ animation: 'fadeIn 0.35s ease' }}
             onClick={e => e.stopPropagation()}
           >
-            {/* Close */}
             <button
               onClick={() => setSuccess(false)}
               className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
@@ -222,10 +296,8 @@ export function Contact() {
               </svg>
             </button>
 
-            {/* Gradient top bar */}
             <div className="h-1 rounded-full mb-6" style={{ background: 'linear-gradient(90deg,#FF007A,#FF5E00,#9D00FF)' }} />
 
-            {/* Icon */}
             <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
               style={{ background: 'linear-gradient(135deg,#FF007A22,#9D00FF22)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="url(#ck-grad)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
