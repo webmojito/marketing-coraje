@@ -42,22 +42,32 @@ const marrakech = {
   ],
 };
 
+/* ─── Software House real B2B case study ────────────────────────── */
+const softwareHouse = {
+  type: "b2b" as const,
+  sector: "Software ERP · Multinazionale",
+  client: "Software House Multinazionale",
+  subtitle: "Lead Generation B2B tramite LinkedIn Ads per generare pipeline qualificata e opportunità commerciali concrete",
+  gradient: "from-[#9D00FF] to-[#FF007A]",
+  barColor: "from-[#9D00FF] to-[#FF007A]",
+  objective:
+    "Generare lead altamente qualificati per il team sales attraverso campagne LinkedIn Ads rivolte a decision maker e PMI interessate a soluzioni software ERP.",
+  interventions: [
+    "Strategia LinkedIn Document Ads con lead magnet premium",
+    "Segmentazione avanzata per ruolo, settore e dimensione aziendale",
+    "A/B test su 6 copy e 3 creatività differenti",
+    "Ottimizzazione continua di targeting, messaggi e funnel di conversione",
+  ],
+  metrics: [
+    { value: "45.000 €", label: "Pipeline commerciale generata" },
+    { value: "10.000 €", label: "Closed-won nei primi 6 mesi" },
+    { value: "90 €", label: "CPL medio" },
+    { value: "80%", label: "Conversione MQL → SQL" },
+  ],
+};
+
 /* ─── Placeholder cards ─────────────────────────────────────────── */
 const placeholders = [
-  {
-    id: 2,
-    type: "b2b" as const,
-    sector: "Settore · Industria",
-    client: "Prossimo Case Study",
-    title: "Acquisizione lead qualificati con strategia multicanale B2B",
-    gradient: "from-[#9D00FF] to-[#FF007A]",
-    barColor: "from-[#9D00FF] to-[#FF007A]",
-    results: [
-      { value: "+XX%", label: "Lead qualificati" },
-      { value: "−XX%", label: "Costo per lead" },
-      { value: "X mesi", label: "Per i risultati" },
-    ],
-  },
   {
     id: 3,
     type: "b2b" as const,
@@ -203,6 +213,98 @@ function FeaturedCard() {
   );
 }
 
+/* ─── Software House B2B card ───────────────────────────────────── */
+function SoftwareHouseCard() {
+  const c = softwareHouse;
+  return (
+    <div
+      className="relative bg-card border border-border rounded-3xl overflow-hidden flex flex-col"
+      data-testid="case-card-2"
+      style={{
+        boxShadow: "0 4px 32px rgba(157,0,255,0.10), 0 1px 6px rgba(0,0,0,0.06)",
+      }}
+    >
+      <div className={`h-1.5 w-full bg-gradient-to-r ${c.barColor}`} />
+
+      <div className="p-6 md:p-7 flex flex-col gap-5 flex-1">
+        {/* Header */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-2">
+            <TypeTag type={c.type} sector={c.sector} />
+            <h3 className="text-xl font-black text-foreground leading-snug">
+              {c.client}
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {c.subtitle}
+            </p>
+          </div>
+          <div
+            className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl select-none"
+            style={{ background: "linear-gradient(135deg,rgba(157,0,255,0.15),rgba(255,0,122,0.12))" }}
+            aria-hidden="true"
+          >
+            💼
+          </div>
+        </div>
+
+        {/* Obiettivo */}
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
+            Obiettivo
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed italic">
+            {c.objective}
+          </p>
+        </div>
+
+        {/* Intervento */}
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-2">
+            Intervento
+          </p>
+          <ul className="flex flex-col gap-1.5">
+            {c.interventions.map((item, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                <span
+                  className="mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-white"
+                  style={{ background: "linear-gradient(135deg,#9D00FF,#FF007A)" }}
+                >
+                  {i + 1}
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Metrics */}
+        <div className="mt-auto pt-4 border-t border-border">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
+            Risultati ottenuti
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            {c.metrics.map((m, i) => (
+              <div
+                key={i}
+                className="rounded-2xl p-3 border border-border bg-muted/30 text-center"
+              >
+                <p
+                  className={`text-xl font-black bg-gradient-to-r ${c.gradient} bg-clip-text text-transparent leading-tight`}
+                >
+                  {m.value}
+                </p>
+                <p className="text-muted-foreground text-[10px] leading-tight mt-0.5">
+                  {m.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Placeholder card ──────────────────────────────────────────── */
 function PlaceholderCard({ c }: { c: (typeof placeholders)[number] }) {
   return (
@@ -297,8 +399,9 @@ export function CaseStudies() {
           <FeaturedCard />
         </div>
 
-        {/* Placeholder cards */}
+        {/* Second row: real B2B + placeholder */}
         <div className="grid md:grid-cols-2 gap-6">
+          <SoftwareHouseCard />
           {placeholders.map((c) => (
             <PlaceholderCard key={c.id} c={c} />
           ))}
