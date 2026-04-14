@@ -232,21 +232,6 @@
   animation: blob-move 10s ease-in-out infinite;
 }
 
-/* ── Scroll-reveal ── */
-.sr {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
-}
-.sr.sr-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.sr-delay-1 { transition-delay: 0.10s; }
-.sr-delay-2 { transition-delay: 0.20s; }
-.sr-delay-3 { transition-delay: 0.30s; }
-.sr-delay-4 { transition-delay: 0.45s; }
-.sr-delay-5 { transition-delay: 0.60s; }
 
 /* ── Card tilt on hover ── */
 .card-tilt {

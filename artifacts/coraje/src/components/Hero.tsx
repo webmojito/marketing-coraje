@@ -343,6 +343,26 @@ export function Hero() {
           </Button>
         </div>
       </div>
+
+      {/* Scroll-down indicator — mobile only */}
+      {isMobile && (
+        <button
+          onClick={() => document.getElementById('chi-e-coraje')?.scrollIntoView({ behavior: 'smooth' })}
+          aria-label="Scorri verso il basso"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-60"
+          style={{ animation: 'fadeIn 0.8s ease 2s both' }}
+        >
+          <span className="text-[10px] font-semibold tracking-widest uppercase text-white/70">Scopri</span>
+          <svg
+            viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"
+            strokeLinecap="round" strokeLinejoin="round"
+            className="w-5 h-5"
+            style={{ animation: 'float 2s ease-in-out infinite' }}
+          >
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </button>
+      )}
     </section>
   );
 }

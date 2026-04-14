@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { X, Menu, ChevronDown, Building2, Store, ArrowRight, BookOpen, Star, HelpCircle, Zap } from "lucide-react";
+import { X, Menu, ChevronDown, Building2, Store, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
 import type { ServiceMode } from '../App';
 
@@ -14,6 +14,7 @@ const MOBILE_NAV = [
   { id: 'case-study', label: 'Case Study',       icon: BookOpen,  color: '#FF5E00', bg: 'rgba(255,94,0,0.08)' },
   { id: 'cases',      label: 'Referenze',        icon: Star,      color: '#0A66C2', bg: 'rgba(10,102,194,0.08)' },
   { id: 'faq',        label: 'FAQ',              icon: HelpCircle,color: '#9D00FF', bg: 'rgba(157,0,255,0.08)' },
+  { id: 'contact',    label: 'Contatti',         icon: Mail,      color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
 ];
 
 interface NavbarProps {
@@ -36,6 +37,14 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       document.body.classList.remove('mobile-menu-open');
     }
     return () => document.body.classList.remove('mobile-menu-open');
+  }, [mobileOpen]);
+
+  /* Auto-close mobile menu on scroll */
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleScroll = () => { if (window.scrollY > 60) setMobileOpen(false); };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [mobileOpen]);
 
   useEffect(() => {
