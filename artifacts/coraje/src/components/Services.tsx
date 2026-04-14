@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import { CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import type { ComponentType, SVGProps, CSSProperties } from "react";
 
 type LucideIcon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 
@@ -187,6 +188,95 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
   const c = COLORS[serviceMode];
   const services = serviceMode === 'b2b' ? b2bServices : b2cServices;
 
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [cIdx, setCIdx] = useState(0);
+
+  useEffect(() => {
+    setCIdx(0);
+    if (carouselRef.current) carouselRef.current.scrollLeft = 0;
+  }, [serviceMode]);
+
+  const carouselGo = (idx: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(services.length - 1, idx));
+    const cardW = el.scrollWidth / services.length;
+    el.scrollTo({ left: clamped * cardW, behavior: 'smooth' });
+    setCIdx(clamped);
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const cardW = el.scrollWidth / services.length;
+    setCIdx(Math.round(el.scrollLeft / cardW));
+  };
+
+  const renderCard = (service: (typeof services)[0]) => {
+    const ICONS = serviceMode === 'b2b' ? B2B_ICONS : B2C_ICONS;
+    const ServiceIcon = ICONS[service.id];
+    return (
+      <Card
+        className="border-border bg-card transition-all duration-300 overflow-hidden flex flex-col h-full"
+        data-testid={`service-card-${service.id}`}
+        onMouseEnter={e => {
+          (e.currentTarget as HTMLElement).style.borderColor = c.border;
+          (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 40px ${c.shadow}`;
+          (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
+        }}
+        onMouseLeave={e => {
+          (e.currentTarget as HTMLElement).style.borderColor = '';
+          (e.currentTarget as HTMLElement).style.boxShadow = '';
+          (e.currentTarget as HTMLElement).style.transform = '';
+        }}
+      >
+        <div style={{ height: '3px', background: `linear-gradient(90deg, ${c.hex}, transparent 80%)` }} />
+        <CardHeader className="pb-3">
+          {ServiceIcon && (
+            <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 shrink-0" style={{ background: c.light }}>
+              <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
+            </div>
+          )}
+          <CardTitle className="text-xl font-bold leading-snug">{service.title}</CardTitle>
+          <CardDescription className="font-semibold mt-1.5" style={{ color: c.text }}>
+            {service.tagline}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col flex-1 pt-0">
+          <p className="text-sm text-muted-foreground mb-5 line-clamp-3">{service.description}</p>
+          <ul className="space-y-2.5 flex-1">
+            {service.items.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: c.hex }} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 pt-4 border-t border-border">
+            <a
+              href="#contact"
+              className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
+              style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.background = c.hex;
+                (e.currentTarget as HTMLElement).style.color = '#fff';
+                (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.background = c.light;
+                (e.currentTarget as HTMLElement).style.color = c.text;
+                (e.currentTarget as HTMLElement).style.boxShadow = '';
+              }}
+            >
+              <span>Parliamone</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
   return (
     <section id="services" aria-label="Servizi di Digital Marketing offerti da CORAJE" className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -353,86 +443,56 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           </div>
         )}
 
-        {/* Service cards */}
-        <div className="sr-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => {
-            const ICONS = serviceMode === 'b2b' ? B2B_ICONS : B2C_ICONS;
-            const ServiceIcon = ICONS[service.id];
-            return (
-              <Card
-                key={service.id}
-                className="border-border bg-card transition-all duration-300 overflow-hidden flex flex-col"
-                data-testid={`service-card-${service.id}`}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = c.border;
-                  (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 40px ${c.shadow}`;
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = '';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '';
-                  (e.currentTarget as HTMLElement).style.transform = '';
-                }}
-              >
-                {/* Coloured accent bar */}
-                <div style={{ height: '3px', background: `linear-gradient(90deg, ${c.hex}, transparent 80%)` }} />
+        {/* Mobile carousel */}
+        <div className="md:hidden mb-2">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4"
+            style={{ scrollbarWidth: 'none' } as CSSProperties}
+          >
+            {services.map((service) => (
+              <div key={service.id} className="snap-start shrink-0" style={{ width: 'calc(100vw - 2.5rem)' }}>
+                {renderCard(service)}
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between mt-4 px-1">
+            <button
+              onClick={() => carouselGo(cIdx - 1)}
+              disabled={cIdx === 0}
+              className="w-9 h-9 rounded-full border border-border bg-card flex items-center justify-center transition-all disabled:opacity-30"
+              aria-label="Servizio precedente"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <div className="flex gap-1.5 items-center">
+              {services.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => carouselGo(i)}
+                  aria-label={`Servizio ${i + 1}`}
+                  className="h-1.5 rounded-full transition-all duration-300"
+                  style={{ width: i === cIdx ? '1.75rem' : '0.375rem', background: i === cIdx ? c.hex : 'rgba(0,0,0,0.15)' }}
+                />
+              ))}
+            </div>
+            <button
+              onClick={() => carouselGo(cIdx + 1)}
+              disabled={cIdx === services.length - 1}
+              className="w-9 h-9 rounded-full border border-border bg-card flex items-center justify-center transition-all disabled:opacity-30"
+              aria-label="Servizio successivo"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
 
-                <CardHeader className="pb-3">
-                  {/* Icon badge */}
-                  {ServiceIcon && (
-                    <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 shrink-0"
-                      style={{ background: c.light }}
-                    >
-                      <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
-                    </div>
-                  )}
-                  <CardTitle className="text-xl font-bold leading-snug">{service.title}</CardTitle>
-                  <CardDescription className="font-semibold mt-1.5" style={{ color: c.text }}>
-                    {service.tagline}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="flex flex-col flex-1 pt-0">
-                  <p className="text-sm text-muted-foreground mb-5 line-clamp-3">{service.description}</p>
-                  <ul className="space-y-2.5 flex-1">
-                    {service.items.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
-                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: c.hex }} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Bottom CTA */}
-                  <div className="mt-5 pt-4 border-t border-border">
-                    <a
-                      href="#contact"
-                      className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 hover:brightness-110 hover:scale-[1.02]"
-                      style={{
-                        background: c.light,
-                        color: c.text,
-                        border: `1px solid ${c.border}`,
-                      }}
-                      onMouseEnter={e => {
-                        (e.currentTarget as HTMLElement).style.background = c.hex;
-                        (e.currentTarget as HTMLElement).style.color = '#fff';
-                        (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
-                      }}
-                      onMouseLeave={e => {
-                        (e.currentTarget as HTMLElement).style.background = c.light;
-                        (e.currentTarget as HTMLElement).style.color = c.text;
-                        (e.currentTarget as HTMLElement).style.boxShadow = '';
-                      }}
-                    >
-                      <span>Parliamone</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
-                    </a>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+        {/* Desktop grid */}
+        <div className="sr-grid hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service) => (
+            <div key={service.id}>{renderCard(service)}</div>
+          ))}
         </div>
 
         {/* B2B sector strip */}

@@ -2,12 +2,19 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 type FaqType = "b2b" | "b2c" | "all";
+type FaqFilter = "tutti" | "b2b" | "b2c";
 
 const TYPE_STYLE: Record<FaqType, { label: string; bg: string; text: string; border: string }> = {
   b2b: { label: "B2B", bg: "bg-violet-50 dark:bg-violet-950/40", text: "text-violet-700 dark:text-violet-400", border: "border-violet-300 dark:border-violet-700" },
   b2c: { label: "B2C", bg: "bg-amber-50 dark:bg-amber-950/40", text: "text-amber-700 dark:text-amber-400", border: "border-amber-300 dark:border-amber-700" },
   all: { label: "B2B · B2C", bg: "bg-gray-100 dark:bg-gray-800/60", text: "text-gray-600 dark:text-gray-400", border: "border-gray-300 dark:border-gray-600" },
 };
+
+const FILTER_TABS: { key: FaqFilter; label: string }[] = [
+  { key: "tutti", label: "Tutti" },
+  { key: "b2b",   label: "B2B – Aziende" },
+  { key: "b2c",   label: "B2C – Attività locali" },
+];
 
 const FAQS: { q: string; a: string; type: FaqType }[] = [
   {
@@ -22,7 +29,7 @@ const FAQS: { q: string; a: string; type: FaqType }[] = [
   },
   {
     type: "b2c",
-    q: "È davvero gratuita la preview?",
+    q: "È davvero gratuita la preview del sito web per attività locali?",
     a: "Sì, assolutamente. Realizziamo la bozza personalizzata senza alcun costo anticipato e senza alcun impegno da parte tua. Vogliamo che tu sia convinto del valore prima di spendere.",
   },
   {
@@ -126,6 +133,13 @@ function FaqItem({ q, a, type, index }: { q: string; a: string; type: FaqType; i
 }
 
 export function FAQ() {
+  const [filter, setFilter] = useState<FaqFilter>("tutti");
+
+  const visible = FAQS.filter(({ type }) => {
+    if (filter === "tutti") return true;
+    return type === filter || type === "all";
+  });
+
   return (
     <section
       id="faq"
@@ -138,35 +152,56 @@ export function FAQ() {
           FAQ
         </p>
         <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-3 leading-tight">
-          Domande frequenti su<br className="hidden md:block" /> Digital Marketing, Lead Generation e Siti Web
+          Domande Frequenti
         </h2>
-        <p className="text-center text-muted-foreground text-sm md:text-base mb-6 max-w-xl mx-auto">
-          Risposte chiare per aziende B2B che vogliono crescere e attività locali che vogliono farsi trovare online.
+        <p className="text-center text-muted-foreground text-sm md:text-base mb-8 max-w-xl mx-auto">
+          Risposte chiare per aziende che vogliono crescere e attività locali che vogliono farsi trovare online.
         </p>
 
-        {/* Legend */}
-        <div className="flex items-center justify-center gap-3 mb-10 md:mb-14 flex-wrap">
-          {(["b2b", "b2c", "all"] as FaqType[]).map((t) => {
-            const s = TYPE_STYLE[t];
+        {/* Filter tabs */}
+        <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
+          {FILTER_TABS.map(({ key, label }) => {
+            const isActive = filter === key;
             return (
-              <span key={t} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${s.bg} ${s.text} ${s.border}`}>
-                {t === "b2b" ? "B2B – Aziende" : t === "b2c" ? "B2C – Attività locali" : "B2B · B2C – Entrambi"}
-              </span>
+              <button
+                key={key}
+                onClick={() => setFilter(key)}
+                className="inline-flex items-center text-xs font-semibold px-4 py-2 rounded-full border transition-all duration-200"
+                style={isActive ? {
+                  background: '#FF007A',
+                  color: '#fff',
+                  borderColor: '#FF007A',
+                  boxShadow: '0 2px 12px rgba(255,0,122,0.28)',
+                } : {
+                  background: 'rgba(255,255,255,0.04)',
+                  color: 'rgba(255,255,255,0.55)',
+                  borderColor: 'rgba(255,255,255,0.12)',
+                }}
+              >
+                {label}
+              </button>
             );
           })}
         </div>
 
         <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
-          {FAQS.map(({ q, a, type }, i) => (
-            <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-              <meta itemProp="name" content={q} />
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <meta itemProp="text" content={a} />
+          {visible.map(({ q, a, type }, i) => {
+            const globalIdx = FAQS.findIndex(f => f.q === q);
+            return (
+              <div key={globalIdx} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
+                <meta itemProp="name" content={q} />
+                <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                  <meta itemProp="text" content={a} />
+                </div>
+                <FaqItem q={q} a={a} type={type} index={globalIdx} />
               </div>
-              <FaqItem q={q} a={a} type={type} index={i} />
-            </div>
-          ))}
+            );
+          })}
         </div>
+
+        {visible.length === 0 && (
+          <p className="text-center text-muted-foreground text-sm py-8">Nessuna domanda in questa categoria.</p>
+        )}
 
         <p className="text-center text-muted-foreground text-sm mt-10">
           Hai un'altra domanda?{' '}

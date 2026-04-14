@@ -1,5 +1,6 @@
-import { ArrowRight, CheckCircle2, Code2, ShieldCheck, Utensils } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import { useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Code2, ShieldCheck, Utensils } from "lucide-react";
+import type { ComponentType, SVGProps, CSSProperties } from "react";
 
 type LucideIcon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 
@@ -35,6 +36,7 @@ const softwareHouse = {
   barColor: "from-[#9D00FF] to-[#FF007A]",
   ctaBg: "linear-gradient(90deg,#9D00FF,#FF007A)",
   ctaShadow: "rgba(157,0,255,0.35)",
+  ctaLabel: "Vuoi generare opportunità commerciali concrete?",
   hoverShadow: "0 8px 40px rgba(157,0,255,0.18), 0 2px 8px rgba(0,0,0,0.08)",
   numberBg: "linear-gradient(135deg,#9D00FF,#FF007A)",
   tileBg: "linear-gradient(135deg,rgba(157,0,255,0.10),rgba(255,0,122,0.07))",
@@ -69,6 +71,7 @@ const cybersecurity = {
   barColor: "from-[#FF5E00] to-[#9D00FF]",
   ctaBg: "linear-gradient(90deg,#FF5E00,#9D00FF)",
   ctaShadow: "rgba(255,94,0,0.32)",
+  ctaLabel: "Hai la necessità di segmentare il tuo database?",
   hoverShadow: "0 8px 40px rgba(255,94,0,0.15), 0 2px 8px rgba(0,0,0,0.08)",
   numberBg: "linear-gradient(135deg,#FF5E00,#9D00FF)",
   tileBg: "linear-gradient(135deg,rgba(255,94,0,0.10),rgba(157,0,255,0.07))",
@@ -138,7 +141,7 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
   const Icon = c.Icon;
   return (
     <div
-      className="relative bg-card border border-border rounded-3xl overflow-hidden flex flex-col transition-all duration-300"
+      className="relative bg-card border border-border rounded-3xl overflow-hidden flex flex-col h-full transition-all duration-300"
       data-testid={testId}
       style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
       onMouseEnter={e => {
@@ -152,11 +155,9 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
         (e.currentTarget as HTMLElement).style.borderColor = "";
       }}
     >
-      {/* Gradient top bar */}
       <div className={`h-1.5 w-full bg-gradient-to-r ${c.barColor}`} />
 
       <div className="p-6 md:p-7 flex flex-col gap-5 flex-1">
-
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-2 flex-1">
@@ -179,9 +180,8 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
               </div>
             )}
           </div>
-          {/* Sector icon */}
           <div
-            className="shrink-0 w-13 h-13 rounded-2xl flex items-center justify-center p-3 transition-transform duration-300"
+            className="shrink-0 w-13 h-13 rounded-2xl flex items-center justify-center p-3"
             style={{ background: c.iconBg }}
             aria-hidden="true"
           >
@@ -231,7 +231,6 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
             ))}
           </div>
 
-          {/* Extra qualitative chips */}
           {c.extras.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-3">
               {c.extras.map((e, i) => (
@@ -247,14 +246,13 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
             </div>
           )}
 
-          {/* CTA */}
           <div className="mt-4">
             <a
               href="#contact"
               className="flex items-center justify-between w-full px-4 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
               style={{ background: c.ctaBg, boxShadow: `0 4px 18px ${c.ctaShadow}` }}
             >
-              <span>Vuoi un risultato simile?</span>
+              <span>{c.ctaLabel}</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
@@ -269,7 +267,7 @@ function MarrakechCard() {
   const c = marrakech;
   return (
     <div
-      className="relative bg-card border border-border rounded-3xl overflow-hidden transition-all duration-300"
+      className="relative bg-card border border-border rounded-3xl overflow-hidden h-full transition-all duration-300"
       data-testid="case-card-3"
       style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
       onMouseEnter={e => {
@@ -345,7 +343,6 @@ function MarrakechCard() {
               ))}
             </div>
 
-            {/* CTA */}
             <div className="mt-5">
               <a
                 href="#contact"
@@ -366,8 +363,50 @@ function MarrakechCard() {
   );
 }
 
+/* ─── Mobile carousel dots ──────────────────────────────────────── */
+function CarouselDots({ total, active, onGo, accentColor }: { total: number; active: number; onGo: (i: number) => void; accentColor: string }) {
+  return (
+    <div className="flex gap-1.5 items-center">
+      {Array.from({ length: total }).map((_, i) => (
+        <button
+          key={i}
+          onClick={() => onGo(i)}
+          aria-label={`Vai al caso ${i + 1}`}
+          className="h-1.5 rounded-full transition-all duration-300"
+          style={{ width: i === active ? '1.75rem' : '0.375rem', background: i === active ? accentColor : 'rgba(0,0,0,0.18)' }}
+        />
+      ))}
+    </div>
+  );
+}
+
 /* ─── Section ───────────────────────────────────────────────────── */
 export function CaseStudies() {
+  const cases = [
+    { id: "software", node: <B2BCard c={softwareHouse} testId="case-card-1" /> },
+    { id: "cyber",    node: <B2BCard c={cybersecurity}  testId="case-card-2" /> },
+    { id: "marrakech",node: <MarrakechCard /> },
+  ];
+  const total = cases.length;
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [cIdx, setCIdx] = useState(0);
+
+  const scrollTo = (idx: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    const cardW = el.scrollWidth / total;
+    el.scrollTo({ left: clamped * cardW, behavior: "smooth" });
+    setCIdx(clamped);
+  };
+
+  const handleScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const cardW = el.scrollWidth / total;
+    setCIdx(Math.round(el.scrollLeft / cardW));
+  };
+
   return (
     <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -394,24 +433,49 @@ export function CaseStudies() {
           </div>
         </div>
 
-        {/* ── B2B: 2-column grid ── */}
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <B2BCard c={softwareHouse} testId="case-card-1" />
-          <B2BCard c={cybersecurity} testId="case-card-2" />
+        {/* ── Mobile carousel ── */}
+        <div className="md:hidden mb-8">
+          <div
+            ref={carouselRef}
+            onScroll={handleScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" } as CSSProperties}
+          >
+            {cases.map(({ id, node }) => (
+              <div key={id} className="snap-start shrink-0" style={{ width: "calc(100vw - 2.5rem)" }}>
+                {node}
+              </div>
+            ))}
+          </div>
+          {/* Carousel controls */}
+          <div className="flex items-center justify-between mt-4 px-1">
+            <button
+              onClick={() => scrollTo(cIdx - 1)}
+              disabled={cIdx === 0}
+              className="w-9 h-9 rounded-full border border-border bg-card flex items-center justify-center transition-all disabled:opacity-30"
+              aria-label="Caso precedente"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <CarouselDots total={total} active={cIdx} onGo={scrollTo} accentColor="#9D00FF" />
+            <button
+              onClick={() => scrollTo(cIdx + 1)}
+              disabled={cIdx === total - 1}
+              className="w-9 h-9 rounded-full border border-border bg-card flex items-center justify-center transition-all disabled:opacity-30"
+              aria-label="Caso successivo"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        {/* ── B2C: featured full-width ── */}
-        <MarrakechCard />
-
-        {/* Bottom CTA */}
-        <div className="flex justify-center mt-10">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-gradient-brand text-white font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity shadow-md text-sm"
-          >
-            Vuoi diventare il prossimo case study?
-            <ArrowRight className="w-4 h-4" />
-          </a>
+        {/* ── Desktop: 2-col grid + full-width ── */}
+        <div className="hidden md:block">
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            <B2BCard c={softwareHouse} testId="case-card-1" />
+            <B2BCard c={cybersecurity} testId="case-card-2" />
+          </div>
+          <MarrakechCard />
         </div>
 
       </div>

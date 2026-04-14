@@ -90,6 +90,7 @@ export function References() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
+          {/* Card — single container, no split between clip zone and controls */}
           <div
             className="relative overflow-hidden rounded-3xl flex flex-col"
             style={{
@@ -99,105 +100,104 @@ export function References() {
             }}
             data-testid={`reference-card-${ref.id}`}
           >
-              {/* Top accent bar */}
-              <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
+            {/* Top accent bar */}
+            <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
 
-              {/* Ambient glow */}
-              <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-10"
-                style={{ background: 'radial-gradient(circle, #FF007A 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
-              <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
-                style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
+            {/* Ambient glow */}
+            <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-10"
+              style={{ background: 'radial-gradient(circle, #FF007A 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
+            <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none opacity-8"
+              style={{ background: 'radial-gradient(circle, #9D00FF 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
 
-              {/* Animated content — key changes on each slide so animation re-triggers without unmounting the card shell */}
-              <div
-                key={animKey}
-                className="relative p-6 md:p-12 flex flex-col gap-6"
-                style={{ animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.55s cubic-bezier(0.16,1,0.3,1) both` }}
-              >
-
-                {/* Quote mark + highlight */}
-                <div className="flex flex-col gap-3">
-                  <svg className="w-10 h-10 shrink-0 opacity-90" fill="url(#quoteGrad)" viewBox="0 0 24 24">
-                    <defs>
-                      <linearGradient id="quoteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FF007A" />
-                        <stop offset="100%" stopColor="#9D00FF" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                  </svg>
-                  <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
-                    {ref.highlight}
-                  </p>
-                </div>
-
-                {/* Full text */}
-                <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
-                  {ref.text}
+            {/* Animated content */}
+            <div
+              key={animKey}
+              className="relative p-6 md:p-12 flex flex-col gap-6"
+              style={{ animation: `${direction === 'next' ? 'slideInFromRight' : 'slideInFromLeft'} 0.55s cubic-bezier(0.16,1,0.3,1) both` }}
+            >
+              {/* Quote mark + highlight */}
+              <div className="flex flex-col gap-3">
+                <svg className="w-10 h-10 shrink-0 opacity-90" fill="url(#quoteGrad)" viewBox="0 0 24 24">
+                  <defs>
+                    <linearGradient id="quoteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FF007A" />
+                      <stop offset="100%" stopColor="#9D00FF" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
+                  {ref.highlight}
                 </p>
+              </div>
 
-                {/* Footer */}
-                <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                      style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
-                      <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-white text-sm">{ref.role}</p>
-                      <p className="text-gray-500 text-xs">{ref.sector}</p>
-                    </div>
+              {/* Full text */}
+              <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
+                {ref.text}
+              </p>
+
+              {/* Footer: role + LinkedIn */}
+              <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
+                    <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
                   </div>
-                  <a
-                    href={linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
-                    style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
-                    data-testid={`reference-linkedin-${ref.id}`}
-                  >
-                    <LinkedInIcon />
-                    Verificata su LinkedIn
-                  </a>
+                  <div>
+                    <p className="font-semibold text-white text-sm">{ref.role}</p>
+                    <p className="text-gray-500 text-xs">{ref.sector}</p>
+                  </div>
                 </div>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+                  style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
+                  data-testid={`reference-linkedin-${ref.id}`}
+                >
+                  <LinkedInIcon />
+                  Verificata su LinkedIn
+                </a>
               </div>
             </div>
 
-          {/* Controls — outside clip wrapper so they're never cut off */}
-          {references.length > 1 && (
-            <div className="flex items-center justify-between mt-6">
-              <button
-                onClick={prev}
-                className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
-                aria-label="Precedente"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
+            {/* Navigation controls — inside the card */}
+            {references.length > 1 && (
+              <div className="relative z-10 flex items-center justify-between px-6 md:px-12 pb-6 gap-4">
+                <button
+                  onClick={prev}
+                  className="w-9 h-9 rounded-full border border-white/15 bg-white/8 hover:bg-white/18 flex items-center justify-center transition-all"
+                  aria-label="Precedente"
+                >
+                  <ChevronLeft className="w-5 h-5 text-white" />
+                </button>
 
-              <div className="flex gap-2">
-                {references.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setAnimKey(k => k + 1); setPaused(true); }}
-                    className="h-2 rounded-full transition-all duration-300"
-                    style={{
-                      width: i === current ? '2rem' : '0.5rem',
-                      background: i === current ? 'linear-gradient(90deg, #FF007A, #9D00FF)' : 'rgba(255,255,255,0.15)',
-                    }}
-                    aria-label={`Vai alla referenza ${i + 1}`}
-                  />
-                ))}
+                <div className="flex gap-2 items-center">
+                  {references.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setAnimKey(k => k + 1); setPaused(true); }}
+                      className="h-2 rounded-full transition-all duration-300"
+                      style={{
+                        width: i === current ? '2rem' : '0.5rem',
+                        background: i === current ? 'linear-gradient(90deg, #FF007A, #9D00FF)' : 'rgba(255,255,255,0.18)',
+                      }}
+                      aria-label={`Vai alla referenza ${i + 1}`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  onClick={next}
+                  className="w-9 h-9 rounded-full border border-white/15 bg-white/8 hover:bg-white/18 flex items-center justify-center transition-all"
+                  aria-label="Successiva"
+                >
+                  <ChevronRight className="w-5 h-5 text-white" />
+                </button>
               </div>
-
-              <button
-                onClick={next}
-                className="w-10 h-10 rounded-full border border-border bg-card hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors"
-                aria-label="Successiva"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* LinkedIn CTA */}
