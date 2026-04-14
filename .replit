@@ -38,3 +38,9 @@ externalPort = 3000
 [[ports]]
 localPort = 23205
 externalPort = 3002
+
+[userenv]
+
+[userenv.shared]
+SMTP_HOST = "authsmtp.securemail.pro"
+SMTP_PORT = "465"
