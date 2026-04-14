@@ -1,38 +1,77 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-const FAQS = [
+type FaqType = "b2b" | "b2c" | "all";
+
+const TYPE_STYLE: Record<FaqType, { label: string; bg: string; text: string; border: string }> = {
+  b2b: { label: "B2B", bg: "bg-violet-50 dark:bg-violet-950/40", text: "text-violet-700 dark:text-violet-400", border: "border-violet-300 dark:border-violet-700" },
+  b2c: { label: "B2C", bg: "bg-amber-50 dark:bg-amber-950/40", text: "text-amber-700 dark:text-amber-400", border: "border-amber-300 dark:border-amber-700" },
+  all: { label: "B2B · B2C", bg: "bg-gray-100 dark:bg-gray-800/60", text: "text-gray-600 dark:text-gray-400", border: "border-gray-300 dark:border-gray-600" },
+};
+
+const FAQS: { q: string; a: string; type: FaqType }[] = [
   {
+    type: "b2b",
     q: "Quando un'azienda ha bisogno di una strategia di lead generation?",
     a: "Quando il marketing genera attività ma non opportunità concrete. Se investi in campagne, contenuti o advertising senza riuscire a trasformare l'interesse in lead qualificati, probabilmente non ti manca effort: ti manca un sistema strutturato di lead generation.",
   },
   {
+    type: "b2b",
     q: "Cosa fa una consulente di digital marketing B2B?",
     a: "Una consulente di digital marketing B2B aiuta le aziende a progettare e ottimizzare strategie digitali orientate alla crescita, integrando attività come lead generation, advertising, funnel, CRM, marketing automation e supporto al processo commerciale.",
   },
   {
+    type: "b2c",
+    q: "È davvero gratuita la preview?",
+    a: "Sì, assolutamente. Realizziamo la bozza personalizzata senza alcun costo anticipato e senza alcun impegno da parte tua. Vogliamo che tu sia convinto del valore prima di spendere.",
+  },
+  {
+    type: "b2c",
+    q: "Dopo quanto tempo ricevo la preview?",
+    a: "Solitamente entro 24–48 ore lavorative dal primo contatto. Siamo molto veloci perché sappiamo che il tempo è denaro per la tua attività.",
+  },
+  {
+    type: "b2c",
+    q: "Cosa succede se la preview non mi piace?",
+    a: "Niente. Ci dici cosa non va e possiamo provare a modificarla, oppure semplicemente decidiamo di non procedere. Non ci sarà alcun costo per te.",
+  },
+  {
+    type: "all",
     q: "Come capire se il mio marketing sta performando davvero?",
     a: "Il marketing performa quando contribuisce concretamente alla crescita del business, non solo quando genera traffico o engagement. Se non sai da dove arrivano i lead, quanto ti costano o perché convertono (o non convertono), hai un problema di misurazione o di strategia.",
   },
   {
+    type: "b2b",
     q: "Quanto tempo serve per vedere risultati da una strategia di lead generation?",
     a: "Dipende dal punto di partenza, dal mercato e dalla complessità del processo commerciale. In genere, una strategia ben costruita inizia a produrre insight e primi segnali concreti nei primi 30–90 giorni, ma la vera crescita arriva con ottimizzazione e continuità.",
   },
   {
+    type: "all",
     q: "Qual è la differenza tra fare advertising e avere una strategia di digital marketing?",
     a: "L'advertising è uno strumento. La strategia è il sistema che decide come, dove e perché usarlo. Fare campagne senza strategia significa investire budget senza una direzione chiara. Una strategia di digital marketing coordina canali, messaggi, funnel e obiettivi per generare risultati sostenibili.",
   },
   {
+    type: "all",
     q: "Lavori solo con aziende B2B?",
-    a: "CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. È qui che strategia, lead generation e marketing strutturato fanno davvero la differenza. Tuttavia aiuto anche le piccole attività locali ad avere una presenza digitale per farsi trovare da nuovi clienti.",
+    a: "CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. È qui che strategia, lead generation e marketing strutturato fanno davvero la differenza. Aiuto però anche le piccole attività locali ad avere una presenza digitale professionale — con preview gratuita e senza impegno — per farsi trovare da nuovi clienti.",
   },
   {
-    q: "Come capire se CORAJE è il partner giusto per la mia azienda?",
-    a: "Con una chiamata strategica. Analizziamo insieme il tuo attuale processo di acquisizione, gli obiettivi di crescita e le criticità del tuo marketing. Se c'è fit, costruiamo insieme un percorso. Se non c'è, te lo diremo con trasparenza.",
+    type: "all",
+    q: "Come capire se CORAJE è il partner giusto per la mia azienda o attività?",
+    a: "Con una chiamata strategica. Analizziamo insieme il tuo attuale processo di acquisizione clienti, gli obiettivi di crescita e le criticità del tuo marketing. Se c'è fit, costruiamo insieme un percorso. Se non c'è, te lo diremo con trasparenza.",
   },
 ];
 
-function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
+function TypeBadge({ type }: { type: FaqType }) {
+  const s = TYPE_STYLE[type];
+  return (
+    <span className={`inline-flex items-center shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${s.bg} ${s.text} ${s.border}`}>
+      {s.label}
+    </span>
+  );
+}
+
+function FaqItem({ q, a, type, index }: { q: string; a: string; type: FaqType; index: number }) {
   const [open, setOpen] = useState(false);
   const id = `faq-${index}`;
 
@@ -51,11 +90,14 @@ function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
         onClick={() => setOpen(o => !o)}
         className="w-full flex items-start justify-between gap-4 px-5 py-5 text-left group"
       >
-        <h3 className="text-sm md:text-base font-semibold text-foreground leading-snug group-hover:text-white transition-colors">
-          {q}
-        </h3>
+        <div className="flex items-start gap-2.5 flex-1 min-w-0">
+          <TypeBadge type={type} />
+          <h3 className="text-sm md:text-base font-semibold text-foreground leading-snug group-hover:text-white transition-colors">
+            {q}
+          </h3>
+        </div>
         <span
-          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300"
+          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 mt-0.5"
           style={{
             background: open ? '#FF007A' : 'rgba(255,255,255,0.08)',
             transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -87,29 +129,41 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      aria-label="Domande frequenti sul Digital Marketing B2B e la Lead Generation"
+      aria-label="Domande frequenti sul Digital Marketing B2B, B2C e la Lead Generation"
       className="py-14 md:py-24 bg-background"
     >
       <div className="container mx-auto px-4 max-w-3xl">
 
-        <p className="text-xs font-bold uppercase tracking-widest text-center mb-4" style={{ color: '#9D00FF' }}>
+        <p className="text-xs font-bold uppercase tracking-widest text-center mb-4" style={{ color: '#C2006A' }}>
           FAQ
         </p>
         <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-3 leading-tight">
-          Domande frequenti sul Digital Marketing B2B e la Lead Generation
+          Domande frequenti su<br className="hidden md:block" /> Digital Marketing, Lead Generation e Siti Web
         </h2>
-        <p className="text-center text-muted-foreground text-sm md:text-base mb-10 md:mb-14 max-w-xl mx-auto">
-          Risposte chiare alle domande più comuni di chi sta valutando di strutturare il proprio marketing.
+        <p className="text-center text-muted-foreground text-sm md:text-base mb-6 max-w-xl mx-auto">
+          Risposte chiare per aziende B2B che vogliono crescere e attività locali che vogliono farsi trovare online.
         </p>
 
+        {/* Legend */}
+        <div className="flex items-center justify-center gap-3 mb-10 md:mb-14 flex-wrap">
+          {(["b2b", "b2c", "all"] as FaqType[]).map((t) => {
+            const s = TYPE_STYLE[t];
+            return (
+              <span key={t} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${s.bg} ${s.text} ${s.border}`}>
+                {t === "b2b" ? "B2B – Aziende" : t === "b2c" ? "B2C – Attività locali" : "B2B · B2C – Entrambi"}
+              </span>
+            );
+          })}
+        </div>
+
         <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
-          {FAQS.map(({ q, a }, i) => (
+          {FAQS.map(({ q, a, type }, i) => (
             <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
               <meta itemProp="name" content={q} />
               <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                 <meta itemProp="text" content={a} />
               </div>
-              <FaqItem q={q} a={a} index={i} />
+              <FaqItem q={q} a={a} type={type} index={i} />
             </div>
           ))}
         </div>
