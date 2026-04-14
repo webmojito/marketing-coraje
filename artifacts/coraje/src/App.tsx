@@ -122,7 +122,7 @@ function App() {
             <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: '#9D00FF' }}
+                style={{ color: '#E8A0FF' }}
               >
                 Chi è CORAJE
               </p>

@@ -331,7 +331,7 @@ export function CaseStudies() {
 
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-[#9D00FF] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
+          <p className="text-[#C2006A] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
             Case Study
           </h2>
