@@ -29,13 +29,16 @@ const softwareHouse = {
   client: "Software House Multinazionale",
   subtitle: "Lead Generation B2B tramite LinkedIn Ads per generare pipeline qualificata e opportunità commerciali concrete",
   Icon: Code2 as LucideIcon,
-  iconBg: "linear-gradient(135deg,rgba(157,0,255,0.15),rgba(255,0,122,0.12))",
+  iconBg: "linear-gradient(135deg,rgba(157,0,255,0.18),rgba(255,0,122,0.14))",
   iconColor: "#9D00FF",
   gradient: "from-[#9D00FF] to-[#FF007A]",
   barColor: "from-[#9D00FF] to-[#FF007A]",
   ctaBg: "linear-gradient(90deg,#9D00FF,#FF007A)",
-  ctaShadow: "rgba(157,0,255,0.30)",
+  ctaShadow: "rgba(157,0,255,0.35)",
+  hoverShadow: "0 8px 40px rgba(157,0,255,0.18), 0 2px 8px rgba(0,0,0,0.08)",
   numberBg: "linear-gradient(135deg,#9D00FF,#FF007A)",
+  tileBg: "linear-gradient(135deg,rgba(157,0,255,0.10),rgba(255,0,122,0.07))",
+  tileBorder: "rgba(157,0,255,0.22)",
   objective:
     "Generare lead altamente qualificati per il team sales attraverso campagne LinkedIn Ads rivolte a decision maker e PMI interessate a soluzioni software ERP.",
   interventions: [
@@ -60,13 +63,16 @@ const cybersecurity = {
   client: "Azienda Cybersecurity",
   subtitle: "Marketing Automation e Lead Nurturing per trasformare il database in pipeline commerciale qualificata",
   Icon: ShieldCheck as LucideIcon,
-  iconBg: "linear-gradient(135deg,rgba(255,94,0,0.15),rgba(157,0,255,0.12))",
+  iconBg: "linear-gradient(135deg,rgba(255,94,0,0.18),rgba(157,0,255,0.14))",
   iconColor: "#FF5E00",
   gradient: "from-[#FF5E00] to-[#9D00FF]",
   barColor: "from-[#FF5E00] to-[#9D00FF]",
   ctaBg: "linear-gradient(90deg,#FF5E00,#9D00FF)",
-  ctaShadow: "rgba(255,94,0,0.28)",
+  ctaShadow: "rgba(255,94,0,0.32)",
+  hoverShadow: "0 8px 40px rgba(255,94,0,0.15), 0 2px 8px rgba(0,0,0,0.08)",
   numberBg: "linear-gradient(135deg,#FF5E00,#9D00FF)",
+  tileBg: "linear-gradient(135deg,rgba(255,94,0,0.10),rgba(157,0,255,0.07))",
+  tileBorder: "rgba(255,94,0,0.22)",
   objective:
     "Strutturare un sistema di marketing automation avanzato per segmentare il database esistente, attivare percorsi di lead nurturing personalizzati e supportare il team sales con lead progressivamente qualificati.",
   interventions: [
@@ -127,15 +133,26 @@ function TypeTag({ type, sector }: { type: "b2c" | "b2b"; sector: string }) {
   );
 }
 
-/* ─── Reusable B2B card ──────────────────────────────────────────── */
+/* ─── B2B card ───────────────────────────────────────────────────── */
 function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity; testId: string }) {
   const Icon = c.Icon;
   return (
     <div
-      className="relative bg-card border border-border rounded-3xl overflow-hidden flex flex-col"
+      className="relative bg-card border border-border rounded-3xl overflow-hidden flex flex-col transition-all duration-300"
       data-testid={testId}
-      style={{ boxShadow: "0 4px 32px rgba(157,0,255,0.08), 0 1px 6px rgba(0,0,0,0.06)" }}
+      style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = c.hoverShadow;
+        (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
+        (e.currentTarget as HTMLElement).style.borderColor = c.tileBorder;
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.06)";
+        (e.currentTarget as HTMLElement).style.transform = "";
+        (e.currentTarget as HTMLElement).style.borderColor = "";
+      }}
     >
+      {/* Gradient top bar */}
       <div className={`h-1.5 w-full bg-gradient-to-r ${c.barColor}`} />
 
       <div className="p-6 md:p-7 flex flex-col gap-5 flex-1">
@@ -164,11 +181,11 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
           </div>
           {/* Sector icon */}
           <div
-            className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+            className="shrink-0 w-13 h-13 rounded-2xl flex items-center justify-center p-3 transition-transform duration-300"
             style={{ background: c.iconBg }}
             aria-hidden="true"
           >
-            <Icon className="w-5 h-5" style={{ color: c.iconColor }} />
+            <Icon className="w-6 h-6" style={{ color: c.iconColor }} />
           </div>
         </div>
 
@@ -201,7 +218,11 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
           <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Risultati ottenuti</p>
           <div className="grid grid-cols-2 gap-2">
             {c.metrics.map((m, i) => (
-              <div key={i} className="rounded-2xl p-3 border border-border bg-muted/30 text-center">
+              <div
+                key={i}
+                className="rounded-2xl p-3 border text-center"
+                style={{ background: c.tileBg, borderColor: c.tileBorder }}
+              >
                 <p className={`text-xl font-black bg-gradient-to-r ${c.gradient} bg-clip-text text-transparent leading-tight`}>
                   {m.value}
                 </p>
@@ -214,7 +235,11 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
           {c.extras.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-3">
               {c.extras.map((e, i) => (
-                <span key={i} className="inline-flex items-center gap-1 text-[11px] text-muted-foreground bg-muted/50 border border-border rounded-full px-2.5 py-0.5">
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-1 text-[11px] text-muted-foreground border rounded-full px-2.5 py-0.5"
+                  style={{ background: c.tileBg, borderColor: c.tileBorder }}
+                >
                   <CheckCircle2 className="w-3 h-3 shrink-0" style={{ color: c.iconColor }} />
                   {e}
                 </span>
@@ -223,15 +248,14 @@ function B2BCard({ c, testId }: { c: typeof softwareHouse | typeof cybersecurity
           )}
 
           {/* CTA */}
-          <div className="mt-4 flex items-center justify-between gap-3 flex-wrap">
-            <p className="text-xs text-muted-foreground">Vuoi un risultato simile?</p>
+          <div className="mt-4">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full text-white transition-all hover:brightness-110 hover:scale-105"
-              style={{ background: c.ctaBg, boxShadow: `0 0 14px ${c.ctaShadow}` }}
+              className="flex items-center justify-between w-full px-4 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
+              style={{ background: c.ctaBg, boxShadow: `0 4px 18px ${c.ctaShadow}` }}
             >
-              Parliamone
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Vuoi un risultato simile?</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
         </div>
@@ -245,9 +269,19 @@ function MarrakechCard() {
   const c = marrakech;
   return (
     <div
-      className="relative bg-card border border-border rounded-3xl overflow-hidden"
+      className="relative bg-card border border-border rounded-3xl overflow-hidden transition-all duration-300"
       data-testid="case-card-3"
-      style={{ boxShadow: "0 4px 32px rgba(245,158,11,0.10), 0 1px 6px rgba(0,0,0,0.06)" }}
+      style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 40px rgba(245,158,11,0.18), 0 2px 8px rgba(0,0,0,0.08)";
+        (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
+        (e.currentTarget as HTMLElement).style.borderColor = "rgba(245,158,11,0.35)";
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.06)";
+        (e.currentTarget as HTMLElement).style.transform = "";
+        (e.currentTarget as HTMLElement).style.borderColor = "";
+      }}
     >
       <div className={`h-1.5 w-full bg-gradient-to-r ${c.barColor}`} />
 
@@ -259,10 +293,9 @@ function MarrakechCard() {
             <h3 className="text-2xl md:text-3xl font-black text-foreground leading-tight">{c.client}</h3>
             <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-xl">{c.subtitle}</p>
           </div>
-          {/* Sector icon */}
           <div
             className="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center"
-            style={{ background: "linear-gradient(135deg,rgba(245,158,11,0.15),rgba(255,94,0,0.12))" }}
+            style={{ background: "linear-gradient(135deg,rgba(245,158,11,0.18),rgba(255,94,0,0.14))" }}
             aria-hidden="true"
           >
             <Utensils className="w-7 h-7 md:w-9 md:h-9" style={{ color: "#F59E0B" }} />
@@ -294,11 +327,18 @@ function MarrakechCard() {
             </div>
           </div>
 
-          <div>
+          <div className="flex flex-col">
             <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Risultati ottenuti</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
               {c.results.map((r, i) => (
-                <div key={i} className="flex items-start gap-2.5 bg-muted/40 rounded-2xl p-3.5 border border-border">
+                <div
+                  key={i}
+                  className="flex items-start gap-2.5 rounded-2xl p-3.5 border"
+                  style={{
+                    background: "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(255,94,0,0.05))",
+                    borderColor: "rgba(245,158,11,0.25)",
+                  }}
+                >
                   <CheckCircle2 className="shrink-0 mt-0.5 w-4 h-4" style={{ color: "#F59E0B" }} />
                   <p className="text-sm text-foreground font-medium leading-snug">{r}</p>
                 </div>
@@ -306,14 +346,17 @@ function MarrakechCard() {
             </div>
 
             {/* CTA */}
-            <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-4 flex-wrap">
-              <p className="text-xs text-muted-foreground">Vuoi un risultato simile per la tua attività?</p>
+            <div className="mt-5">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full text-white transition-all hover:brightness-110 hover:scale-105"
-                style={{ background: "linear-gradient(90deg,#F59E0B,#FF5E00)", boxShadow: "0 0 16px rgba(245,158,11,0.30)" }}
+                className="flex items-center justify-between w-full px-4 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
+                style={{
+                  background: "linear-gradient(90deg,#F59E0B,#FF5E00)",
+                  boxShadow: "0 4px 18px rgba(245,158,11,0.35)",
+                }}
               >
-                Parliamone <ArrowRight className="w-3.5 h-3.5" />
+                <span>Vuoi un risultato simile per la tua attività?</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>
           </div>
@@ -344,7 +387,7 @@ export function CaseStudies() {
               return (
                 <span key={type} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${s.bg} ${s.border} ${s.text}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
-                  {type === "b2b" ? "B2B – Aziende" : "B2C – Consumatori finali"}
+                  {type === "b2b" ? "B2B – Aziende" : "B2C – Attività locali"}
                 </span>
               );
             })}

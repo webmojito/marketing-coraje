@@ -1,5 +1,26 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket } from "lucide-react";
+import { CheckCircle2, ArrowRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
+
+type LucideIcon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
+
+const B2B_ICONS: Record<string, LucideIcon> = {
+  "lead-gen":    Target,
+  "s-marketing": Users2,
+  "automation":  Zap,
+  "advertising": BarChart3,
+  "outbound":    Phone,
+  "web":         Globe,
+};
+
+const B2C_ICONS: Record<string, LucideIcon> = {
+  "preview":         Eye,
+  "visibilita":      Search,
+  "sponsorizzazione":Megaphone,
+  "social":          Share2,
+  "restyling":       Wand2,
+  "prenotazioni":    CalendarCheck,
+};
 import type { ServiceMode } from '../App';
 
 const COLORS: Record<ServiceMode, { hex: string; light: string; border: string; shadow: string; text: string }> = {
@@ -184,7 +205,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <div className="inline-flex p-1 bg-muted rounded-full gap-1">
               {([
                 { key: 'b2b' as ServiceMode, label: 'B2B - Aziende',     shortLabel: 'B2B',   Icon: Building2 },
-                { key: 'b2c' as ServiceMode, label: 'B2C - Locali',       shortLabel: 'B2C',   Icon: Store },
+                { key: 'b2c' as ServiceMode, label: 'B2C - Attività locali', shortLabel: 'B2C',   Icon: Store },
               ] as const).map(({ key, label, shortLabel, Icon }) => {
                 const isActive = serviceMode === key;
                 const col = COLORS[key];
@@ -334,57 +355,84 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
 
         {/* Service cards */}
         <div className="sr-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <Card
-              key={service.id}
-              className="border-border shadow-sm bg-card transition-all duration-300"
-              data-testid={`service-card-${service.id}`}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = c.border;
-                (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${c.shadow}`;
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = '';
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-xl font-bold">{service.title}</CardTitle>
-                  <a
-                    href="#contact"
-                    className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 mt-0.5"
-                    style={{ background: c.light, color: c.text }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLElement).style.background = c.hex;
-                      (e.currentTarget as HTMLElement).style.color = '#fff';
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLElement).style.background = c.light;
-                      (e.currentTarget as HTMLElement).style.color = c.text;
-                    }}
-                    aria-label="Parliamone"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-                <CardDescription className="font-medium mt-2" style={{ color: c.text }}>
-                  {service.tagline}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                <ul className="space-y-3">
-                  {service.items.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: c.hex }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+          {services.map((service) => {
+            const ICONS = serviceMode === 'b2b' ? B2B_ICONS : B2C_ICONS;
+            const ServiceIcon = ICONS[service.id];
+            return (
+              <Card
+                key={service.id}
+                className="border-border bg-card transition-all duration-300 overflow-hidden flex flex-col"
+                data-testid={`service-card-${service.id}`}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor = c.border;
+                  (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 40px ${c.shadow}`;
+                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor = '';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '';
+                  (e.currentTarget as HTMLElement).style.transform = '';
+                }}
+              >
+                {/* Coloured accent bar */}
+                <div style={{ height: '3px', background: `linear-gradient(90deg, ${c.hex}, transparent 80%)` }} />
+
+                <CardHeader className="pb-3">
+                  {/* Icon badge */}
+                  {ServiceIcon && (
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 shrink-0"
+                      style={{ background: c.light }}
+                    >
+                      <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
+                    </div>
+                  )}
+                  <CardTitle className="text-xl font-bold leading-snug">{service.title}</CardTitle>
+                  <CardDescription className="font-semibold mt-1.5" style={{ color: c.text }}>
+                    {service.tagline}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="flex flex-col flex-1 pt-0">
+                  <p className="text-sm text-muted-foreground mb-5 line-clamp-3">{service.description}</p>
+                  <ul className="space-y-2.5 flex-1">
+                    {service.items.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: c.hex }} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Bottom CTA */}
+                  <div className="mt-5 pt-4 border-t border-border">
+                    <a
+                      href="#contact"
+                      className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 hover:brightness-110 hover:scale-[1.02]"
+                      style={{
+                        background: c.light,
+                        color: c.text,
+                        border: `1px solid ${c.border}`,
+                      }}
+                      onMouseEnter={e => {
+                        (e.currentTarget as HTMLElement).style.background = c.hex;
+                        (e.currentTarget as HTMLElement).style.color = '#fff';
+                        (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
+                      }}
+                      onMouseLeave={e => {
+                        (e.currentTarget as HTMLElement).style.background = c.light;
+                        (e.currentTarget as HTMLElement).style.color = c.text;
+                        (e.currentTarget as HTMLElement).style.boxShadow = '';
+                      }}
+                    >
+                      <span>Parliamone</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
         {/* B2B sector strip */}
