@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 type FaqType = "b2b" | "b2c" | "all";
-type FaqFilter = "tutti" | "b2b" | "b2c";
+type FaqFilter = "b2b" | "b2c";
 
 const TYPE_STYLE: Record<FaqType, { label: string; bg: string; text: string; border: string }> = {
   b2b: { label: "B2B", bg: "bg-violet-50 dark:bg-violet-950/40", text: "text-violet-700 dark:text-violet-400", border: "border-violet-300 dark:border-violet-700" },
@@ -11,9 +11,8 @@ const TYPE_STYLE: Record<FaqType, { label: string; bg: string; text: string; bor
 };
 
 const FILTER_TABS: { key: FaqFilter; label: string }[] = [
-  { key: "tutti", label: "Tutti" },
-  { key: "b2b",   label: "B2B – Aziende" },
-  { key: "b2c",   label: "B2C – Attività locali" },
+  { key: "b2b", label: "B2B – Aziende" },
+  { key: "b2c", label: "B2C – Attività locali" },
 ];
 
 const FAQS: { q: string; a: string; type: FaqType }[] = [
@@ -133,12 +132,9 @@ function FaqItem({ q, a, type, index }: { q: string; a: string; type: FaqType; i
 }
 
 export function FAQ() {
-  const [filter, setFilter] = useState<FaqFilter>("tutti");
+  const [filter, setFilter] = useState<FaqFilter>("b2b");
 
-  const visible = FAQS.filter(({ type }) => {
-    if (filter === "tutti") return true;
-    return type === filter || type === "all";
-  });
+  const visible = FAQS.filter(({ type }) => type === filter);
 
   return (
     <section
