@@ -397,19 +397,19 @@ export function CaseStudies() {
           </p>
         </div>
 
-        {/* ── B2C ── */}
-        <SubLabel type="b2c" label="Attività locali & ristorazione" />
-        <div className="mb-12">
-          {B2C_CASES.map(c => (
-            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} featured />
+        {/* ── B2B ── */}
+        <SubLabel type="b2b" label="Aziende & startup" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
+          {B2B_CASES.map(c => (
+            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
           ))}
         </div>
 
-        {/* ── B2B ── */}
-        <SubLabel type="b2b" label="Aziende & startup" />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {B2B_CASES.map(c => (
-            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
+        {/* ── B2C ── */}
+        <SubLabel type="b2c" label="Attività locali & ristorazione" />
+        <div className="mb-4">
+          {B2C_CASES.map(c => (
+            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} featured />
           ))}
         </div>
 
