@@ -64,6 +64,22 @@ const CASES: CaseStudy[] = [
     testId: "case-card-3",
   },
   {
+    id: "cybersecurity",
+    name: "Dal database alla pipeline",
+    tag: "MARKETING AUTOMATION · CYBERSECURITY",
+    photo: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&q=80",
+    photoAlt: "Marketing automation e lead nurturing nel settore cybersecurity – CORAJE",
+    description:
+      "Sistema avanzato di marketing automation per trasformare un database grezzo in pipeline qualificata: segmentazione per buyer persona, funnel TOFU/MOFU/BOFU e lead scoring multi-step.",
+    results: [
+      "8.500 record standardizzati e resi utilizzabili per le campagne.",
+      "92% del database segmentato accuratamente per buyer persona.",
+      "9 workflow di automazione e 15 lead magnet progettati.",
+    ],
+    pdf: "/infografica-cybersecurity.png",
+    testId: "case-card-6",
+  },
+  {
     id: "multinazionale",
     name: "Costruire pipeline globali",
     tag: "LEAD GENERATION B2B · LINKEDIN ADS",
@@ -399,7 +415,7 @@ export function CaseStudies() {
         </div>
 
         {/* Photo cards grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
           {CASES.map(c => (
             <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
           ))}
