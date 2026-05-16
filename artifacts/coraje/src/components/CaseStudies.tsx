@@ -64,6 +64,23 @@ const CASES: CaseStudy[] = [
     testId: "case-card-3",
   },
   {
+    id: "altrefiamme",
+    name: "Altrefiamme – Biomassa Digitale",
+    tag: "BLOCKCHAIN · GREEN TECH · STARTUP",
+    photo: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=80",
+    photoAlt: "Filiera biomassa legnosa digitalizzata con Blockchain – Altrefiamme case study CORAJE",
+    description:
+      "Da Marketing Strategist in Altrefiamme: posizionamento e racconto di un progetto di Digital Transformation per la filiera della biomassa legnosa — tracciabilità Blockchain, IoT e Web3 per un settore più sostenibile e trasparente.",
+    results: [
+      "Posizionamento del brand e storytelling del progetto Blockchain & Web3.",
+      "Presentato come case study al Master in Green Economy & digitalizzazione.",
+      "Filiera legnosa tracciata dal bosco alle emissioni, certificata on-chain.",
+    ],
+    url: "https://www.altrefiamme.it/",
+    pdf: "/case-study-altrefiamme.pdf",
+    testId: "case-card-7",
+  },
+  {
     id: "cybersecurity",
     name: "Dal database alla pipeline",
     tag: "MARKETING AUTOMATION · CYBERSECURITY",
