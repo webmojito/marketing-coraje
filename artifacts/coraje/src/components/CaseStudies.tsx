@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { X, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Hammer } from "lucide-react";
+import { X, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Hammer, Download } from "lucide-react";
 import type { CSSProperties } from "react";
 
 /* ─── Data ──────────────────────────────────────────────────────── */
@@ -12,6 +12,7 @@ interface CaseStudy {
   description: string;
   results: string[];
   url?: string;
+  pdf?: string;
   testId: string;
 }
 
@@ -61,6 +62,22 @@ const CASES: CaseStudy[] = [
       "CRM per gestione contatti, preventivi e fidelizzazione clienti.",
     ],
     testId: "case-card-3",
+  },
+  {
+    id: "multinazionale",
+    name: "Costruire pipeline globali",
+    tag: "LEAD GENERATION B2B · LINKEDIN ADS",
+    photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80",
+    photoAlt: "Strategia lead generation B2B per multinazionale software – CORAJE",
+    description:
+      "Strategia LinkedIn Ads su decision maker e PMI per generare pipeline qualificata: da 8.000 € investiti a 45.000 € di opportunità commerciali concrete in 6 mesi.",
+    results: [
+      "45.000 € di pipeline commerciale generata in 6 mesi.",
+      "80% di conversione da MQL a SQL qualificato.",
+      "CPL medio di 90 € con targeting su ruolo, settore e dimensione aziendale.",
+    ],
+    pdf: "/case-study-lead-generation-b2b.pdf",
+    testId: "case-card-5",
   },
   {
     id: "balloon",
@@ -176,10 +193,21 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
             )}
+            {c.pdf && (
+              <a
+                href={c.pdf}
+                download
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                style={{ background: "linear-gradient(90deg,#9D00FF,#FF007A)", flex: 1 }}
+              >
+                Scarica il case study
+                <Download className="w-4 h-4 shrink-0" />
+              </a>
+            )}
             <button
               onClick={onClose}
               className="flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold border transition-all hover:bg-gray-50 active:scale-[0.98]"
-              style={{ borderColor: "#d1d5db", color: "#374151", flex: c.url ? undefined : 1 }}
+              style={{ borderColor: "#d1d5db", color: "#374151", flex: (c.url || c.pdf) ? undefined : 1 }}
             >
               Chiudi
             </button>
@@ -371,7 +399,7 @@ export function CaseStudies() {
         </div>
 
         {/* Photo cards grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
           {CASES.map(c => (
             <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
           ))}
