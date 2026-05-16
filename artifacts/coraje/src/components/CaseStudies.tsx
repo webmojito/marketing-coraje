@@ -57,8 +57,8 @@ const B2B_CASES: CaseStudy[] = [
     id: "cybersecurity",
     name: "Dal database alla pipeline",
     tag: "MARKETING AUTOMATION · CYBERSECURITY",
-    photo: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&q=80",
-    photoAlt: "Marketing automation e lead nurturing nel settore cybersecurity – CORAJE",
+    photo: "/cybersecurity-pipeline.png",
+    photoAlt: "Marketing Automation – Trasformare dati in pipeline per la Cybersecurity – CORAJE",
     description:
       "Sistema avanzato di marketing automation per trasformare un database grezzo in pipeline qualificata: segmentazione per buyer persona, funnel TOFU/MOFU/BOFU e lead scoring multi-step.",
     results: [
