@@ -41,8 +41,8 @@ const B2B_CASES: CaseStudy[] = [
     id: "multinazionale",
     name: "Costruire pipeline globali",
     tag: "LEAD GENERATION B2B · LINKEDIN ADS",
-    photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80",
-    photoAlt: "Strategia lead generation B2B per multinazionale software – CORAJE",
+    photo: "/pipeline-globali.png",
+    photoAlt: "Lead Generation B2B ERP – costruire pipeline globali, case study CORAJE",
     description:
       "Strategia LinkedIn Ads su decision maker e PMI per generare pipeline qualificata: da 8.000 € investiti a 45.000 € di opportunità commerciali concrete in 6 mesi.",
     results: [
