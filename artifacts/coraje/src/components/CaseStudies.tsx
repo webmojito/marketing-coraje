@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { X, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Hammer, Download } from "lucide-react";
-import type { CSSProperties } from "react";
 
-/* ─── Data ──────────────────────────────────────────────────────── */
+/* ─── Types ─────────────────────────────────────────────────────── */
 interface CaseStudy {
   id: string;
   name: string;
@@ -16,7 +15,8 @@ interface CaseStudy {
   testId: string;
 }
 
-const CASES: CaseStudy[] = [
+/* ─── B2C cases ─────────────────────────────────────────────────── */
+const B2C_CASES: CaseStudy[] = [
   {
     id: "marrakech",
     name: "Ristorante Marrakech",
@@ -31,37 +31,43 @@ const CASES: CaseStudy[] = [
       "Sezioni mappa/contatti integrate per azione rapida e visita in sede.",
     ],
     url: "https://ristorante-marrakech-altopascio.it/",
-    testId: "case-card-1",
+    testId: "case-card-b2c-1",
+  },
+];
+
+/* ─── B2B cases ─────────────────────────────────────────────────── */
+const B2B_CASES: CaseStudy[] = [
+  {
+    id: "multinazionale",
+    name: "Costruire pipeline globali",
+    tag: "LEAD GENERATION B2B · LINKEDIN ADS",
+    photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80",
+    photoAlt: "Strategia lead generation B2B per multinazionale software – CORAJE",
+    description:
+      "Strategia LinkedIn Ads su decision maker e PMI per generare pipeline qualificata: da 8.000 € investiti a 45.000 € di opportunità commerciali concrete in 6 mesi.",
+    results: [
+      "45.000 € di pipeline commerciale generata in 6 mesi.",
+      "80% di conversione da MQL a SQL qualificato.",
+      "CPL medio di 90 € con targeting su ruolo, settore e dimensione aziendale.",
+    ],
+    pdf: "/case-study-lead-generation-b2b.pdf",
+    testId: "case-card-b2b-1",
   },
   {
-    id: "barberia",
-    name: "Barberia Italiana",
-    tag: "PRENOTAZIONI ONLINE + GESTIONALE",
-    photo: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80",
-    photoAlt: "Barberia italiana moderna – progetto digitale CORAJE",
+    id: "cybersecurity",
+    name: "Dal database alla pipeline",
+    tag: "MARKETING AUTOMATION · CYBERSECURITY",
+    photo: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&q=80",
+    photoAlt: "Marketing automation e lead nurturing nel settore cybersecurity – CORAJE",
     description:
-      "Sistema di prenotazione online integrato con gestionale interno, comunicazione automatizzata e presenza digitale curata.",
+      "Sistema avanzato di marketing automation per trasformare un database grezzo in pipeline qualificata: segmentazione per buyer persona, funnel TOFU/MOFU/BOFU e lead scoring multi-step.",
     results: [
-      "Calendario prenotazioni online con gestione slot e personale.",
-      "Reminder automatici per ridurre i no-show e fidelizzare.",
-      "Presenza digitale coerente per attrarre nuovi clienti locali.",
+      "8.500 record standardizzati e resi utilizzabili per le campagne.",
+      "92% del database segmentato accuratamente per buyer persona.",
+      "9 workflow di automazione e 15 lead magnet progettati.",
     ],
-    testId: "case-card-2",
-  },
-  {
-    id: "turini",
-    name: "Turini Rental Driver",
-    tag: "LUXURY TRANSFER + LEADS",
-    photo: "https://images.unsplash.com/photo-1549317661-bd32c8ce0729?w=900&q=80",
-    photoAlt: "Servizio NCC luxury transfer Toscana – Turini Rental Driver",
-    description:
-      "Strategia di lead generation e presenza digitale per servizio NCC premium in Toscana, con focus su clientela alto-spendente.",
-    results: [
-      "Landing page ottimizzata per richieste di preventivo diretto.",
-      "Campagne geo-targetizzate per aeroporti e strutture luxury.",
-      "CRM per gestione contatti, preventivi e fidelizzazione clienti.",
-    ],
-    testId: "case-card-3",
+    pdf: "/infografica-cybersecurity.png",
+    testId: "case-card-b2b-2",
   },
   {
     id: "altrefiamme",
@@ -78,54 +84,7 @@ const CASES: CaseStudy[] = [
     ],
     url: "https://www.altrefiamme.it/",
     pdf: "/case-study-altrefiamme.pdf",
-    testId: "case-card-7",
-  },
-  {
-    id: "cybersecurity",
-    name: "Dal database alla pipeline",
-    tag: "MARKETING AUTOMATION · CYBERSECURITY",
-    photo: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&q=80",
-    photoAlt: "Marketing automation e lead nurturing nel settore cybersecurity – CORAJE",
-    description:
-      "Sistema avanzato di marketing automation per trasformare un database grezzo in pipeline qualificata: segmentazione per buyer persona, funnel TOFU/MOFU/BOFU e lead scoring multi-step.",
-    results: [
-      "8.500 record standardizzati e resi utilizzabili per le campagne.",
-      "92% del database segmentato accuratamente per buyer persona.",
-      "9 workflow di automazione e 15 lead magnet progettati.",
-    ],
-    pdf: "/infografica-cybersecurity.png",
-    testId: "case-card-6",
-  },
-  {
-    id: "multinazionale",
-    name: "Costruire pipeline globali",
-    tag: "LEAD GENERATION B2B · LINKEDIN ADS",
-    photo: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80",
-    photoAlt: "Strategia lead generation B2B per multinazionale software – CORAJE",
-    description:
-      "Strategia LinkedIn Ads su decision maker e PMI per generare pipeline qualificata: da 8.000 € investiti a 45.000 € di opportunità commerciali concrete in 6 mesi.",
-    results: [
-      "45.000 € di pipeline commerciale generata in 6 mesi.",
-      "80% di conversione da MQL a SQL qualificato.",
-      "CPL medio di 90 € con targeting su ruolo, settore e dimensione aziendale.",
-    ],
-    pdf: "/case-study-lead-generation-b2b.pdf",
-    testId: "case-card-5",
-  },
-  {
-    id: "balloon",
-    name: "Balloon Express Pontedera",
-    tag: "PRESENZA DIGITALE + SOCIAL",
-    photo: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=80",
-    photoAlt: "Balloon Express Pontedera – allestimenti palloncini feste e compleanni",
-    description:
-      "Sito vetrina per attività storica di Pontedera con sezione recensioni clienti, catalogo servizi e integrazione WhatsApp per richieste rapide.",
-    results: [
-      "88% di valutazioni positive su Facebook valorizzate in primo piano.",
-      "Catalogo servizi per feste, compleanni e allestimenti su misura.",
-      "CTA WhatsApp diretta per ridurre i tempi di risposta alle richieste.",
-    ],
-    testId: "case-card-4",
+    testId: "case-card-b2b-3",
   },
 ];
 
@@ -156,16 +115,8 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
       >
         {/* ── Left: photo ── */}
         <div className="relative md:w-5/12 shrink-0" style={{ minHeight: 240 }}>
-          <img
-            src={c.photo}
-            alt={c.photoAlt}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(to top, rgba(10,12,30,0.88) 40%, rgba(10,12,30,0.20) 100%)" }}
-          />
-          {/* Category tag */}
+          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.88) 40%, rgba(10,12,30,0.20) 100%)" }} />
           <div className="absolute bottom-14 left-4 right-4">
             <span
               className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-3"
@@ -174,7 +125,6 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
               {c.tag}
             </span>
           </div>
-          {/* Title */}
           <div className="absolute bottom-5 left-4 right-4">
             <p className="text-white font-black text-xl md:text-2xl leading-tight">{c.name}</p>
           </div>
@@ -182,7 +132,6 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
 
         {/* ── Right: details ── */}
         <div className="flex flex-col p-6 md:p-8 overflow-y-auto flex-1" style={{ color: "#1a1a2e" }}>
-          {/* Close */}
           <button
             onClick={onClose}
             aria-label="Chiudi"
@@ -195,7 +144,6 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
           <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "#9D00FF" }}>
             Il caso studio
           </p>
-
           <p className="text-lg md:text-xl font-semibold leading-snug mb-6" style={{ color: "#1a1a2e" }}>
             {c.description}
           </p>
@@ -203,7 +151,6 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
           <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "#9D00FF" }}>
             Risultati ottenuti
           </p>
-
           <ul className="flex flex-col gap-3 mb-8">
             {c.results.map((r, i) => (
               <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "#3d3d5c" }}>
@@ -252,16 +199,15 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
 }
 
 /* ─── Photo card ─────────────────────────────────────────────────── */
-function CaseCard({ c, onClick }: { c: CaseStudy; onClick: () => void }) {
+function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () => void; featured?: boolean }) {
   return (
     <button
       className="group relative overflow-hidden rounded-2xl w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D00FF]"
-      style={{ aspectRatio: "3/4", cursor: "pointer" }}
+      style={{ aspectRatio: featured ? "16/9" : "3/4", cursor: "pointer" }}
       onClick={onClick}
       data-testid={c.testId}
       aria-label={`Apri caso studio ${c.name}`}
     >
-      {/* Photo */}
       <img
         src={c.photo}
         alt={c.photoAlt}
@@ -269,13 +215,10 @@ function CaseCard({ c, onClick }: { c: CaseStudy; onClick: () => void }) {
         loading="lazy"
         decoding="async"
       />
-
-      {/* Gradient overlay */}
       <div
         className="absolute inset-0 transition-opacity duration-300"
         style={{ background: "linear-gradient(to top, rgba(10,12,30,0.90) 40%, rgba(10,12,30,0.15) 100%)" }}
       />
-
       {/* SOLO PREVIEW badge */}
       <div className="absolute top-3 left-3">
         <span
@@ -285,7 +228,6 @@ function CaseCard({ c, onClick }: { c: CaseStudy; onClick: () => void }) {
           SOLO PREVIEW
         </span>
       </div>
-
       {/* Bottom content */}
       <div className="absolute bottom-0 left-0 right-0 p-4">
         <span
@@ -294,24 +236,26 @@ function CaseCard({ c, onClick }: { c: CaseStudy; onClick: () => void }) {
         >
           {c.tag}
         </span>
-        <p className="text-white font-black text-xl md:text-2xl leading-tight drop-shadow-sm">
-          {c.name}
-        </p>
+        <p className="text-white font-black text-xl md:text-2xl leading-tight drop-shadow-sm">{c.name}</p>
+        {/* CTA hint */}
+        <span
+          className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-foreground bg-white/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300"
+        >
+          Vedi Caso Studio
+        </span>
       </div>
-
       {/* Hover ring */}
-      <div
-        className="absolute inset-0 rounded-2xl border-2 border-transparent transition-all duration-300 group-hover:border-white/30"
-      />
+      <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-all duration-300 group-hover:border-white/30" />
     </button>
   );
 }
 
-/* ─── WIP Slideshow ──────────────────────────────────────────────── */
+/* ─── Siti in costruzione slideshow ─────────────────────────────── */
 const WIP_SITES = [
-  { name: "SalsaFactory",  img: "/preview-salsafactory.png",  desc: "Scuola di ballo – landing page & promozioni" },
-  { name: "Apinath",       img: "/preview-apinath.png",       desc: "E-commerce miele di Sardegna" },
-  { name: "Turini Rental", img: "/preview-turini-rental.png", desc: "Servizio NCC premium in Toscana" },
+  { name: "Turini Rental",    img: "/preview-turini-rental.png",  desc: "Servizio NCC premium in Toscana" },
+  { name: "SalsaFactory",     img: "/preview-salsafactory.png",   desc: "Scuola di ballo – landing page & promozioni" },
+  { name: "Balloon Express",  img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=80", desc: "Allestimenti palloncini – Pontedera" },
+  { name: "Apinath",          img: "/preview-apinath.png",        desc: "E-commerce miele di Sardegna" },
 ];
 
 function WipSites() {
@@ -328,7 +272,7 @@ function WipSites() {
   const site = WIP_SITES[active];
 
   return (
-    <div className="mt-14 md:mt-20">
+    <div className="mt-16 md:mt-20">
       <div className="text-center mb-8">
         <span
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"
@@ -354,14 +298,12 @@ function WipSites() {
               key={site.img}
               src={site.img}
               alt={`Preview sito ${site.name} – realizzato da CORAJE Digital Marketing`}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top transition-opacity duration-500"
               loading="lazy"
               decoding="async"
             />
-            <div
-              className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
-              style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent)" }}
-            />
+            <div className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+              style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent)" }} />
             <span
               className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
               style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
@@ -412,6 +354,30 @@ function WipSites() {
   );
 }
 
+/* ─── Sub-section label ─────────────────────────────────────────── */
+function SubLabel({ type, label }: { type: "b2b" | "b2c"; label: string }) {
+  const isB2B = type === "b2b";
+  return (
+    <div className="flex items-center gap-3 mb-6">
+      <span
+        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border shrink-0"
+        style={isB2B
+          ? { background: "rgba(157,0,255,0.08)", borderColor: "rgba(157,0,255,0.25)", color: "#9D00FF" }
+          : { background: "rgba(245,158,11,0.08)", borderColor: "rgba(245,158,11,0.30)", color: "#B45309" }
+        }
+      >
+        <span
+          className="w-1.5 h-1.5 rounded-full"
+          style={{ background: isB2B ? "#9D00FF" : "#F59E0B" }}
+        />
+        {type.toUpperCase()}
+      </span>
+      <p className="text-foreground font-semibold text-sm">{label}</p>
+      <div className="flex-1 h-px bg-border" />
+    </div>
+  );
+}
+
 /* ─── Section ───────────────────────────────────────────────────── */
 export function CaseStudies() {
   const [open, setOpen] = useState<CaseStudy | null>(null);
@@ -431,15 +397,24 @@ export function CaseStudies() {
           </p>
         </div>
 
-        {/* Photo cards grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-          {CASES.map(c => (
+        {/* ── B2C ── */}
+        <SubLabel type="b2c" label="Attività locali & ristorazione" />
+        <div className="mb-12">
+          {B2C_CASES.map(c => (
+            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} featured />
+          ))}
+        </div>
+
+        {/* ── B2B ── */}
+        <SubLabel type="b2b" label="Aziende & startup" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {B2B_CASES.map(c => (
             <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
           ))}
         </div>
 
         {/* Attribution */}
-        <p className="text-center text-xs text-muted-foreground mt-6">
+        <p className="text-center text-xs text-muted-foreground mt-8">
           In collaborazione con{" "}
           <a
             href="https://artigianodigitale.tech/"
@@ -451,7 +426,7 @@ export function CaseStudies() {
           </a>
         </p>
 
-        {/* WIP slideshow */}
+        {/* ── Siti in costruzione ── */}
         <WipSites />
 
       </div>
