@@ -21,8 +21,8 @@ const B2C_CASES: CaseStudy[] = [
     id: "marrakech",
     name: "Ristorante Marrakech",
     tag: "BRAND EXPERIENCE + PRENOTAZIONI",
-    photo: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=900&q=80",
-    photoAlt: "Cucina marocchina autentica – Ristorante Marrakech Altopascio",
+    photo: "/preview-marrakech.png",
+    photoAlt: "Sito web Ristorante Marrakech Halale – progetto CORAJE Digital Marketing",
     description:
       "Sito immersivo per ristorazione con visual storytelling, menu dinamico e percorso prenotazione diretto da mobile e desktop.",
     results: [
@@ -254,7 +254,7 @@ function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () 
 const WIP_SITES = [
   { name: "Turini Rental",    img: "/preview-turini-rental.png",  desc: "Servizio NCC premium in Toscana" },
   { name: "SalsaFactory",     img: "/preview-salsafactory.png",   desc: "Scuola di ballo – landing page & promozioni" },
-  { name: "Balloon Express",  img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=80", desc: "Allestimenti palloncini – Pontedera" },
+  { name: "Balloon Express",  img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera" },
   { name: "Apinath",          img: "/preview-apinath.png",        desc: "E-commerce miele di Sardegna" },
 ];
 
