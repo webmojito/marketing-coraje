@@ -496,8 +496,11 @@ export function CaseStudies() {
         <SubLabel type="b2b" label="Aziende & startup" />
         <B2BMobileSlider onOpen={setOpen} />
 
+        {/* ── Siti in costruzione ── */}
+        <WipSites />
+
         {/* Attribution */}
-        <p className="text-center text-xs text-muted-foreground mt-8">
+        <p className="text-center text-xs text-muted-foreground mt-6">
           In collaborazione con il team di tecnici e sviluppatori di{" "}
           <a
             href="https://artigianodigitale.tech/"
@@ -508,9 +511,6 @@ export function CaseStudies() {
             artigianodigitale.tech
           </a>
         </p>
-
-        {/* ── Siti in costruzione ── */}
-        <WipSites />
 
       </div>
 
