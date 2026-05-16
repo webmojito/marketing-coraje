@@ -93,104 +93,109 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    /* lock body scroll without shifting layout */
+    const scrollY = window.scrollY;
+    const prev = document.body.style.cssText;
+    document.body.style.cssText = `position:fixed;top:-${scrollY}px;left:0;right:0;overflow-y:scroll;`;
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.cssText = prev;
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [onClose]);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      className="fixed inset-0 z-50 overflow-y-auto"
+      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(6px)" }}
       role="dialog"
       aria-modal="true"
       aria-label={`Caso studio ${c.name}`}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div
-        className="relative w-full max-w-3xl rounded-2xl overflow-hidden flex flex-col md:flex-row"
-        style={{ maxHeight: "90vh", background: "#fff", boxShadow: "0 24px 80px rgba(0,0,0,0.35)" }}
-      >
-        {/* ── Left: photo ── */}
-        <div className="relative md:w-5/12 shrink-0" style={{ minHeight: 240 }}>
-          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.88) 40%, rgba(10,12,30,0.20) 100%)" }} />
-          <div className="absolute bottom-14 left-4 right-4">
-            <span
-              className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-3"
-              style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.25)" }}
-            >
-              {c.tag}
-            </span>
-          </div>
-          <div className="absolute bottom-5 left-4 right-4">
-            <p className="text-white font-black text-xl md:text-2xl leading-tight">{c.name}</p>
-          </div>
-        </div>
-
-        {/* ── Right: details ── */}
-        <div className="flex flex-col p-6 md:p-8 overflow-y-auto flex-1" style={{ color: "#1a1a2e" }}>
+      {/* centering wrapper — click-through on the backdrop */}
+      <div className="flex min-h-full items-start md:items-center justify-center p-4 py-8">
+        <div
+          className="relative w-full max-w-3xl rounded-2xl overflow-hidden flex flex-col md:flex-row"
+          style={{ background: "#fff", boxShadow: "0 24px 80px rgba(0,0,0,0.45)" }}
+          onClick={e => e.stopPropagation()}
+        >
+          {/* ── Close btn (always on top) ── */}
           <button
             onClick={onClose}
             aria-label="Chiudi"
-            className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center transition-all"
-            style={{ background: "rgba(0,0,0,0.07)" }}
+            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            style={{ background: "rgba(0,0,0,0.50)", backdropFilter: "blur(4px)" }}
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 text-white" />
           </button>
 
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "#9D00FF" }}>
-            Il caso studio
-          </p>
-          <p className="text-lg md:text-xl font-semibold leading-snug mb-6" style={{ color: "#1a1a2e" }}>
-            {c.description}
-          </p>
-
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "#9D00FF" }}>
-            Risultati ottenuti
-          </p>
-          <ul className="flex flex-col gap-3 mb-8">
-            {c.results.map((r, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "#3d3d5c" }}>
-                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#9D00FF" }} />
-                {r}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-auto flex flex-col sm:flex-row gap-3">
-            {c.url && (
-              <a
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-                style={{ background: "#1a1a2e", flex: 1 }}
+          {/* ── Photo panel ── */}
+          <div className="relative md:w-5/12 shrink-0" style={{ minHeight: 220 }}>
+            <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.90) 35%, rgba(10,12,30,0.15) 100%)" }} />
+            <div className="absolute bottom-5 left-4 right-4">
+              <span
+                className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-2"
+                style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.25)" }}
               >
-                Visita il sito reale
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            )}
-            {c.pdf && (
-              <a
-                href={c.pdf}
-                download
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-                style={{ background: "linear-gradient(90deg,#9D00FF,#FF007A)", flex: 1 }}
+                {c.tag}
+              </span>
+              <p className="text-white font-black text-xl md:text-2xl leading-tight">{c.name}</p>
+            </div>
+          </div>
+
+          {/* ── Content panel ── */}
+          <div className="flex flex-col p-6 md:p-8 flex-1" style={{ color: "#1a1a2e" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
+              Il caso studio
+            </p>
+            <p className="text-base md:text-lg font-semibold leading-snug mb-5" style={{ color: "#1a1a2e" }}>
+              {c.description}
+            </p>
+
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
+              Risultati ottenuti
+            </p>
+            <ul className="flex flex-col gap-3 mb-6">
+              {c.results.map((r, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "#3d3d5c" }}>
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#9D00FF" }} />
+                  {r}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto flex flex-col sm:flex-row gap-3">
+              {c.url && (
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                  style={{ background: "#1a1a2e", flex: 1 }}
+                >
+                  Visita il sito <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              )}
+              {c.pdf && (
+                <a
+                  href={c.pdf}
+                  download
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                  style={{ background: "linear-gradient(90deg,#9D00FF,#FF007A)", flex: 1 }}
+                >
+                  Scarica il case study <Download className="w-4 h-4 shrink-0" />
+                </a>
+              )}
+              <button
+                onClick={onClose}
+                className="flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold border transition-all hover:bg-gray-50 active:scale-[0.98]"
+                style={{ borderColor: "#d1d5db", color: "#374151" }}
               >
-                Scarica il case study
-                <Download className="w-4 h-4 shrink-0" />
-              </a>
-            )}
-            <button
-              onClick={onClose}
-              className="flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold border transition-all hover:bg-gray-50 active:scale-[0.98]"
-              style={{ borderColor: "#d1d5db", color: "#374151", flex: (c.url || c.pdf) ? undefined : 1 }}
-            >
-              Chiudi
-            </button>
+                Chiudi
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -202,8 +207,14 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
 function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () => void; featured?: boolean }) {
   return (
     <button
-      className="group relative overflow-hidden rounded-2xl w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D00FF]"
-      style={{ aspectRatio: featured ? "16/9" : "3/4", cursor: "pointer" }}
+      className="group relative overflow-hidden rounded-2xl w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF007A] transition-shadow duration-300"
+      style={{
+        aspectRatio: featured ? "16/9" : "3/4",
+        cursor: "pointer",
+        boxShadow: "0 0 0 2px transparent",
+      }}
+      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 0 2px #FF007A, 0 8px 32px rgba(255,0,122,0.22)"; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 0 2px transparent"; }}
       onClick={onClick}
       data-testid={c.testId}
       aria-label={`Apri caso studio ${c.name}`}
@@ -217,7 +228,7 @@ function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () 
       />
       <div
         className="absolute inset-0 transition-opacity duration-300"
-        style={{ background: "linear-gradient(to top, rgba(10,12,30,0.90) 40%, rgba(10,12,30,0.15) 100%)" }}
+        style={{ background: "linear-gradient(to top, rgba(10,12,30,0.92) 45%, rgba(10,12,30,0.12) 100%)" }}
       />
       {/* SOLO PREVIEW badge */}
       <div className="absolute top-3 left-3">
@@ -231,21 +242,20 @@ function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () 
       {/* Bottom content */}
       <div className="absolute bottom-0 left-0 right-0 p-4">
         <span
-          className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-3"
+          className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-2"
           style={{ background: "rgba(255,255,255,0.16)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.22)" }}
         >
           {c.tag}
         </span>
-        <p className="text-white font-black text-xl md:text-2xl leading-tight drop-shadow-sm">{c.name}</p>
-        {/* CTA hint */}
+        <p className="text-white font-black text-xl md:text-2xl leading-tight drop-shadow-sm mb-3">{c.name}</p>
+        {/* CTA — always visible */}
         <span
-          className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-foreground bg-white/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all duration-300 group-hover:brightness-110 group-hover:scale-[1.03]"
+          style={{ background: "linear-gradient(90deg,#FF007A,#FF5E00)" }}
         >
-          Vedi Caso Studio
+          Vedi Caso Studio →
         </span>
       </div>
-      {/* Hover ring */}
-      <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-all duration-300 group-hover:border-white/30" />
     </button>
   );
 }
