@@ -85,7 +85,11 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = window.innerWidth >= 768 ? 80 : 64;
+    const top = el.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top, behavior: 'smooth' });
   };
 
   const scrollToServices = (mode: ServiceMode) => {
@@ -93,7 +97,11 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     setServicesOpen(false);
     setMobileOpen(false);
     setTimeout(() => {
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+      const el = document.getElementById('services');
+      if (!el) return;
+      const navH = window.innerWidth >= 768 ? 80 : 64;
+      const top = el.getBoundingClientRect().top + window.scrollY - navH;
+      window.scrollTo({ top, behavior: 'smooth' });
     }, 80);
   };
 

@@ -93,7 +93,6 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
-    /* lock body scroll without shifting layout */
     const scrollY = window.scrollY;
     const prev = document.body.style.cssText;
     document.body.style.cssText = `position:fixed;top:-${scrollY}px;left:0;right:0;overflow-y:scroll;`;
@@ -106,96 +105,100 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(6px)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6"
+      style={{ background: "rgba(0,0,0,0.72)", backdropFilter: "blur(6px)" }}
       role="dialog"
       aria-modal="true"
       aria-label={`Caso studio ${c.name}`}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={onClose}
     >
-      {/* centering wrapper — click-through on the backdrop */}
-      <div className="flex min-h-full items-start md:items-center justify-center p-4 py-8">
-        <div
-          className="relative w-full max-w-3xl rounded-2xl overflow-hidden flex flex-col md:flex-row"
-          style={{ background: "#fff", boxShadow: "0 24px 80px rgba(0,0,0,0.45)" }}
-          onClick={e => e.stopPropagation()}
+      <div
+        className="relative w-full max-w-3xl rounded-2xl overflow-hidden flex flex-col md:flex-row"
+        style={{
+          background: "#fff",
+          boxShadow: "0 24px 80px rgba(0,0,0,0.50)",
+          maxHeight: "92dvh",
+        }}
+        onClick={e => e.stopPropagation()}
+      >
+        {/* ── Close btn ── */}
+        <button
+          onClick={onClose}
+          aria-label="Chiudi"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110"
+          style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
         >
-          {/* ── Close btn (always on top) ── */}
-          <button
-            onClick={onClose}
-            aria-label="Chiudi"
-            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110"
-            style={{ background: "rgba(0,0,0,0.50)", backdropFilter: "blur(4px)" }}
-          >
-            <X className="w-4 h-4 text-white" />
-          </button>
+          <X className="w-4 h-4 text-white" />
+        </button>
 
-          {/* ── Photo panel ── */}
-          <div className="relative md:w-5/12 shrink-0" style={{ minHeight: 220 }}>
-            <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.90) 35%, rgba(10,12,30,0.15) 100%)" }} />
-            <div className="absolute bottom-5 left-4 right-4">
-              <span
-                className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-2"
-                style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.25)" }}
-              >
-                {c.tag}
-              </span>
-              <p className="text-white font-black text-xl md:text-2xl leading-tight">{c.name}</p>
-            </div>
+        {/* ── Photo panel ── */}
+        <div
+          className="relative shrink-0 md:w-5/12"
+          style={{ height: 200, minHeight: 200 }}
+        >
+          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover object-center" />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.92) 38%, rgba(10,12,30,0.12) 100%)" }} />
+          <div className="absolute bottom-4 left-4 right-4">
+            <span
+              className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white mb-2"
+              style={{ background: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.22)" }}
+            >
+              {c.tag}
+            </span>
+            <p className="text-white font-black text-lg md:text-2xl leading-tight">{c.name}</p>
           </div>
+        </div>
 
-          {/* ── Content panel ── */}
-          <div className="flex flex-col p-6 md:p-8 flex-1" style={{ color: "#1a1a2e" }}>
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
-              Il caso studio
-            </p>
-            <p className="text-base md:text-lg font-semibold leading-snug mb-5" style={{ color: "#1a1a2e" }}>
-              {c.description}
-            </p>
+        {/* ── Content panel (scrollable) ── */}
+        <div className="flex flex-col p-5 md:p-8 flex-1 overflow-y-auto" style={{ color: "#1a1a2e" }}>
+          <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
+            Il caso studio
+          </p>
+          <p className="text-sm md:text-base font-semibold leading-snug mb-4" style={{ color: "#1a1a2e" }}>
+            {c.description}
+          </p>
 
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
-              Risultati ottenuti
-            </p>
-            <ul className="flex flex-col gap-3 mb-6">
-              {c.results.map((r, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "#3d3d5c" }}>
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#9D00FF" }} />
-                  {r}
-                </li>
-              ))}
-            </ul>
+          <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#9D00FF" }}>
+            Risultati ottenuti
+          </p>
+          <ul className="flex flex-col gap-2.5 mb-5">
+            {c.results.map((r, i) => (
+              <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "#3d3d5c" }}>
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#9D00FF" }} />
+                {r}
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-auto flex flex-col sm:flex-row gap-3">
-              {c.url && (
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-                  style={{ background: "#1a1a2e", flex: 1 }}
-                >
-                  Visita il sito <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
-              )}
-              {c.pdf && (
-                <a
-                  href={c.pdf}
-                  download
-                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-                  style={{ background: "linear-gradient(90deg,#9D00FF,#FF007A)", flex: 1 }}
-                >
-                  Scarica il case study <Download className="w-4 h-4 shrink-0" />
-                </a>
-              )}
-              <button
-                onClick={onClose}
-                className="flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold border transition-all hover:bg-gray-50 active:scale-[0.98]"
-                style={{ borderColor: "#d1d5db", color: "#374151" }}
+          <div className="mt-auto flex flex-col sm:flex-row gap-2.5 pt-2">
+            {c.url && (
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                style={{ background: "#1a1a2e", flex: 1 }}
               >
-                Chiudi
-              </button>
-            </div>
+                Visita il sito <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            )}
+            {c.pdf && (
+              <a
+                href={c.pdf}
+                download
+                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                style={{ background: "linear-gradient(90deg,#9D00FF,#FF007A)", flex: 1 }}
+              >
+                Scarica il case study <Download className="w-4 h-4 shrink-0" />
+              </a>
+            )}
+            <button
+              onClick={onClose}
+              className="flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all hover:bg-gray-50 active:scale-[0.98]"
+              style={{ borderColor: "#d1d5db", color: "#374151" }}
+            >
+              Chiudi
+            </button>
           </div>
         </div>
       </div>
@@ -257,6 +260,64 @@ function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () 
         </span>
       </div>
     </button>
+  );
+}
+
+/* ─── B2B mobile slider ─────────────────────────────────────────── */
+function B2BMobileSlider({ onOpen }: { onOpen: (c: CaseStudy) => void }) {
+  const [active, setActive] = useState(0);
+  const total = B2B_CASES.length;
+  const go = (i: number) => setActive((i + total) % total);
+  const c = B2B_CASES[active];
+
+  return (
+    <>
+      {/* Mobile: single card + arrows */}
+      <div className="sm:hidden mb-12">
+        <div className="relative">
+          <CaseCard c={c} onClick={() => onOpen(c)} />
+          <button
+            onClick={() => go(active - 1)}
+            aria-label="Precedente"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-95"
+            style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
+          >
+            <ChevronLeft className="w-5 h-5 text-white" />
+          </button>
+          <button
+            onClick={() => go(active + 1)}
+            aria-label="Successivo"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-95"
+            style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
+          >
+            <ChevronRight className="w-5 h-5 text-white" />
+          </button>
+        </div>
+        {/* Dots */}
+        <div className="flex justify-center gap-2 mt-3">
+          {B2B_CASES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => go(i)}
+              aria-label={`Vai a ${B2B_CASES[i].name}`}
+              className="rounded-full transition-all duration-300"
+              style={{
+                width: i === active ? 20 : 8,
+                height: 8,
+                background: i === active ? "#9D00FF" : "rgba(157,0,255,0.25)",
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: 3-col grid */}
+      <div className="hidden sm:grid sm:grid-cols-3 gap-5 mb-12">
+        {B2B_CASES.map(c => (
+          <CaseCard key={c.id} c={c} onClick={() => onOpen(c)} />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -433,11 +494,7 @@ export function CaseStudies() {
 
         {/* ── B2B ── */}
         <SubLabel type="b2b" label="Aziende & startup" />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
-          {B2B_CASES.map(c => (
-            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
-          ))}
-        </div>
+        <B2BMobileSlider onOpen={setOpen} />
 
         {/* Attribution */}
         <p className="text-center text-xs text-muted-foreground mt-8">
