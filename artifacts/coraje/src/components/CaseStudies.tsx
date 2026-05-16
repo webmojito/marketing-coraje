@@ -62,6 +62,21 @@ const CASES: CaseStudy[] = [
     ],
     testId: "case-card-3",
   },
+  {
+    id: "balloon",
+    name: "Balloon Express Pontedera",
+    tag: "PRESENZA DIGITALE + SOCIAL",
+    photo: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=80",
+    photoAlt: "Balloon Express Pontedera – allestimenti palloncini feste e compleanni",
+    description:
+      "Sito vetrina per attività storica di Pontedera con sezione recensioni clienti, catalogo servizi e integrazione WhatsApp per richieste rapide.",
+    results: [
+      "88% di valutazioni positive su Facebook valorizzate in primo piano.",
+      "Catalogo servizi per feste, compleanni e allestimenti su misura.",
+      "CTA WhatsApp diretta per ridurre i tempi di risposta alle richieste.",
+    ],
+    testId: "case-card-4",
+  },
 ];
 
 /* ─── Modal ─────────────────────────────────────────────────────── */
@@ -356,7 +371,7 @@ export function CaseStudies() {
         </div>
 
         {/* Photo cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
           {CASES.map(c => (
             <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
           ))}
