@@ -343,7 +343,21 @@ function MarrakechCard() {
               ))}
             </div>
 
-            <div className="mt-5">
+            <div className="mt-5 flex flex-col gap-3">
+              <a
+                href="https://ristorante-marrakech-altopascio.it/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between w-full px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] border"
+                style={{
+                  color: "#F59E0B",
+                  borderColor: "rgba(245,158,11,0.35)",
+                  background: "rgba(245,158,11,0.07)",
+                }}
+              >
+                <span>Vedi il sito →  ristorante-marrakech-altopascio.it</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
               <a
                 href="#contact"
                 className="flex items-center justify-between w-full px-4 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
