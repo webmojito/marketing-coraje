@@ -324,10 +324,10 @@ function B2BMobileSlider({ onOpen }: { onOpen: (c: CaseStudy) => void }) {
 /* ─── Portfolio slideshow (live + in costruzione) ───────────────── */
 const PORTFOLIO_SITES = [
   { name: "Ristorante Marrakech", img: "/preview-marrakech.png",       desc: "Brand experience & prenotazioni – Altopascio", wip: false, url: "https://ristorante-marrakech-altopascio.it/" },
-  { name: "Turini Rental",        img: "/preview-turini-rental.png",   desc: "Servizio NCC premium in Toscana",               wip: true  },
-  { name: "SalsaFactory",         img: "/preview-salsafactory.png",    desc: "Scuola di ballo – landing page & promozioni",   wip: true  },
-  { name: "Balloon Express",      img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera",            wip: true  },
-  { name: "Apinath",              img: "/preview-apinath.png",         desc: "E-commerce miele di Sardegna",                  wip: true  },
+  { name: "Turini Rental",        img: "/preview-turini-rental.png",   desc: "Servizio NCC premium in Toscana",               wip: true,  url: "https://turinirentaldriver-v3.artigianodigitale.tech/" },
+  { name: "SalsaFactory",         img: "/preview-salsafactory.png",    desc: "Scuola di ballo – landing page & promozioni",   wip: true,  url: "https://salsafactory.artigianodigitale.tech/" },
+  { name: "Balloon Express",      img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera",            wip: true,  url: "https://balloonexpress-pontedera.artigianodigitale.tech/" },
+  { name: "Apinath",              img: "/preview-apinath.png",         desc: "E-commerce miele di Sardegna",                  wip: true,  url: "https://apinath-miele.artigianodigitale.tech/" },
 ];
 
 function WipSites() {
@@ -400,7 +400,7 @@ function WipSites() {
             <div>
               <p className="font-bold text-foreground text-base leading-tight">{site.name}</p>
               <p className="text-muted-foreground text-xs mt-0.5">{site.desc}</p>
-              {!site.wip && site.url && (
+              {site.url && (
                 <a
                   href={site.url}
                   target="_blank"
@@ -408,7 +408,7 @@ function WipSites() {
                   className="inline-flex items-center gap-1 text-[11px] font-semibold mt-1 transition-colors"
                   style={{ color: "#9D00FF" }}
                 >
-                  Visita il sito <ExternalLink className="w-3 h-3" />
+                  {site.wip ? "Visita l'anteprima" : "Visita il sito"} <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
