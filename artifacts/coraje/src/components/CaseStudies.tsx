@@ -431,7 +431,7 @@ export function CaseStudies() {
 
         {/* Attribution */}
         <p className="text-center text-xs text-muted-foreground mt-8">
-          In collaborazione con{" "}
+          In collaborazione con il team di tecnici e sviluppatori di{" "}
           <a
             href="https://artigianodigitale.tech/"
             target="_blank"
