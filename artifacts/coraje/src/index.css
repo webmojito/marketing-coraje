@@ -521,3 +521,13 @@ section[id] {
 .logo-container {
   aspect-ratio: 2.89;
 }
+
+/* ── Iubenda banner: leave space for WhatsApp floating button (bottom-right) ── */
+#iubenda-cs-banner {
+  padding-right: 88px !important;
+}
+@media (max-width: 640px) {
+  #iubenda-cs-banner {
+    padding-right: 80px !important;
+  }
+}
