@@ -70,12 +70,19 @@ export default defineConfig({
           if (id.includes('node_modules/@radix-ui')) {
             return 'vendor-radix';
           }
+          if (id.includes('node_modules/zod') || id.includes('node_modules/@hookform')) {
+            return 'vendor-forms';
+          }
         },
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash][extname]',
       },
     },
     minify: 'esbuild',
     target: 'es2020',
     reportCompressedSize: false,
+    chunkSizeWarningLimit: 600,
   },
   server: {
     port,

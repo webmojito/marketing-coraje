@@ -517,6 +517,48 @@ section[id] {
   h2 { line-height: 1.25 !important; }
 }
 
+/* ── Mobile UX: prevenire zoom iOS su input focus ── */
+@media (max-width: 767px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Tap target minimo 44px per accessibilità touch ── */
+@media (max-width: 767px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  /* Eccezione: elementi decorativi o inline che non devono cambiare altezza */
+  button.rounded-full[style*="width: 8px"],
+  button.rounded-full[style*="width: 20px"] {
+    min-height: unset;
+  }
+}
+
+/* ── Scroll fluido su iOS ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Testo non selezionabile su elementi interattivi touch ── */
+@media (max-width: 767px) {
+  button, [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ── Ottimizzazione rendering immagini ── */
+img {
+  content-visibility: auto;
+}
+img[loading="lazy"] {
+  will-change: auto;
+}
+
 /* ── Reduce layout shift: explicit aspect ratio for logo ── */
 .logo-container {
   aspect-ratio: 2.89;

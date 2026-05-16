@@ -367,14 +367,19 @@ function WipSites() {
           style={{ boxShadow: "0 4px 32px rgba(157,0,255,0.10)" }}
         >
           <div className="relative overflow-hidden" style={{ aspectRatio: "16/7" }}>
-            <img
-              key={site.img}
-              src={site.img}
-              alt={`Preview sito ${site.name} – realizzato da CORAJE Digital Marketing`}
-              className="w-full h-full object-cover object-top"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source srcSet={site.img.replace(/\.png$/, '.webp')} type="image/webp" />
+              <img
+                key={site.img}
+                src={site.img}
+                alt={`Preview sito ${site.name} – realizzato da CORAJE Digital Marketing`}
+                className="w-full h-full object-cover object-top"
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="525"
+              />
+            </picture>
             <div className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
               style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent)" }} />
             {/* Badge: In costruzione vs Online */}
