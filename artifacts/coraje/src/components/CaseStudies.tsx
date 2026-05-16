@@ -73,8 +73,8 @@ const B2B_CASES: CaseStudy[] = [
     id: "altrefiamme",
     name: "Altrefiamme – Biomassa Digitale",
     tag: "BLOCKCHAIN · GREEN TECH · STARTUP",
-    photo: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=80",
-    photoAlt: "Filiera biomassa legnosa digitalizzata con Blockchain – Altrefiamme case study CORAJE",
+    photo: "/altrefiamme-logo.png",
+    photoAlt: "Altrefiamme – biomassa legnosa e Blockchain – case study CORAJE Digital Marketing",
     description:
       "Da Marketing Strategist in Altrefiamme: posizionamento e racconto di un progetto di Digital Transformation per la filiera della biomassa legnosa — tracciabilità Blockchain, IoT e Web3 per un settore più sostenibile e trasparente.",
     results: [
