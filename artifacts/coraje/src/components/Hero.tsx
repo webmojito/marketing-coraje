@@ -14,36 +14,47 @@ const SUBTITLE        = "DIGITAL MARKETING & LEAD GENERATION";
 const SCRAMBLE_CHARS  = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
 
 function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
-  const [display, setDisplay] = useState<string[]>(() => text.split('').map(() => ''));
+  const [display, setDisplay] = useState('');
   const [visible, setVisible] = useState(false);
+  const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
+    let frame = 0;
+    const totalFrames = 16;
+
     const t = setTimeout(() => {
       setVisible(true);
-      const totalFrames = 16;
-      let frame = 0;
-      const tick = setInterval(() => {
+      tickRef.current = setInterval(() => {
         frame++;
         const lockedAt = Math.floor((frame / totalFrames) * text.length);
-        setDisplay(
-          text.split('').map((ch, i) => {
-            if (i < lockedAt) return ch;
-            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-          })
-        );
-        if (frame >= totalFrames) { clearInterval(tick); setDisplay(text.split('')); }
+        const next = text
+          .split('')
+          .map((ch, i) =>
+            i < lockedAt
+              ? ch
+              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+          )
+          .join('');
+        setDisplay(next);
+        if (frame >= totalFrames) {
+          if (tickRef.current) clearInterval(tickRef.current);
+          setDisplay(text);
+        }
       }, 30);
-      return () => clearInterval(tick);
     }, startDelay);
-    return () => clearTimeout(t);
+
+    return () => {
+      clearTimeout(t);
+      if (tickRef.current) clearInterval(tickRef.current);
+    };
   }, [text, startDelay]);
 
   return (
     <span
       className={`inline-block ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
-      style={{ display: visible ? 'inline-block' : 'none' }}
+      style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.15s ease' }}
     >
-      {display.join('')}
+      {display}
     </span>
   );
 }
