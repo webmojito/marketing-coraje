@@ -531,3 +531,11 @@ section[id] {
     padding-right: 80px !important;
   }
 }
+
+/* ── Iubenda floating preferences button: keep it bottom-LEFT, away from WhatsApp ── */
+.iubenda-cs-preferences-widget,
+[class*="iubenda"][class*="widget"],
+[id*="iubenda"][id*="btn"] {
+  left: 16px !important;
+  right: auto !important;
+}
