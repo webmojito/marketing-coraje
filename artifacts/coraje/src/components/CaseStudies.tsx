@@ -250,26 +250,28 @@ function CaseCard({ c, onClick, featured = false }: { c: CaseStudy; onClick: () 
   );
 }
 
-/* ─── Siti in costruzione slideshow ─────────────────────────────── */
-const WIP_SITES = [
-  { name: "Turini Rental",    img: "/preview-turini-rental.png",  desc: "Servizio NCC premium in Toscana" },
-  { name: "SalsaFactory",     img: "/preview-salsafactory.png",   desc: "Scuola di ballo – landing page & promozioni" },
-  { name: "Balloon Express",  img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera" },
-  { name: "Apinath",          img: "/preview-apinath.png",        desc: "E-commerce miele di Sardegna" },
+/* ─── Portfolio slideshow (live + in costruzione) ───────────────── */
+const PORTFOLIO_SITES = [
+  { name: "Ristorante Marrakech", img: "/preview-marrakech.png",       desc: "Brand experience & prenotazioni – Altopascio", wip: false, url: "https://ristorante-marrakech-altopascio.it/" },
+  { name: "Turini Rental",        img: "/preview-turini-rental.png",   desc: "Servizio NCC premium in Toscana",               wip: true  },
+  { name: "SalsaFactory",         img: "/preview-salsafactory.png",    desc: "Scuola di ballo – landing page & promozioni",   wip: true  },
+  { name: "Balloon Express",      img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera",            wip: true  },
+  { name: "Apinath",              img: "/preview-apinath.png",         desc: "E-commerce miele di Sardegna",                  wip: true  },
 ];
 
 function WipSites() {
   const [active, setActive] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const total = PORTFOLIO_SITES.length;
 
-  const go = (i: number) => setActive((i + WIP_SITES.length) % WIP_SITES.length);
+  const go = (i: number) => setActive((i + total) % total);
 
   useEffect(() => {
-    timerRef.current = setInterval(() => setActive(a => (a + 1) % WIP_SITES.length), 3800);
+    timerRef.current = setInterval(() => setActive(a => (a + 1) % total), 3800);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, []);
+  }, [total]);
 
-  const site = WIP_SITES[active];
+  const site = PORTFOLIO_SITES[active];
 
   return (
     <div className="mt-16 md:mt-20">
@@ -278,13 +280,13 @@ function WipSites() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"
           style={{ background: "rgba(157,0,255,0.10)", color: "#9D00FF" }}
         >
-          <Hammer className="w-3.5 h-3.5" /> In costruzione
+          <Hammer className="w-3.5 h-3.5" /> Portfolio web
         </span>
         <h3 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
-          Siti web in lavorazione
+          Siti web realizzati & in lavorazione
         </h3>
         <p className="text-muted-foreground text-sm mt-2 max-w-md mx-auto">
-          Progetti attivi realizzati da CORAJE — presto online.
+          Progetti realizzati da CORAJE — online e in arrivo.
         </p>
       </div>
 
@@ -298,31 +300,53 @@ function WipSites() {
               key={site.img}
               src={site.img}
               alt={`Preview sito ${site.name} – realizzato da CORAJE Digital Marketing`}
-              className="w-full h-full object-cover object-top transition-opacity duration-500"
+              className="w-full h-full object-cover object-top"
               loading="lazy"
               decoding="async"
             />
             <div className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
               style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent)" }} />
-            <span
-              className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
-              style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block" />
-              In costruzione
-            </span>
+            {/* Badge: In costruzione vs Online */}
+            {site.wip ? (
+              <span
+                className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
+                style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block" />
+                In costruzione
+              </span>
+            ) : (
+              <span
+                className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
+                style={{ background: "rgba(0,120,60,0.70)", backdropFilter: "blur(6px)" }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-green-300 inline-block" />
+                Online
+              </span>
+            )}
           </div>
           <div className="flex items-center justify-between px-5 py-4">
             <div>
               <p className="font-bold text-foreground text-base leading-tight">{site.name}</p>
               <p className="text-muted-foreground text-xs mt-0.5">{site.desc}</p>
+              {!site.wip && site.url && (
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold mt-1 transition-colors"
+                  style={{ color: "#9D00FF" }}
+                >
+                  Visita il sito <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
-              {WIP_SITES.map((_, i) => (
+              {PORTFOLIO_SITES.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => go(i)}
-                  aria-label={`Vai a ${WIP_SITES[i].name}`}
+                  aria-label={`Vai a ${PORTFOLIO_SITES[i].name}`}
                   className="rounded-full transition-all duration-300"
                   style={{
                     width: i === active ? 20 : 8,
@@ -402,14 +426,6 @@ export function CaseStudies() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
           {B2B_CASES.map(c => (
             <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} />
-          ))}
-        </div>
-
-        {/* ── B2C ── */}
-        <SubLabel type="b2c" label="Attività locali & ristorazione" />
-        <div className="mb-4">
-          {B2C_CASES.map(c => (
-            <CaseCard key={c.id} c={c} onClick={() => setOpen(c)} featured />
           ))}
         </div>
 
