@@ -146,7 +146,7 @@ export function Story() {
                   <div className="flex items-center gap-3">
                     <picture>
                       <source srcSet="/jessica.webp" type="image/webp" />
-                      <img src="/jessica.png" alt="Jessica Roccia" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ ringColor: 'rgba(255,0,122,0.3)' }} />
+                      <img src="/jessica.png" alt="Jessica Roccia" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
                     </picture>
                     <div>
                       <p className="text-foreground font-bold text-sm"><em>Jessica</em> Roccia</p>
@@ -175,7 +175,7 @@ export function Story() {
           <div className="relative p-6 md:p-14">
             <p className="text-[#E8A0FF] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
             <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
-              Cosa faccio oggi
+              Lead Generation e Digital Marketing B2B: cosa faccio
             </h3>
             <p className="text-gray-300 text-base md:text-lg font-light mb-6 md:mb-8 max-w-xl">
               Aiuto aziende a fare una cosa semplice da dire, ma difficile da fare:

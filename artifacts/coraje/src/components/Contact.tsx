@@ -325,7 +325,7 @@ export function Contact() {
             <div className="mt-6 flex items-center gap-3">
               <picture>
                 <source srcSet="/jessica.webp" type="image/webp" />
-                <img src="/jessica.png" alt="Jessica" width="40" height="40"
+                <img src="/jessica.png" alt="Jessica Roccia – Consulente Digital Marketing CORAJE" width="40" height="40"
                   className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0"
                   style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
               </picture>

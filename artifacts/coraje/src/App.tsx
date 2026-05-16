@@ -171,7 +171,29 @@ function App() {
         </main>
 
         <footer className="bg-white text-gray-500 py-12 border-t border-gray-200">
-          <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="container mx-auto px-4 flex flex-col items-center gap-8">
+            {/* Keyword-rich internal navigation links */}
+            <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+              {[
+                { label: 'Lead Generation B2B', href: '#services' },
+                { label: 'Digital Marketing B2C', href: '#services' },
+                { label: 'Chi è CORAJE', href: '#chi-e-coraje' },
+                { label: 'Case Study', href: '#case-study' },
+                { label: 'Referenze Clienti', href: '#cases' },
+                { label: 'FAQ', href: '#faq' },
+                { label: 'Contatti', href: '#contact' },
+              ].map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="text-gray-500 hover:text-[#FF007A] transition-colors duration-200"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <CorajeLogo height={38} />
             </div>
@@ -225,9 +247,10 @@ function App() {
               </a>
             </div>
 
-            <p className="text-sm text-center md:text-right">
-              &copy; {new Date().getFullYear()} CORAJE. Tutti i diritti riservati.
-            </p>
+              <p className="text-sm text-center md:text-right">
+                &copy; {new Date().getFullYear()} CORAJE. Tutti i diritti riservati.
+              </p>
+            </div>
           </div>
         </footer>
       </div>

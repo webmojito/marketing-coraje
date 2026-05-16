@@ -78,7 +78,7 @@ export function References() {
         <div className="text-center mb-10 md:mb-14">
           <p className="text-[#C2006A] font-semibold uppercase tracking-widest text-sm mb-3">Cosa dicono</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
-            Referenze
+            Referenze Clienti – Digital Marketing e Lead Generation
           </h2>
           <p className="text-muted-foreground font-light text-lg max-w-xl mx-auto">
             Parole di chi ha scelto il coraggio di crescere, e ha lavorato con me per farlo.
