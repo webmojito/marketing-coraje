@@ -45,6 +45,12 @@ export function Story() {
             Nella vita ho sempre avuto un problema: la <em className="text-foreground font-semibold not-italic">curiosità</em>. Quella che ti porta a dire{" "}
             <span className="italic">"vediamo come funziona"</span> e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
           </p>
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
+          </p>
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-foreground">una questione di sopravvivenza.</strong>
+          </p>
         </div>
 
         {/* CORAJE card — same style as Co·ra / JE */}
@@ -170,9 +176,7 @@ export function Story() {
                     </div>
                   </div>
                   <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
-                    <p>Nella vita ho sempre avuto un problema: <strong className="text-foreground font-semibold">la curiosità.</strong> Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
-                    <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
-                    <p>Lavoro da anni nel digital marketing, tra aziende e agenzie strutturate in contesti multinazionali, soprattutto nel mondo B2B, dove la lead generation non è una moda, ma <strong className="text-foreground font-semibold">una questione di sopravvivenza.</strong></p>
+                    <p>Digital Marketing Strategist specializzata in Lead Generation B2B, LinkedIn Ads, Marketing Automation e strategie di crescita per aziende e startup.</p>
                   </div>
                 </div>
               )}
