@@ -31,6 +31,22 @@ export function Story() {
           Non è un acronimo.<br />
           <span className="gradient-text">È una storia.</span>
         </h2>
+        {/* Bio intro */}
+        <div className="max-w-2xl mx-auto mb-10 text-center space-y-4">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            Laureata in <strong className="text-foreground">Marketing e Ricerche di mercato</strong> presso{" "}
+            <a href="https://www.unipi.it/" target="_blank" rel="noopener noreferrer" className="font-semibold gradient-text hover:opacity-80 transition-opacity">Università di Pisa</a>,
+            con <strong className="text-foreground">Master in Digital Marketing</strong> presso{" "}
+            <a href="https://www.pin.unifi.it/" target="_blank" rel="noopener noreferrer" className="font-semibold gradient-text hover:opacity-80 transition-opacity">PIN di Prato</a>{" "}
+            e specializzazione in <strong className="text-foreground">Blockchain</strong> presso il{" "}
+            <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer" className="font-semibold gradient-text hover:opacity-80 transition-opacity">Politecnico di Milano</a>.
+          </p>
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            Nella vita ho sempre avuto un problema: la <em className="text-foreground font-semibold not-italic">curiosità</em>. Quella che ti porta a dire{" "}
+            <span className="italic">"vediamo come funziona"</span> e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
+          </p>
+        </div>
+
         {/* CORAJE card — same style as Co·ra / JE */}
         <div
           className="relative overflow-hidden rounded-2xl flex flex-col transition-all duration-300 mb-8 md:mb-10 max-w-3xl mx-auto w-full hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(255,0,122,0.12)] bg-card border border-border"
