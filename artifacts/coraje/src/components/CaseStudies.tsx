@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Code2, ShieldCheck, Utensils } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Code2, ShieldCheck, Utensils, Hammer } from "lucide-react";
 import type { ComponentType, SVGProps, CSSProperties } from "react";
 
 type LucideIcon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
@@ -377,6 +377,119 @@ function MarrakechCard() {
   );
 }
 
+/* ─── Siti in costruzione slideshow ─────────────────────────────── */
+const WIP_SITES = [
+  { name: "SalsaFactory",  img: "/preview-salsafactory.png",  desc: "Scuola di ballo – landing page & promozioni" },
+  { name: "Apinath",       img: "/preview-apinath.png",       desc: "E-commerce miele di Sardegna" },
+  { name: "Turini Rental", img: "/preview-turini-rental.png", desc: "Servizio NCC premium in Toscana" },
+];
+
+function WipSites() {
+  const [active, setActive] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const go = (i: number) => {
+    setActive((i + WIP_SITES.length) % WIP_SITES.length);
+  };
+
+  useEffect(() => {
+    timerRef.current = setInterval(() => setActive(a => (a + 1) % WIP_SITES.length), 3800);
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, []);
+
+  const site = WIP_SITES[active];
+
+  return (
+    <div className="mt-14 md:mt-20">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"
+          style={{ background: "rgba(157,0,255,0.10)", color: "#9D00FF" }}>
+          <Hammer className="w-3.5 h-3.5" /> In costruzione
+        </span>
+        <h3 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
+          Siti web in lavorazione
+        </h3>
+        <p className="text-muted-foreground text-sm mt-2 max-w-md mx-auto">
+          Progetti attivi realizzati da CORAJE — presto online.
+        </p>
+      </div>
+
+      {/* Slideshow */}
+      <div className="relative max-w-3xl mx-auto">
+        {/* Card */}
+        <div
+          className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-all duration-500"
+          style={{ boxShadow: "0 4px 32px rgba(157,0,255,0.10)" }}
+        >
+          {/* Screenshot */}
+          <div className="relative overflow-hidden" style={{ aspectRatio: "16/7" }}>
+            <img
+              key={site.img}
+              src={site.img}
+              alt={`Preview sito ${site.name} – realizzato da CORAJE Digital Marketing`}
+              className="w-full h-full object-cover object-top transition-opacity duration-500"
+              style={{ opacity: 1 }}
+              loading="lazy"
+              decoding="async"
+            />
+            {/* Gradient overlay bottom */}
+            <div className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+              style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent)" }} />
+            {/* Badge overlay */}
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
+              style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block" />
+              In costruzione
+            </span>
+          </div>
+
+          {/* Info row */}
+          <div className="flex items-center justify-between px-5 py-4">
+            <div>
+              <p className="font-bold text-foreground text-base leading-tight">{site.name}</p>
+              <p className="text-muted-foreground text-xs mt-0.5">{site.desc}</p>
+            </div>
+            {/* Dot nav */}
+            <div className="flex items-center gap-1.5">
+              {WIP_SITES.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => go(i)}
+                  aria-label={`Vai a ${WIP_SITES[i].name}`}
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: i === active ? 20 : 8,
+                    height: 8,
+                    background: i === active ? "#9D00FF" : "rgba(157,0,255,0.25)",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Arrow prev */}
+        <button
+          onClick={() => go(active - 1)}
+          aria-label="Progetto precedente"
+          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 md:-translate-x-6 w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-sm hover:border-[#9D00FF] transition-all"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        {/* Arrow next */}
+        <button
+          onClick={() => go(active + 1)}
+          aria-label="Progetto successivo"
+          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 md:translate-x-6 w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center shadow-sm hover:border-[#9D00FF] transition-all"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Mobile carousel dots ──────────────────────────────────────── */
 function CarouselDots({ total, active, onGo, accentColor }: { total: number; active: number; onGo: (i: number) => void; accentColor: string }) {
   return (
@@ -491,6 +604,8 @@ export function CaseStudies() {
           </div>
           <MarrakechCard />
         </div>
+
+        <WipSites />
 
       </div>
     </section>
