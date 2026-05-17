@@ -211,7 +211,7 @@ function App() {
               <a
                 href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label="LinkedIn"
                 className="w-11 h-11 rounded-full flex items-center justify-center transition-colors group"
                 style={{ background: 'rgba(255,255,255,0.07)' }}

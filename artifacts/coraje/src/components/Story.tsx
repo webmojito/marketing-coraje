@@ -176,7 +176,13 @@ export function Story() {
                     </div>
                   </div>
                   <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
-                    <p>Laureata in Marketing e Ricerche di mercato presso Università di Pisa, con Master in Digital Marketing presso PIN di Prato e specializzazione in Blockchain presso il Politecnico di Milano.</p>
+                    <p>Laureata in Marketing e Ricerche di mercato presso la{' '}
+                      <a href="https://www.unipi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Pisa</a>
+                      , con Master in Digital Marketing presso{' '}
+                      <a href="https://www.pin.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">PIN di Prato</a>
+                      {' '}e specializzazione in Blockchain presso il{' '}
+                      <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Politecnico di Milano</a>
+                      .</p>
                     <p>Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
                     <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
                   </div>
