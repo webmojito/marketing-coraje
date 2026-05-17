@@ -175,8 +175,10 @@ export function Story() {
                       <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
                     </div>
                   </div>
-                  <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
-                    <p>Digital Marketing Strategist specializzata in Lead Generation B2B, LinkedIn Ads, Marketing Automation e strategie di crescita per aziende e startup.</p>
+                  <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
+                    <p>Laureata in Marketing e Ricerche di mercato presso Università di Pisa, con Master in Digital Marketing presso PIN di Prato e specializzazione in Blockchain presso il Politecnico di Milano.</p>
+                    <p>Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
+                    <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
                   </div>
                 </div>
               )}
