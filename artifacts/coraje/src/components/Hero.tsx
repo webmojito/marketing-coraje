@@ -10,54 +10,7 @@ function mkStar(W: number, H: number): Star {
   return { x: (Math.random()-0.5)*W*2.5, y: (Math.random()-0.5)*H*2.5, z: Math.random()*W, pz: 0 };
 }
 
-const SUBTITLE        = "DIGITAL MARKETING & LEAD GENERATION";
-const SCRAMBLE_CHARS  = "abcdefghijklmnopqrstuvwxyz0123456789@#$!?";
-
-function ScrambleWord({ text, startDelay, gradient }: { text: string; startDelay: number; gradient: boolean }) {
-  const [display, setDisplay] = useState('');
-  const [visible, setVisible] = useState(false);
-  const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const totalFrames = 16;
-
-    const t = setTimeout(() => {
-      setVisible(true);
-      tickRef.current = setInterval(() => {
-        frame++;
-        const lockedAt = Math.floor((frame / totalFrames) * text.length);
-        const next = text
-          .split('')
-          .map((ch, i) =>
-            i < lockedAt
-              ? ch
-              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
-          )
-          .join('');
-        setDisplay(next);
-        if (frame >= totalFrames) {
-          if (tickRef.current) clearInterval(tickRef.current);
-          setDisplay(text);
-        }
-      }, 30);
-    }, startDelay);
-
-    return () => {
-      clearTimeout(t);
-      if (tickRef.current) clearInterval(tickRef.current);
-    };
-  }, [text, startDelay]);
-
-  return (
-    <span
-      className={`inline-block ${gradient ? 'gradient-text-shimmer' : 'text-white'}`}
-      style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.15s ease' }}
-    >
-      {display}
-    </span>
-  );
-}
+const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
 
 export function Hero() {
   const canvasRef   = useRef<HTMLCanvasElement>(null);
@@ -70,7 +23,6 @@ export function Hero() {
   /* DOM refs — updated directly to avoid re-renders */
   const orb1Ref     = useRef<HTMLDivElement>(null);
   const orb2Ref     = useRef<HTMLDivElement>(null);
-  const orb3Ref     = useRef<HTMLDivElement>(null);
   const contentRef  = useRef<HTMLDivElement>(null);
   const btnWrapRef  = useRef<HTMLDivElement>(null);
 
@@ -128,7 +80,7 @@ export function Hero() {
       return;
     }
     canvas.style.display = '';
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: false });
     if (!ctx) return;
 
     const resize = () => {
@@ -154,8 +106,6 @@ export function Hero() {
           orb1Ref.current.style.transform = `translate(${s.x*-28}px,${s.y*-28}px)`;
         if (orb2Ref.current)
           orb2Ref.current.style.transform = `translate(${s.x*28}px,${s.y*28}px)`;
-        if (orb3Ref.current)
-          orb3Ref.current.style.transform = `translate(${s.x*-18}px,${s.y*-18}px)`;
       }
 
       ctx.fillStyle = 'rgba(0,0,0,0.26)';
@@ -188,22 +138,6 @@ export function Hero() {
   }, [typeIdx]);
 
   const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
-
-  /* Words */
-  const words: { text: string; gradient: boolean; br?: boolean; delay: number }[] = [
-    { text: 'Strategie',   gradient: false, delay: 400  },
-    { text: 'di',          gradient: false, delay: 500  },
-    { text: 'lead',        gradient: false, delay: 580  },
-    { text: 'generation',  gradient: false, delay: 670,  br: true },
-    { text: 'per',         gradient: false, delay: 760  },
-    { text: 'aziende',     gradient: false, delay: 840  },
-    { text: 'che',         gradient: false, delay: 910  },
-    { text: 'hanno',       gradient: false, delay: 970  },
-    { text: 'il',          gradient: false, delay: 1030 },
-    { text: 'coraggio',    gradient: true,  delay: 1100, br: true },
-    { text: 'di',          gradient: false, delay: 1260 },
-    { text: 'crescere.',   gradient: false, delay: 1340 },
-  ];
 
   /* Orb blur: minimal, very subtle */
   const orbBlur = isMobile ? '120px' : '260px';

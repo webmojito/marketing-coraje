@@ -134,7 +134,7 @@ function FaqItem({ q, a, type, index }: { q: string; a: string; type: FaqType; i
 export function FAQ() {
   const [filter, setFilter] = useState<FaqFilter>("b2b");
 
-  const visible = FAQS.filter(({ type }) => type === filter);
+  const visible = FAQS.filter(({ type }) => type === filter || type === 'all');
 
   return (
     <section

@@ -526,14 +526,9 @@ section[id] {
 
 /* ── Tap target minimo 44px per accessibilità touch ── */
 @media (max-width: 767px) {
-  button, a, [role="button"] {
+  button:not(.touch-exempt), a:not(.touch-exempt), [role="button"]:not(.touch-exempt) {
     min-height: 44px;
     touch-action: manipulation;
-  }
-  /* Eccezione: elementi decorativi o inline che non devono cambiare altezza */
-  button.rounded-full[style*="width: 8px"],
-  button.rounded-full[style*="width: 20px"] {
-    min-height: unset;
   }
 }
 

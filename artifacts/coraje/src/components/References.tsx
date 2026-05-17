@@ -178,7 +178,7 @@ export function References() {
                     <button
                       key={i}
                       onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setAnimKey(k => k + 1); setPaused(true); }}
-                      className="h-2 rounded-full transition-all duration-300"
+                      className="touch-exempt h-2 rounded-full transition-all duration-300"
                       style={{
                         width: i === current ? '2rem' : '0.5rem',
                         background: i === current ? 'linear-gradient(90deg, #FF007A, #9D00FF)' : 'rgba(255,255,255,0.18)',
