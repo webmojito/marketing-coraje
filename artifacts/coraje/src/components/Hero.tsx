@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
 const NUM_STARS        = 200;
@@ -205,16 +205,16 @@ export function Hero() {
     { text: 'crescere.',   gradient: false, delay: 1340 },
   ];
 
-  /* Orb blur: lighter on mobile */
-  const orbBlur = isMobile ? '100px' : '220px';
-  const orbOpacity = isMobile ? 0.20 : 0.30;
+  /* Orb blur: minimal, very subtle */
+  const orbBlur = isMobile ? '120px' : '260px';
+  const orbOpacity = isMobile ? 0.10 : 0.14;
 
   return (
     <section
       id="home"
       aria-label="Hero CORAJE"
       className="min-h-[88dvh] md:min-h-[100dvh] pt-16 md:pt-20 pb-10 md:pb-0 flex items-center justify-center bg-black relative overflow-hidden"
-      style={{ perspective: '1200px', contain: 'layout paint' }}
+      style={{ contain: 'layout paint' }}
     >
       {/* Starfield */}
       <canvas
@@ -223,82 +223,70 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Nebula orbs */}
+      {/* Nebula orbs — very subtle for minimal look */}
       <div className="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
         <div
           ref={orb1Ref}
-          className="absolute top-[-22%] right-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF] rounded-full"
+          className="absolute top-[-30%] right-[-20%] w-[70%] h-[70%] rounded-full bg-gradient-to-br from-[#FF007A] to-[#9D00FF]"
           style={{
             filter: `blur(${orbBlur})`,
             opacity: orbOpacity,
-            animation: reducedMotion.current ? 'none' : 'hero-orb-1 10s ease-in-out infinite',
+            animation: reducedMotion.current ? 'none' : 'hero-orb-1 12s ease-in-out infinite',
             willChange: 'transform',
           }}
         />
         <div
           ref={orb2Ref}
-          className="absolute bottom-[-22%] left-[-12%] w-[65%] h-[65%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00]"
+          className="absolute bottom-[-30%] left-[-20%] w-[70%] h-[70%] rounded-full bg-gradient-to-tr from-[#9D00FF] to-[#FF5E00]"
           style={{
             filter: `blur(${orbBlur})`,
             opacity: orbOpacity,
-            animation: reducedMotion.current ? 'none' : 'hero-orb-2 13s ease-in-out infinite',
+            animation: reducedMotion.current ? 'none' : 'hero-orb-2 15s ease-in-out infinite',
             willChange: 'transform',
           }}
         />
-        {!isMobile && (
-          <div
-            ref={orb3Ref}
-            className="absolute top-[28%] left-[12%] w-[32%] h-[32%] rounded-full bg-gradient-to-br from-[#FF5E00] to-[#FF007A]"
-            style={{
-              filter: 'blur(180px)',
-              opacity: 0.14,
-              animation: reducedMotion.current ? 'none' : 'hero-orb-3 8s ease-in-out infinite',
-              willChange: 'transform',
-            }}
-          />
-        )}
       </div>
 
-      {/* Perspective grid floor — desktop only */}
-      {!isMobile && (
-        <div
-          className="absolute z-[2] pointer-events-none"
-          aria-hidden="true"
-          style={{
-            bottom:'-3%', left:'-20%', right:'-20%', height:'50%',
-            backgroundImage:
-              'repeating-linear-gradient(transparent,transparent calc(55px - 1px),rgba(255,0,122,0.10) calc(55px - 1px),rgba(255,0,122,0.10) 55px),' +
-              'repeating-linear-gradient(90deg,transparent,transparent calc(55px - 1px),rgba(157,0,255,0.07) calc(55px - 1px),rgba(157,0,255,0.07) 55px)',
-            transform:'perspective(480px) rotateX(74deg)',
-            maskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
-            WebkitMaskImage:'linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 75%)',
-          }}
-        />
-      )}
-
-      {/* Vignette */}
+      {/* Vignette — stronger for minimal feel */}
       <div
         className="absolute inset-0 z-[4] pointer-events-none"
         aria-hidden="true"
-        style={{ background:'radial-gradient(ellipse at 50% 42%,transparent 32%,rgba(0,0,0,0.88) 100%)' }}
+        style={{ background:'radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(0,0,0,0.92) 100%)' }}
       />
 
       {/* ════ CONTENT ════ */}
       <div
         ref={contentRef}
-        className="container mx-auto px-6 z-10 flex flex-col items-stretch text-center text-white relative"
-        style={{ transformStyle: isMobile ? 'flat' : 'preserve-3d' }}
+        className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative gap-6 md:gap-8"
       >
-        {/* Badge typewriter */}
-        <div style={{ transform:'translateZ(10px)', marginBottom:'clamp(1rem, 3vw, 2.5rem)' }}>
+        {/* Logo — main hero visual */}
+        <div style={{ animation: 'fadeIn 0.9s ease 0.1s both' }}>
+          <picture>
+            <source srcSet="/coraje-logo-black.webp" type="image/webp" />
+            <img
+              src="/coraje-logo-black.png"
+              alt="CORAJE — Strategia · Creatività · Risultati"
+              style={{
+                width: 'clamp(260px, 52vw, 520px)',
+                height: 'auto',
+                display: 'block',
+              }}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+
+        {/* Typewriter tagline */}
+        <div style={{ animation: 'fadeIn 0.8s ease 0.5s both', opacity: 0 }}>
           <span
-            className="inline-flex flex-wrap items-center gap-2 px-4 md:px-5 py-2 rounded-full text-[0.60rem] md:text-xs font-semibold tracking-[0.12em] md:tracking-[0.22em] uppercase max-w-[90vw] justify-center"
-            style={{ color:'rgba(255,255,255,0.80)' }}
+            className="inline-flex flex-wrap items-center gap-2 text-[0.62rem] md:text-xs font-semibold tracking-[0.18em] md:tracking-[0.26em] uppercase justify-center"
+            style={{ color:'rgba(255,255,255,0.50)' }}
           >
             <svg
-              viewBox="0 0 24 24" fill="none" stroke="#9D00FF"
+              viewBox="0 0 24 24" fill="none" stroke="#FF007A"
               strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-              className="w-3.5 h-3.5 shrink-0 hero-arrow"
+              className="w-3 h-3 shrink-0"
               aria-hidden="true"
             >
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -309,48 +297,35 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Headline */}
-        <h1
-          aria-label="Strategie di lead generation per aziende che hanno il coraggio di crescere."
-          className="font-bold tracking-tight w-full self-stretch flex flex-wrap justify-center items-baseline"
-          style={{ fontSize:'clamp(1.6rem,7vw,4rem)', lineHeight:1.18, marginBottom:'0.5rem', gap:'0.12em 0.3em' }}
-        >
-          {words.map((w, i) => (
-            <Fragment key={i}>
-              <ScrambleWord text={w.text} startDelay={w.delay} gradient={w.gradient} />
-              {w.br && <span className="hidden md:block" style={{ flexBasis:'100%', height:0 }} aria-hidden="true" />}
-            </Fragment>
-          ))}
-        </h1>
-
         {/* CTA */}
         <div
           ref={btnWrapRef}
           style={{
-            transform: 'translateZ(80px)',
             transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)',
-            marginTop:'clamp(1.25rem, 4vw, 2.5rem)',
+            animation: 'fadeIn 0.8s ease 0.9s both',
+            opacity: 0,
           }}
         >
           <Button
             ref={btnRef}
             size="lg"
             onClick={scrollToContact}
-            className="hero-glow-btn hero-btn-sweep rounded-full px-9 md:px-12 py-5 md:py-6 text-base md:text-lg font-bold border-2 relative overflow-hidden"
+            className="hero-glow-btn rounded-full px-10 md:px-14 py-5 md:py-6 text-sm md:text-base font-bold border relative overflow-hidden tracking-wider uppercase"
             style={{
               color: btnHover ? '#fff' : '#FF007A',
-              borderColor:'#FF007A',
-              background: btnHover ? '#FF007A' : 'rgba(255,0,122,0.10)',
+              borderColor: 'rgba(255,0,122,0.50)',
+              background: btnHover ? '#FF007A' : 'transparent',
+              letterSpacing: '0.10em',
               boxShadow: btnHover
-                ? '0 0 60px rgba(255,0,122,0.75),0 0 130px rgba(255,0,122,0.35),0 0 220px rgba(157,0,255,0.2)'
-                : '0 0 34px rgba(255,0,122,0.32)',
+                ? '0 0 60px rgba(255,0,122,0.60),0 0 120px rgba(255,0,122,0.25)'
+                : '0 0 24px rgba(255,0,122,0.20)',
               transition:'background 0.3s ease,color 0.3s ease,box-shadow 0.35s ease',
             }}
             onMouseEnter={() => setBtnHover(true)}
             onMouseLeave={() => setBtnHover(false)}
             data-testid="hero-cta"
           >
-            <span className="relative z-10">Parliamo di Strategia</span>
+            Parliamo di Strategia
           </Button>
         </div>
       </div>
@@ -360,14 +335,14 @@ export function Hero() {
         <button
           onClick={() => document.getElementById('chi-e-coraje')?.scrollIntoView({ behavior: 'smooth' })}
           aria-label="Scorri verso il basso"
-          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-60"
-          style={{ animation: 'fadeIn 0.8s ease 2s both' }}
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1"
+          style={{ animation: 'fadeIn 0.8s ease 2s both', opacity: 0 }}
         >
-          <span className="text-[10px] font-semibold tracking-widest uppercase text-white/70">Scopri</span>
+          <span className="text-[9px] font-semibold tracking-[0.20em] uppercase" style={{ color: 'rgba(255,255,255,0.35)' }}>Scopri</span>
           <svg
-            viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"
+            viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5"
             strokeLinecap="round" strokeLinejoin="round"
-            className="w-5 h-5"
+            className="w-4 h-4"
             style={{ animation: 'float 2s ease-in-out infinite' }}
           >
             <path d="M12 5v14M5 12l7 7 7-7" />
