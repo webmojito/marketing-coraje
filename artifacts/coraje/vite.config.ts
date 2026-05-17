@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import type { Connect } from "vite";
 
 const rawPort = process.env.PORT;
 
@@ -26,12 +27,35 @@ if (!basePath) {
   );
 }
 
+function cacheHeadersMiddleware(): Connect.NextHandleFunction {
+  return (req, res, next) => {
+    const url = req.url ?? '';
+    if (/\/assets\/[^/]+-[a-f0-9]{8,}\.(js|css)$/.test(url)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.(png|jpg|jpeg|webp|svg|ico|woff2?)(\?.*)?$/.test(url)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    } else if (url.endsWith('.html') || url === '/' || url === '') {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    }
+    next();
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    {
+      name: 'cache-headers',
+      configureServer(server) {
+        server.middlewares.use(cacheHeadersMiddleware());
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use(cacheHeadersMiddleware());
+      },
+    },
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
@@ -83,7 +107,7 @@ export default defineConfig({
       },
     },
     minify: 'esbuild',
-    target: 'es2020',
+    target: 'es2022',
     reportCompressedSize: false,
     chunkSizeWarningLimit: 600,
   },
