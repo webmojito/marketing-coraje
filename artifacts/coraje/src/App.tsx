@@ -117,7 +117,7 @@ function App() {
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
             className="relative border-b"
-            style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(45,55,72,0.55)' }}
+            style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
             <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
               <p

@@ -116,32 +116,34 @@
 }
 
 .dark {
-  --background: 217 23% 10%;
-  --foreground: 0 0% 98%;
+  /* Near-black with micro violet tint — flows seamlessly into the black navbar/footer */
+  --background: 240 10% 5%;      /* #0c0c13 */
+  --foreground: 0 0% 96%;
 
-  --border: 217 23% 20%;
-  --input: 217 23% 20%;
+  --border: 240 8% 17%;          /* #262630 */
+  --input: 240 8% 16%;
   --ring: 320 100% 50%;
 
-  --card: 217 23% 13%;
-  --card-foreground: 0 0% 98%;
-  --card-border: 217 23% 20%;
+  --card: 240 8% 9%;             /* #131218 — slightly elevated */
+  --card-foreground: 0 0% 96%;
+  --card-border: 240 8% 18%;
 
-  --popover: 217 23% 13%;
-  --popover-foreground: 0 0% 98%;
-  --popover-border: 217 23% 20%;
+  --popover: 240 8% 9%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 240 8% 18%;
 
-  --primary: 331 100% 50%;
+  --primary: 331 100% 50%;       /* #FF007A — unchanged */
   --primary-foreground: 0 0% 100%;
   --primary-border: 331 100% 44%;
 
-  --secondary: 217 23% 23%;
-  --secondary-foreground: 0 0% 98%;
-  --secondary-border: 217 23% 30%;
+  --secondary: 240 8% 18%;
+  --secondary-foreground: 0 0% 96%;
+  --secondary-border: 240 8% 25%;
 
-  --muted: 217 23% 18%;
-  --muted-foreground: 215 20% 65%;
-  --muted-border: 217 23% 25%;
+  --muted: 240 8% 12%;           /* #181620 */
+  --muted-foreground: 220 14% 60%;
+
+  --muted-border: 240 8% 22%;
 
   --accent: 340 100% 60%;
   --accent-foreground: 0 0% 100%;
@@ -575,4 +577,68 @@ img[loading="lazy"] {
 [id*="iubenda"][id*="btn"] {
   left: 16px !important;
   right: auto !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION AMBIENT BACKGROUNDS — "dark cosmos" rhythm
+   Unlayered CSS wins over @layer utilities (Tailwind)
+   so these override bg-background / bg-muted/* classes.
+   ══════════════════════════════════════════════════════ */
+
+/* Story — sottile nebula magenta angolo in alto a destra */
+#story {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255,0,122,0.055) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 0% 100%, rgba(157,0,255,0.04) 0%, transparent 55%),
+    hsl(var(--background));
+}
+
+/* Servizi — nebula ciano/viola ai lati per il feel "tecnologico" */
+#services {
+  background:
+    radial-gradient(ellipse 55% 60% at 0% 50%, rgba(0,200,210,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 50% at 100% 50%, rgba(157,0,255,0.05) 0%, transparent 50%),
+    hsl(var(--background));
+}
+
+/* Case Study — viola nebula in alto a destra */
+#case-study {
+  background:
+    radial-gradient(ellipse 65% 55% at 85% 15%, rgba(157,0,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 15% 85%, rgba(255,0,122,0.04) 0%, transparent 50%),
+    hsl(var(--background));
+}
+
+/* Referenze — nebula blu profonda per contrasto */
+#cases {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 50%, rgba(30,80,200,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 80%, rgba(157,0,255,0.04) 0%, transparent 50%),
+    hsl(var(--background));
+}
+
+/* FAQ — magenta sottile in alto a destra, viola in basso a sinistra */
+#faq {
+  background:
+    radial-gradient(ellipse 55% 55% at 85% 20%, rgba(255,0,122,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 15% 80%, rgba(157,0,255,0.04) 0%, transparent 50%),
+    hsl(var(--background));
+}
+
+/* Contatti — arancione caldo dall'alto, crea calore e invito all'azione */
+#contact {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(255,94,0,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 80% 100%, rgba(255,0,122,0.04) 0%, transparent 50%),
+    hsl(var(--background));
+}
+
+/* Sottili divisori visivi tra sezioni */
+#story,
+#services,
+#case-study,
+#cases,
+#faq,
+#contact {
+  border-top: 1px solid rgba(255,255,255,0.04);
 }
