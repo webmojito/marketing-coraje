@@ -179,7 +179,7 @@ function App() {
                 { label: 'Digital Marketing B2C', href: '#services' },
                 { label: 'Chi è CORAJE', href: '#chi-e-coraje' },
                 { label: 'Case Study', href: '#case-study' },
-                { label: 'Referenze Clienti', href: '#cases' },
+                { label: 'Referenze', href: '#cases' },
                 { label: 'FAQ', href: '#faq' },
                 { label: 'Contatti', href: '#contact' },
               ].map(({ label, href }) => (
