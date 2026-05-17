@@ -197,7 +197,7 @@ export function Hero() {
         <h1
           className="font-extrabold leading-[1.08] tracking-tight text-white text-center"
           style={{
-            fontSize: 'clamp(2.2rem, 6.5vw, 5rem)',
+            fontSize: 'clamp(1.55rem, 4.2vw, 3.4rem)',
             animation: 'fadeIn 0.9s ease 0.1s both',
           }}
         >
