@@ -193,23 +193,29 @@ export function Hero() {
         ref={contentRef}
         className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative gap-6 md:gap-8"
       >
-        {/* Logo — main hero visual */}
-        <div style={{ animation: 'fadeIn 0.9s ease 0.1s both' }}>
-          <picture>
-            <source srcSet="/coraje-logo-black.webp" type="image/webp" />
-            <img
-              src="/coraje-logo-black.png"
-              alt="CORAJE — Strategia · Creatività · Risultati"
-              style={{
-                width: 'clamp(260px, 52vw, 520px)',
-                height: 'auto',
-                display: 'block',
-              }}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
+        {/* Hero headline */}
+        <h1
+          className="font-extrabold leading-[1.08] tracking-tight text-white text-center"
+          style={{
+            fontSize: 'clamp(2.2rem, 6.5vw, 5rem)',
+            animation: 'fadeIn 0.9s ease 0.1s both',
+          }}
+        >
+          Strategie di lead generation<br />
+          per aziende che hanno il{' '}
+          <span
+            style={{
+              background: 'linear-gradient(90deg, #FF5E00, #FF007A)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            coraggio
+          </span>
+          <br />
+          di crescere.
+        </h1>
 
         {/* Typewriter tagline */}
         <div style={{ animation: 'fadeIn 0.8s ease 0.5s both', opacity: 0 }}>

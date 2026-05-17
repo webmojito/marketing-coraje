@@ -195,16 +195,7 @@ function App() {
 
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <picture>
-                <source srcSet="/coraje-logo-black.webp" type="image/webp" />
-                <img
-                  src="/coraje-logo-black.png"
-                  alt="CORAJE Digital Marketing"
-                  style={{ width: 'clamp(120px, 18vw, 160px)', height: 'auto', display: 'block' }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <CorajeLogo height={40} />
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
