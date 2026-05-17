@@ -121,14 +121,14 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <CorajeLogo height={40} />
+            <CorajeLogo height={54} />
           </div>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1 font-medium">
             <button
               onClick={() => scrollTo('story')}
-              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
+              className={`text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'story' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'story' ? '#FF007A' : 'rgba(255,255,255,0.72)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF007A'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'story' ? '#FF007A' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
@@ -140,7 +140,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
             <div ref={servicesRef} className="relative">
               <button
                 onClick={() => setServicesOpen(v => !v)}
-                className="inline-flex items-center gap-1.5 text-sm px-3 py-2 rounded-lg font-semibold transition-all duration-300"
+                className="inline-flex items-center gap-1.5 text-base px-3 py-2 rounded-lg font-semibold transition-all duration-300"
                 style={{ color: cur.color, background: isServicesActive ? cur.bg : servicesOpen ? cur.bg : 'transparent' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = cur.bg; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = isServicesActive || servicesOpen ? cur.bg : 'transparent'; }}
@@ -183,7 +183,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
             <button
               onClick={() => scrollTo('case-study')}
-              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
+              className={`text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'case-study' ? '#FF5E00' : 'rgba(255,255,255,0.72)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF5E00'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.12)'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
@@ -194,7 +194,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
             <button
               onClick={() => scrollTo('cases')}
-              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}
+              className={`text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'cases' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'cases' ? '#0A66C2' : 'rgba(255,255,255,0.72)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0A66C2'; (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.12)'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
@@ -205,7 +205,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
             <button
               onClick={() => scrollTo('faq')}
-              className={`text-sm px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'faq' ? 'font-semibold' : ''}`}
+              className={`text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium ${activeSection === 'faq' ? 'font-semibold' : ''}`}
               style={{ color: activeSection === 'faq' ? '#9D00FF' : 'rgba(255,255,255,0.72)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#9D00FF'; (e.currentTarget as HTMLElement).style.background = 'rgba(157,0,255,0.12)'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'faq' ? '#9D00FF' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
