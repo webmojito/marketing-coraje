@@ -8,6 +8,7 @@ interface CaseStudy {
   tag: string;
   photo: string;
   photoAlt: string;
+  photoPosition?: string;
   description: string;
   results: string[];
   url?: string;
@@ -59,6 +60,7 @@ const B2B_CASES: CaseStudy[] = [
     tag: "MARKETING AUTOMATION · CYBERSECURITY",
     photo: "/cybersecurity-pipeline.png",
     photoAlt: "Marketing Automation – Trasformare dati in pipeline per la Cybersecurity – CORAJE",
+    photoPosition: "center 25%",
     description:
       "Sistema avanzato di marketing automation per trasformare un database grezzo in pipeline qualificata: segmentazione per buyer persona, funnel TOFU/MOFU/BOFU e lead scoring multi-step.",
     results: [
@@ -75,6 +77,7 @@ const B2B_CASES: CaseStudy[] = [
     tag: "BLOCKCHAIN · GREEN TECH · STARTUP",
     photo: "/altrefiamme-logo.png",
     photoAlt: "Altrefiamme – biomassa legnosa e Blockchain – case study CORAJE Digital Marketing",
+    photoPosition: "center 30%",
     description:
       "Da Marketing Strategist in Altrefiamme: posizionamento e racconto di un progetto di Digital Transformation per la filiera della biomassa legnosa — tracciabilità Blockchain, IoT e Web3 per un settore più sostenibile e trasparente.",
     results: [
@@ -136,7 +139,7 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
           className="relative shrink-0 md:w-5/12"
           style={{ height: 200, minHeight: 200 }}
         >
-          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover object-center" />
+          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: c.photoPosition ?? 'center' }} />
           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.92) 38%, rgba(10,12,30,0.12) 100%)" }} />
           <div className="absolute bottom-4 left-4 right-4">
             <span
