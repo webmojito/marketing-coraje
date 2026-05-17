@@ -61,7 +61,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/scheduler')) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
             return 'vendor-react';
           }
           if (id.includes('node_modules/lucide-react')) {
@@ -70,8 +70,11 @@ export default defineConfig({
           if (id.includes('node_modules/@radix-ui')) {
             return 'vendor-radix';
           }
-          if (id.includes('node_modules/zod') || id.includes('node_modules/@hookform')) {
+          if (id.includes('node_modules/zod') || id.includes('node_modules/@hookform') || id.includes('node_modules/react-hook-form')) {
             return 'vendor-forms';
+          }
+          if (id.includes('node_modules/@tanstack')) {
+            return 'vendor-query';
           }
         },
         chunkFileNames: 'assets/[name]-[hash].js',

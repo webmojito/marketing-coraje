@@ -1,0 +1,49 @@
+Il rapporto di contrasto tra i colori di sfondo e primo piano non è sufficiente.
+Il testo a basso contrasto è difficile, se non impossibile, da leggere per molti utenti. Scopri come fornire un contrasto cromatico sufficiente.
+Elementi respinti
+section#services > div.container > div.mt-6 > a.inline-flex
+<a href="#contact" class="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold …" style="background: rgb(0, 194, 203); --glow-color: rgba(0,194,203,0.12);">
+div.relative > div.flex > div > a.inline-flex
+<a href="https://turinirentaldriver-v3.artigianodigitale.tech/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold mt-1 transition-c…" style="color: rgb(157, 0, 255);">
+Preview sito Turini Rental – realizzato da CORAJE Digital Marketing
+<div class="relative overflow-hidden rounded-2xl border border-border bg-card shadow-md" style="box-shadow: rgba(157, 0, 255, 0.1) 0px 4px 32px;">
+section#faq > div.container > div.flex > button.inline-flex
+<button class="inline-flex items-center text-xs font-semibold px-4 py-2 rounded-full bord…" style="background: rgb(255, 0, 122); color: rgb(255, 255, 255);">
+div.flex > div.bg-card > div.flex > a.flex-1
+<a href="https://wa.me/393457020270" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe…">
+div.flex > div.bg-card > div.flex > a.flex-1
+<a href="tel:+393457020270" class="flex-1 flex items-center justify-center gap-2 border-2 font-semibold px-4 …" style="color: rgb(255, 0, 122); border-color: rgb(255, 0, 122);">
+Jessica Roccia
+<div class="bg-card border rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm flex flex-c…" style="border-color: hsl(var(--border));">
+Lead Generation B2B
+<a href="#services" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+Digital Marketing B2C
+<a href="#services" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+Chi è CORAJE
+<a href="#chi-e-coraje" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+Case Study
+<a href="#case-study" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+Referenze
+<a href="#cases" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+FAQ
+<a href="#faq" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+Contatti
+<a href="#contact" class="text-white/45 hover:text-[#FF007A] transition-colors duration-200">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
+© 2026 CORAJE. Tutti i diritti riservati.
+<p class="text-sm text-center md:text-right" style="color: rgba(255, 255, 255, 0.3);">
+Lead Generation B2B Digital Marketing B2C Chi è CORAJE Case Study Referenze FAQ…
+<footer class="bg-black text-white/50 py-12 border-t border-white/10">
