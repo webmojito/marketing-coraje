@@ -414,7 +414,7 @@ function WipSites() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[11px] font-semibold mt-1 transition-colors"
-                  style={{ color: "#9D00FF" }}
+                  style={{ color: "#b855ff" }}
                 >
                   {site.wip ? "Visita l'anteprima" : "Visita il sito"} <ExternalLink className="w-3 h-3" />
                 </a>

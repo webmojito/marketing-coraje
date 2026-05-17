@@ -545,7 +545,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
+              className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-gray-900 transition-all duration-300 hover:scale-105 anim-pulse-glow"
               style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
             >
               Vuoi ottenere più risultati?

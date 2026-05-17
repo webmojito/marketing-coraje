@@ -186,7 +186,7 @@ function App() {
                 <a
                   key={label}
                   href={href}
-                  className="text-white/45 hover:text-[#FF007A] transition-colors duration-200"
+                  className="text-white/65 hover:text-[#FF007A] transition-colors duration-200"
                 >
                   {label}
                 </a>
@@ -257,7 +257,7 @@ function App() {
               </a>
             </div>
 
-              <p className="text-sm text-center md:text-right" style={{ color: 'rgba(255,255,255,0.30)' }}>
+              <p className="text-sm text-center md:text-right" style={{ color: 'rgba(255,255,255,0.55)' }}>
                 &copy; {new Date().getFullYear()} CORAJE. Tutti i diritti riservati.
               </p>
             </div>

@@ -165,13 +165,13 @@ export function FAQ() {
                 className="inline-flex items-center text-xs font-semibold px-4 py-2 rounded-full border transition-all duration-200"
                 style={isActive ? {
                   background: '#FF007A',
-                  color: '#fff',
+                  color: '#1a000a',
                   borderColor: '#FF007A',
                   boxShadow: '0 2px 12px rgba(255,0,122,0.28)',
                 } : {
                   background: 'rgba(255,255,255,0.04)',
-                  color: 'rgba(255,255,255,0.55)',
-                  borderColor: 'rgba(255,255,255,0.12)',
+                  color: 'rgba(255,255,255,0.70)',
+                  borderColor: 'rgba(255,255,255,0.15)',
                 }}
               >
                 {label}

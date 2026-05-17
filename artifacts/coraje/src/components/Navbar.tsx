@@ -258,7 +258,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
           <div className="flex-1 overflow-y-auto px-5 pb-6">
 
             {/* Section label */}
-            <p className="text-xs font-semibold uppercase tracking-widest mt-5 mb-3" style={{ color: 'rgba(255,255,255,0.45)' }}>Naviga il sito</p>
+            <p className="text-xs font-semibold uppercase tracking-widest mt-5 mb-3" style={{ color: 'rgba(255,255,255,0.65)' }}>Naviga il sito</p>
 
             {/* Main nav items */}
             <div className="flex flex-col gap-2">
