@@ -121,7 +121,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <CorajeLogo height={36} />
+            <CorajeLogo height={40} />
           </div>
 
           {/* Desktop nav */}

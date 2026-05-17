@@ -3,17 +3,15 @@ interface CorajeLogoProps {
   height?: number;
 }
 
-// New transparent logo: 2495×792px, aspect 3.151
-const ASPECT = 2495 / 792;
+const ASPECT = 1915 / 821;
 
-export function CorajeLogo({ className = '', height = 36 }: CorajeLogoProps) {
+export function CorajeLogo({ className = '', height = 40 }: CorajeLogoProps) {
   const w = Math.round(height * ASPECT);
   return (
     <picture>
-      <source srcSet="/coraje-logo-new-transparent.webp" type="image/webp" />
       <img
-        src="/coraje-logo-new-transparent.png"
-        alt="CORAJE Digital Marketing"
+        src="/coraje-logo-new.png"
+        alt="CORAJE — Strategia · Creatività · Risultati"
         width={w}
         height={height}
         decoding="async"
