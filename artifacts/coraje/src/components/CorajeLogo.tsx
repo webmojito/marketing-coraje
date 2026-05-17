@@ -11,7 +11,7 @@ export function CorajeLogo({ className = '', height = 40 }: CorajeLogoProps) {
     <picture>
       <img
         src="/coraje-logo-new.png"
-        alt="CORAJE — Strategia · Creatività · Risultati"
+        alt="CORAJE - Strategia · Creatività · Risultati"
         width={w}
         height={height}
         decoding="async"

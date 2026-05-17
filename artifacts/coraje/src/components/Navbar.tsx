@@ -117,11 +117,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-16 md:h-32 flex items-center justify-between gap-4">
 
-          {/* Logo */}
+          {/* Logo — small on mobile, large on desktop so tagline is legible */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <CorajeLogo height={72} />
+            <span className="md:hidden"><CorajeLogo height={50} /></span>
+            <span className="hidden md:block"><CorajeLogo height={118} /></span>
           </div>
 
           {/* Desktop nav */}

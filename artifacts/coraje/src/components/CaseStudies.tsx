@@ -79,7 +79,7 @@ const B2B_CASES: CaseStudy[] = [
     photoAlt: "Altrefiamme – biomassa legnosa e Blockchain – case study CORAJE Digital Marketing",
     photoPosition: "center 30%",
     description:
-      "Da Marketing Strategist in Altrefiamme: posizionamento e racconto di un progetto di Digital Transformation per la filiera della biomassa legnosa — tracciabilità Blockchain, IoT e Web3 per un settore più sostenibile e trasparente.",
+      "Da Marketing Strategist in Altrefiamme: posizionamento e racconto di un progetto di Digital Transformation per la filiera della biomassa legnosa - tracciabilità Blockchain, IoT e Web3 per un settore più sostenibile e trasparente.",
     results: [
       "Posizionamento del brand e storytelling del progetto Blockchain & Web3.",
       "Presentato come case study al Master in Green Economy & digitalizzazione.",
@@ -360,7 +360,7 @@ function WipSites() {
           Siti web realizzati & in lavorazione
         </h3>
         <p className="text-muted-foreground text-sm mt-2 max-w-md mx-auto">
-          Progetti realizzati da CORAJE — online e in arrivo.
+          Progetti realizzati da CORAJE - online e in arrivo.
         </p>
       </div>
 
@@ -501,7 +501,7 @@ export function CaseStudies() {
         </div>
 
         {/* ── B2B ── */}
-        <SubLabel type="b2b" label="Aziende & startup" />
+        <SubLabel type="b2b" label="Aziende & Startup" />
         <B2BMobileSlider onOpen={setOpen} />
 
         {/* ── Siti in costruzione ── */}
