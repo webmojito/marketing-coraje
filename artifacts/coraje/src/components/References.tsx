@@ -72,7 +72,7 @@ export function References() {
   const SectorIcon = ref.icon;
 
   return (
-    <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background">
+    <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background scroll-mt-32 md:scroll-mt-56">
       <div className="container mx-auto px-4 max-w-4xl">
 
         <div className="text-center mb-10 md:mb-14">

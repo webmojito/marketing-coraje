@@ -486,7 +486,7 @@ export function CaseStudies() {
   const [open, setOpen] = useState<CaseStudy | null>(null);
 
   return (
-    <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20">
+    <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-32 md:scroll-mt-56">
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Header */}

@@ -20,7 +20,7 @@ export function Story() {
     }
   }
   return (
-    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="pt-8 pb-16 md:pt-12 md:pb-20 bg-background overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
+    <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" className="pt-8 pb-16 md:pt-12 md:pb-20 bg-background overflow-hidden scroll-mt-32 md:scroll-mt-56" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 max-w-5xl">
 
         {/* Label */}

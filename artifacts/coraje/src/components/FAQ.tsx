@@ -140,6 +140,7 @@ export function FAQ() {
     <section
       id="faq"
       aria-label="Domande frequenti sul Digital Marketing B2B, B2C e la Lead Generation"
+      style={{ scrollMarginTop: 'clamp(128px, 14vw, 224px)' }}
       className="py-14 md:py-24 bg-background"
     >
       <div className="container mx-auto px-4 max-w-3xl">
