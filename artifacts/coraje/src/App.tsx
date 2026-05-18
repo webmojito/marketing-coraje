@@ -1,24 +1,19 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from './components/Navbar';
 import { CorajeLogo } from './components/CorajeLogo';
 import { Hero } from './components/Hero';
 import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-
-const StoryMethod = lazy(() => import('./components/StoryMethod').then(m => ({ default: m.StoryMethod })));
-const Story       = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
-const Services    = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
-const CaseStudies = lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
-const References  = lazy(() => import('./components/References').then(m => ({ default: m.References })));
-const FAQ         = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
-const Contact     = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
+import { StoryMethod } from './components/StoryMethod';
+import { Story } from './components/Story';
+import { Services } from './components/Services';
+import { CaseStudies } from './components/CaseStudies';
+import { References } from './components/References';
+import { FAQ } from './components/FAQ';
+import { Contact } from './components/Contact';
 
 export type ServiceMode = 'b2b' | 'b2c';
-
-function SectionFallback() {
-  return <div style={{ minHeight: '200px' }} aria-hidden="true" />;
-}
 
 function App() {
   const [serviceMode, setServiceMode] = useState<ServiceMode>('b2b');
@@ -143,28 +138,14 @@ function App() {
           </section>
 
           <div className="mt-10 md:mt-16">
-            <Suspense fallback={<SectionFallback />}>
-              <StoryMethod />
-            </Suspense>
+            <StoryMethod />
           </div>
-          <Suspense fallback={<SectionFallback />}>
-            <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <CaseStudies />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <References />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Story />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <FAQ />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Contact />
-          </Suspense>
+          <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
+          <CaseStudies />
+          <References />
+          <Story />
+          <FAQ />
+          <Contact />
         </main>
 
         <footer className="bg-black text-white/50 py-12 border-t border-white/10">
