@@ -116,9 +116,12 @@ function App() {
           <section
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
-            className="relative border-b"
+            className="relative border-b overflow-hidden"
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
+            <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)' }}>
+              <img src="/abstract-growth.png" alt="" width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.75 }} />
+            </div>
             <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
