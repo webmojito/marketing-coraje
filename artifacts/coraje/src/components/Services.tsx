@@ -329,9 +329,6 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border anim-fade-up"
             style={{ borderColor: c.border, background: c.light }}
           >
-            <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 50%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 50%)' }}>
-              <img src="/abstract-lead-gen.png" alt="" width={640} height={360} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.4 }} />
-            </div>
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <p className="font-semibold uppercase tracking-widest text-xs mb-2" style={{ color: c.text }}>
@@ -392,9 +389,6 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             className="relative rounded-2xl md:rounded-3xl overflow-hidden mb-8 border anim-fade-up"
             style={{ borderColor: c.border, background: c.light }}
           >
-            <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 50%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.7) 50%)' }}>
-              <img src="/abstract-b2c.png" alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.4 }} />
-            </div>
             <div className="relative px-6 md:px-10 py-7 md:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <p className="font-semibold uppercase tracking-widest text-xs mb-2" style={{ color: c.text }}>

@@ -116,41 +116,25 @@ function App() {
           <section
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
-            className="relative border-b overflow-hidden"
+            className="relative border-b"
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
-            <div className="container mx-auto px-4 py-10 md:py-14 max-w-5xl">
-              <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
-                <div>
-                  <p
-                    className="text-xs font-bold uppercase tracking-widest mb-4"
-                    style={{ color: '#E8A0FF' }}
-                  >
-                    Chi è CORAJE
-                  </p>
-                  <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3">
-                    Una realtà specializzata in lead generation e digital marketing per aziende B2B e attività locali B2C.
-                  </h2>
-                  <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                    Aiuto team marketing e commerciali a costruire sistemi di acquisizione più efficaci
-                    attraverso <strong className="text-white">strategia</strong>,{' '}
-                    <strong className="text-white">advertising</strong> e{' '}
-                    <strong className="text-white">marketing automation</strong>.
-                  </p>
-                </div>
-                <div className="hidden md:block">
-                  <img
-                    src="/abstract-growth.png"
-                    alt="Visualizzazione astratta di crescita e lead generation B2B"
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="rounded-2xl w-full object-cover"
-                    style={{ opacity: 0.88 }}
-                  />
-                </div>
-              </div>
+            <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
+              <p
+                className="text-xs font-bold uppercase tracking-widest mb-4"
+                style={{ color: '#E8A0FF' }}
+              >
+                Chi è CORAJE
+              </p>
+              <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3">
+                Una realtà specializzata in lead generation e digital marketing per aziende B2B e attività locali B2C.
+              </h2>
+              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
+                Aiuto team marketing e commerciali a costruire sistemi di acquisizione più efficaci
+                attraverso <strong className="text-white">strategia</strong>,{' '}
+                <strong className="text-white">advertising</strong> e{' '}
+                <strong className="text-white">marketing automation</strong>.
+              </p>
             </div>
           </section>
 
