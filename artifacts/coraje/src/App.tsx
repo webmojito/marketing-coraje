@@ -141,36 +141,24 @@ function App() {
             </div>
           </section>
 
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
-            </Suspense>
-          </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <CaseStudies />
-            </Suspense>
-          </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <References />
-            </Suspense>
-          </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <Story />
-            </Suspense>
-          </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <FAQ />
-            </Suspense>
-          </div>
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 500px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <Contact />
-            </Suspense>
-          </div>
+          <Suspense fallback={<SectionFallback />}>
+            <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <CaseStudies />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <References />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <Story />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <FAQ />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <Contact />
+          </Suspense>
         </main>
 
         <footer className="bg-black text-white/50 py-12 border-t border-white/10">

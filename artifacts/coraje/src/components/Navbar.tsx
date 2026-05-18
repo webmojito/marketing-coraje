@@ -83,13 +83,27 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  const getScrollTop = (id: string): number | null => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const navH = window.innerWidth >= 768 ? 128 : 64;
+    // Walk offsetParent chain — works even when getBoundingClientRect is inaccurate
+    let top = 0;
+    let node: HTMLElement | null = el;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    return Math.max(0, top - navH);
+  };
+
   const scrollTo = (id: string) => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (!el) return;
-    const navH = window.innerWidth >= 768 ? 128 : 64;
-    const top = el.getBoundingClientRect().top + window.scrollY - navH;
-    window.scrollTo({ top, behavior: 'smooth' });
+    // Small delay so the mobile overlay closes before we measure
+    setTimeout(() => {
+      const top = getScrollTop(id);
+      if (top !== null) window.scrollTo({ top, behavior: 'smooth' });
+    }, 50);
   };
 
   const scrollToServices = (mode: ServiceMode) => {
@@ -97,11 +111,8 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     setServicesOpen(false);
     setMobileOpen(false);
     setTimeout(() => {
-      const el = document.getElementById('services');
-      if (!el) return;
-      const navH = window.innerWidth >= 768 ? 128 : 64;
-      const top = el.getBoundingClientRect().top + window.scrollY - navH;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const top = getScrollTop('services');
+      if (top !== null) window.scrollTo({ top, behavior: 'smooth' });
     }, 80);
   };
 
