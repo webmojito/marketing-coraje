@@ -154,17 +154,20 @@ function App() {
             {/* Keyword-rich internal navigation links */}
             <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
               {[
-                { label: 'Lead Generation B2B', id: 'services' },
-                { label: 'Digital Marketing B2C', id: 'services' },
-                { label: 'Chi è CORAJE', id: 'chi-e-coraje' },
-                { label: 'Case Study', id: 'case-study' },
-                { label: 'Referenze', id: 'cases' },
-                { label: 'FAQ', id: 'faq' },
-                { label: 'Contatti', id: 'contact' },
-              ].map(({ label, id }) => (
+                { label: 'Lead Generation B2B',   id: 'services', mode: 'b2b' as ServiceMode | null },
+                { label: 'Digital Marketing B2C',  id: 'services', mode: 'b2c' as ServiceMode | null },
+                { label: 'Chi è CORAJE',           id: 'chi-e-coraje', mode: null },
+                { label: 'Case Study',             id: 'case-study',   mode: null },
+                { label: 'Referenze',              id: 'cases',        mode: null },
+                { label: 'FAQ',                    id: 'faq',          mode: null },
+                { label: 'Contatti',               id: 'contact',      mode: null },
+              ].map(({ label, id, mode }) => (
                 <button
                   key={label}
-                  onClick={() => scrollToSection(id)}
+                  onClick={() => {
+                    if (mode) setServiceMode(mode);
+                    scrollToSection(id);
+                  }}
                   className="text-white/65 hover:text-[#FF007A] transition-colors duration-200"
                 >
                   {label}
