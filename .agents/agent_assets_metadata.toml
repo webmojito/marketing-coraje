@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "T3cjvuilG4LMizvxL5SLF"
+uri = "file://artifacts/coraje/public/abstract-lead-gen.png"
+type = "image"
+title = "lead generation funnel abstract"
+
+[[generated]]
+id = "Z4LGUZEmSsxwctXJW9mQx"
+uri = "file://artifacts/coraje/public/abstract-growth.png"
+type = "image"
+title = "growth chart abstract dark"
+
+[[generated]]
+id = "nAp1yOwdQR3lU_ToVle0B"
+uri = "file://artifacts/coraje/public/abstract-automation.png"
+type = "image"
+title = "marketing automation abstract nodes"
+
+[[generated]]
+id = "dLX2Sa7GAH1x1Zw-D2us1"
+uri = "file://artifacts/coraje/public/abstract-pipeline.png"
+type = "image"
+title = "sales pipeline abstract dark"
+
+[[generated]]
+id = "U_aa86knlIAGsvoG0Q_8f"
+uri = "file://artifacts/coraje/public/abstract-b2c.png"
+type = "image"
+title = "local business network abstract warm"

@@ -187,6 +187,9 @@ export function Story() {
             <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF007A] blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9D00FF] blur-[120px] rounded-full translate-x-1/2 translate-y-1/2" />
           </div>
+          <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 50%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 50%)' }}>
+            <img src="/abstract-automation.png" alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.35 }} />
+          </div>
           <div className="relative p-6 md:p-14">
             <p className="text-[#E8A0FF] font-semibold uppercase tracking-widest text-xs md:text-sm mb-3">Il metodo</p>
             <h3 className="text-white text-2xl md:text-4xl font-bold mb-5 md:mb-8 leading-tight">
