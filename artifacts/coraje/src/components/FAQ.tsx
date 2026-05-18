@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { scrollToSection } from '@/lib/utils';
 
 type FaqType = "b2b" | "b2c" | "all";
 type FaqFilter = "b2b" | "b2c";
@@ -202,7 +203,7 @@ export function FAQ() {
         <p className="text-center text-muted-foreground text-sm mt-10">
           Hai un'altra domanda?{' '}
           <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => scrollToSection('contact')}
             className="font-semibold underline underline-offset-2 transition-colors hover:text-white"
             style={{ color: '#FF007A' }}
           >

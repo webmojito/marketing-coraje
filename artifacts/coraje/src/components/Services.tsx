@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { scrollToSection } from '@/lib/utils';
 import { CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import type { ComponentType, SVGProps, CSSProperties } from "react";
@@ -255,7 +256,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           <div className="mt-5 pt-4 border-t border-border">
             <a
               href="#contact"
-              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+              onClick={e => { e.preventDefault(); scrollToSection('contact'); }}
               className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
               style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
               onMouseEnter={e => {
@@ -552,7 +553,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           <div className="mt-6 text-center anim-fade-up anim-fade-up-d3">
             <a
               href="#contact"
-              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+              onClick={e => { e.preventDefault(); scrollToSection('contact'); }}
               className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-gray-900 transition-all duration-300 hover:scale-105 anim-pulse-glow"
               style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
             >

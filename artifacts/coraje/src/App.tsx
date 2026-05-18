@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { scrollToSection } from '@/lib/utils';
 import { Navbar } from './components/Navbar';
 import { CorajeLogo } from './components/CorajeLogo';
 import { Hero } from './components/Hero';
@@ -163,7 +164,7 @@ function App() {
               ].map(({ label, id }) => (
                 <button
                   key={label}
-                  onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  onClick={() => scrollToSection(id)}
                   className="text-white/65 hover:text-[#FF007A] transition-colors duration-200"
                 >
                   {label}

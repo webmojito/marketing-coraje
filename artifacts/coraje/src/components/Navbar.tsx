@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { X, Menu, ChevronDown, Building2, Store, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
+import { scrollToSection } from '@/lib/utils';
 import type { ServiceMode } from '../App';
 
 const SERVICE_OPTIONS: Record<ServiceMode, { label: string; color: string; bg: string; icon: typeof Building2 }> = {
@@ -85,19 +86,15 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
-    // Delay lets the mobile overlay unmount before scrollIntoView measures layout
-    setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+    setServicesOpen(false);
+    setTimeout(() => scrollToSection(id), 80);
   };
 
   const scrollToServices = (mode: ServiceMode) => {
     onServiceModeChange(mode);
     setServicesOpen(false);
     setMobileOpen(false);
-    setTimeout(() => {
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
+    setTimeout(() => scrollToSection('services'), 80);
   };
 
   const cur = SERVICE_OPTIONS[serviceMode];

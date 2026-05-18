@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { scrollToSection } from '@/lib/utils';
 
 const NUM_STARS        = 200;
 const NUM_STARS_MOBILE = 60;
@@ -137,7 +138,7 @@ export function Hero() {
     return () => clearTimeout(t);
   }, [typeIdx]);
 
-  const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
+  const scrollToContact = () => scrollToSection('contact');
 
   /* Orb blur: minimal, very subtle */
   const orbBlur = isMobile ? '120px' : '260px';
@@ -273,7 +274,7 @@ export function Hero() {
       {/* Scroll-down indicator — mobile only */}
       {isMobile && (
         <button
-          onClick={() => document.getElementById('chi-e-coraje')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => scrollToSection('chi-e-coraje')}
           aria-label="Scorri verso il basso"
           className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1"
           style={{ animation: 'fadeIn 0.8s ease 2s both', opacity: 0 }}
