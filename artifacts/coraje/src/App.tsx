@@ -6,6 +6,7 @@ import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const StoryMethod = lazy(() => import('./components/StoryMethod').then(m => ({ default: m.StoryMethod })));
 const Story       = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
 const Services    = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
 const CaseStudies = lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
@@ -142,7 +143,7 @@ function App() {
           </section>
 
           <Suspense fallback={<SectionFallback />}>
-            <Story />
+            <StoryMethod />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
@@ -152,6 +153,9 @@ function App() {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <References />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <Story />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <FAQ />
