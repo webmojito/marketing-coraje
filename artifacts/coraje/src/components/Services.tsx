@@ -549,7 +549,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           <div className="mt-6 text-center anim-fade-up anim-fade-up-d3">
             <a
               href="#contact"
-              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
               className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-gray-900 transition-all duration-300 hover:scale-105 anim-pulse-glow"
               style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
             >
@@ -610,7 +610,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             <div className="mt-6 text-center">
               <a
                 href="#contact"
-                onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+                onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
                 className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
                 style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
               >
