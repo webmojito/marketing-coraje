@@ -493,7 +493,7 @@ export function CaseStudies() {
         <div className="text-center mb-12">
           <p className="text-[#C2006A] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
-            Case Study: Lead Generation e Digital Marketing B2B
+            Case Study: Lead Generation e Digital Marketing
           </h2>
           <p className="text-muted-foreground font-light text-lg max-w-xl mx-auto">
             Strategie reali, clienti reali, risultati misurabili.
