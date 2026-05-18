@@ -141,11 +141,6 @@ function App() {
             </div>
           </section>
 
-          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
-            <Suspense fallback={<SectionFallback />}>
-              <Story />
-            </Suspense>
-          </div>
           <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
             <Suspense fallback={<SectionFallback />}>
               <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
@@ -159,6 +154,11 @@ function App() {
           <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
             <Suspense fallback={<SectionFallback />}>
               <References />
+            </Suspense>
+          </div>
+          <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
+            <Suspense fallback={<SectionFallback />}>
+              <Story />
             </Suspense>
           </div>
           <div style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
