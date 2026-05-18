@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Menu, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail, Building2 } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
+import { scrollToSection } from '@/lib/utils';
 
 const MOBILE_NAV = [
   { id: 'story',      label: 'Perché CoraJE?', icon: Zap,        color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
@@ -11,8 +12,25 @@ const MOBILE_NAV = [
   { id: 'contact',    label: 'Contatti',        icon: Mail,       color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
 ];
 
+const NAV_COLORS: Record<string, string> = {
+  story:       '#FF007A',
+  services:    '#00C2CB',
+  'case-study':'#FF5E00',
+  cases:       '#0A66C2',
+  faq:         '#9D00FF',
+  contact:     '#FF007A',
+};
+
+const NAV_BG: Record<string, string> = {
+  story:       'rgba(255,0,122,0.12)',
+  services:    'rgba(0,194,203,0.12)',
+  'case-study':'rgba(255,94,0,0.12)',
+  cases:       'rgba(10,102,194,0.12)',
+  faq:         'rgba(157,0,255,0.12)',
+  contact:     'rgba(255,0,122,0.12)',
+};
+
 export function Navbar() {
-  const [isScrolled, setIsScrolled]         = useState(false);
   const [activeSection, setActiveSection]   = useState('home');
   const [mobileOpen, setMobileOpen]         = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -39,7 +57,6 @@ export function Navbar() {
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
-        setIsScrolled(window.scrollY > 50);
         const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
         setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
         const sections = ['home', 'story', 'services', 'case-study', 'cases', 'faq', 'contact'];
@@ -59,12 +76,35 @@ export function Navbar() {
     return () => { window.removeEventListener('scroll', handleScroll); cancelAnimationFrame(rafId); };
   }, []);
 
-  const closeMobile = () => setMobileOpen(false);
+  const goTo = (id: string) => {
+    setMobileOpen(false);
+    scrollToSection(id);
+  };
 
-  const desktopLinkBase = 'text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium no-underline';
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    goTo(id);
+  };
 
-  /* Per evitare warning TS su isScrolled se non usato altrove */
-  void isScrolled;
+  const desktopLink = (id: string, label: string) => {
+    const isActive = activeSection === id;
+    const color = NAV_COLORS[id] ?? 'rgba(255,255,255,0.72)';
+    const bg = NAV_BG[id] ?? 'transparent';
+    return (
+      <a
+        key={id}
+        href={`#${id}`}
+        onClick={e => handleNavClick(e, id)}
+        className={`text-base px-3 py-2 rounded-lg transition-all duration-200 font-medium no-underline ${isActive ? 'font-semibold' : ''}`}
+        style={{ color: isActive ? color : 'rgba(255,255,255,0.72)' }}
+        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = color; (e.currentTarget as HTMLElement).style.background = bg; }}
+        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isActive ? color : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
+        data-testid={`nav-link-${id}`}
+      >
+        {label}
+      </a>
+    );
+  };
 
   return (
     <>
@@ -78,73 +118,30 @@ export function Navbar() {
         <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <a href="#home" onClick={closeMobile} className="flex items-center cursor-pointer shrink-0 no-underline" data-testid="nav-logo">
+          <a
+            href="#home"
+            onClick={e => handleNavClick(e, 'home')}
+            className="flex items-center cursor-pointer shrink-0 no-underline"
+            data-testid="nav-logo"
+          >
             <span className="md:hidden"><CorajeLogo height={52} /></span>
             <span className="hidden md:block"><CorajeLogo height={72} /></span>
           </a>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1 font-medium">
-            <a
-              href="#story"
-              className={`${desktopLinkBase} ${activeSection === 'story' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'story' ? '#FF007A' : 'rgba(255,255,255,0.72)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF007A'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,0,122,0.12)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'story' ? '#FF007A' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
-              data-testid="nav-link-story"
-            >
-              Perché CoraJE?
-            </a>
-
-            <a
-              href="#services"
-              className={`${desktopLinkBase} ${activeSection === 'services' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'services' ? '#00C2CB' : 'rgba(255,255,255,0.72)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#00C2CB'; (e.currentTarget as HTMLElement).style.background = 'rgba(0,194,203,0.12)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'services' ? '#00C2CB' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
-              data-testid="nav-link-services"
-            >
-              Servizi
-            </a>
-
-            <a
-              href="#case-study"
-              className={`${desktopLinkBase} ${activeSection === 'case-study' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'case-study' ? '#FF5E00' : 'rgba(255,255,255,0.72)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FF5E00'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,94,0,0.12)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'case-study' ? '#FF5E00' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
-              data-testid="nav-link-case-study"
-            >
-              Case Study
-            </a>
-
-            <a
-              href="#cases"
-              className={`${desktopLinkBase} ${activeSection === 'cases' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'cases' ? '#0A66C2' : 'rgba(255,255,255,0.72)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0A66C2'; (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.12)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'cases' ? '#0A66C2' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
-              data-testid="nav-link-cases"
-            >
-              Referenze
-            </a>
-
-            <a
-              href="#faq"
-              className={`${desktopLinkBase} ${activeSection === 'faq' ? 'font-semibold' : ''}`}
-              style={{ color: activeSection === 'faq' ? '#9D00FF' : 'rgba(255,255,255,0.72)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#9D00FF'; (e.currentTarget as HTMLElement).style.background = 'rgba(157,0,255,0.12)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = activeSection === 'faq' ? '#9D00FF' : 'rgba(255,255,255,0.72)'; (e.currentTarget as HTMLElement).style.background = ''; }}
-              data-testid="nav-link-faq"
-            >
-              FAQ
-            </a>
+            {desktopLink('story',       'Perché CoraJE?')}
+            {desktopLink('services',    'Servizi')}
+            {desktopLink('case-study',  'Case Study')}
+            {desktopLink('cases',       'Referenze')}
+            {desktopLink('faq',         'FAQ')}
           </div>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center shrink-0">
             <a
               href="#contact"
+              onClick={e => handleNavClick(e, 'contact')}
               className="rounded-full px-6 border-2 font-semibold transition-all duration-300 hover:scale-105 inline-flex items-center h-10 no-underline"
               style={{ color: '#FF007A', borderColor: '#FF007A', background: 'rgba(255,0,122,0.12)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#FF007A'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
@@ -171,40 +168,47 @@ export function Navbar() {
 
       {/* Mobile menu overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col md:hidden" style={{ background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(16px)' }}>
-
+        <div
+          className="fixed inset-0 z-40 flex flex-col md:hidden"
+          style={{ background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(16px)' }}
+        >
           <div className="h-16 shrink-0" />
 
           <div className="flex-1 overflow-y-auto px-5 pb-6">
-            <p className="text-xs font-semibold uppercase tracking-widest mt-5 mb-3" style={{ color: 'rgba(255,255,255,0.65)' }}>Naviga il sito</p>
+            <p className="text-xs font-semibold uppercase tracking-widest mt-5 mb-3" style={{ color: 'rgba(255,255,255,0.65)' }}>
+              Naviga il sito
+            </p>
 
             <div className="flex flex-col gap-2">
               {MOBILE_NAV.map(({ id, label, icon: Icon, color, bg }) => (
-                <a
+                <button
                   key={id}
-                  href={`#${id}`}
-                  onClick={closeMobile}
-                  className="flex items-center gap-4 w-full rounded-2xl px-4 py-4 no-underline transition-all duration-150 active:scale-[0.98]"
-                  style={{ background: activeSection === id ? bg : 'rgba(255,255,255,0.05)', border: `1.5px solid ${activeSection === id ? color : 'rgba(255,255,255,0.10)'}` }}
+                  onClick={() => goTo(id)}
+                  className="flex items-center gap-4 w-full rounded-2xl px-4 py-4 text-left transition-all duration-150 active:scale-[0.98]"
+                  style={{
+                    background: activeSection === id ? bg : 'rgba(255,255,255,0.05)',
+                    border: `1.5px solid ${activeSection === id ? color : 'rgba(255,255,255,0.10)'}`,
+                  }}
                 >
                   <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: bg }}>
                     <Icon className="w-5 h-5" style={{ color }} />
                   </span>
-                  <span className="font-semibold text-base" style={{ color: activeSection === id ? color : 'rgba(255,255,255,0.85)' }}>{label}</span>
+                  <span className="font-semibold text-base" style={{ color: activeSection === id ? color : 'rgba(255,255,255,0.85)' }}>
+                    {label}
+                  </span>
                   <ArrowRight className="w-4 h-4 ml-auto shrink-0" style={{ color: 'rgba(255,255,255,0.35)' }} />
-                </a>
+                </button>
               ))}
             </div>
 
             {/* CTA */}
-            <a
-              href="#contact"
-              onClick={closeMobile}
-              className="mt-5 w-full rounded-2xl py-4 text-base font-bold text-white transition-all duration-200 active:scale-[0.98] no-underline flex items-center justify-center"
+            <button
+              onClick={() => goTo('contact')}
+              className="mt-5 w-full rounded-2xl py-4 text-base font-bold text-white transition-all duration-200 active:scale-[0.98]"
               style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 4px 20px rgba(255,0,122,0.35)' }}
             >
               Parliamo di Strategia →
-            </a>
+            </button>
           </div>
         </div>
       )}
