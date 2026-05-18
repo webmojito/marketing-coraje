@@ -178,7 +178,7 @@ function App() {
               className="flex items-center gap-2 cursor-pointer"
               aria-label="Torna in cima"
             >
-              <CorajeLogo height={72} />
+              <CorajeLogo height={96} />
             </button>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
