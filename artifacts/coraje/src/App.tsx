@@ -105,7 +105,7 @@ function App() {
           </span>
         </a>
 
-        <Navbar serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
+        <Navbar />
         <main>
           <Hero />
 
