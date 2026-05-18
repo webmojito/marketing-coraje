@@ -255,6 +255,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
           <div className="mt-5 pt-4 border-t border-border">
             <a
               href="#contact"
+              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
               className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
               style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
               onMouseEnter={e => {

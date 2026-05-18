@@ -117,7 +117,7 @@ function App() {
           <section
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
-            className="relative border-b overflow-hidden"
+            className="relative border-b overflow-hidden scroll-mt-16 md:scroll-mt-20"
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
             <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)' }}>
@@ -172,27 +172,27 @@ function App() {
             {/* Keyword-rich internal navigation links */}
             <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
               {[
-                { label: 'Lead Generation B2B', href: '#services' },
-                { label: 'Digital Marketing B2C', href: '#services' },
-                { label: 'Chi è CORAJE', href: '#chi-e-coraje' },
-                { label: 'Case Study', href: '#case-study' },
-                { label: 'Referenze', href: '#cases' },
-                { label: 'FAQ', href: '#faq' },
-                { label: 'Contatti', href: '#contact' },
-              ].map(({ label, href }) => (
-                <a
+                { label: 'Lead Generation B2B', id: 'services' },
+                { label: 'Digital Marketing B2C', id: 'services' },
+                { label: 'Chi è CORAJE', id: 'chi-e-coraje' },
+                { label: 'Case Study', id: 'case-study' },
+                { label: 'Referenze', id: 'cases' },
+                { label: 'FAQ', id: 'faq' },
+                { label: 'Contatti', id: 'contact' },
+              ].map(({ label, id }) => (
+                <button
                   key={label}
-                  href={href}
+                  onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                   className="text-white/65 hover:text-[#FF007A] transition-colors duration-200"
                 >
                   {label}
-                </a>
+                </button>
               ))}
             </nav>
 
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <CorajeLogo height={200} />
+              <CorajeLogo height={72} />
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
