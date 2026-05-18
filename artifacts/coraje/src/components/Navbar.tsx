@@ -87,7 +87,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
-    const navH = window.innerWidth >= 768 ? 80 : 64;
+    const navH = window.innerWidth >= 768 ? 224 : 128;
     const top = el.getBoundingClientRect().top + window.scrollY - navH;
     window.scrollTo({ top, behavior: 'smooth' });
   };
@@ -99,7 +99,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
     setTimeout(() => {
       const el = document.getElementById('services');
       if (!el) return;
-      const navH = window.innerWidth >= 768 ? 80 : 64;
+      const navH = window.innerWidth >= 768 ? 224 : 128;
       const top = el.getBoundingClientRect().top + window.scrollY - navH;
       window.scrollTo({ top, behavior: 'smooth' });
     }, 80);
@@ -117,12 +117,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-16 md:h-32 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-32 md:h-56 flex items-center justify-between gap-4">
 
-          {/* Logo — small on mobile, large on desktop so tagline is legible */}
+          {/* Logo — same height as footer logo so tagline is always legible */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <span className="md:hidden"><CorajeLogo height={50} /></span>
-            <span className="hidden md:block"><CorajeLogo height={118} /></span>
+            <span className="md:hidden"><CorajeLogo height={120} /></span>
+            <span className="hidden md:block"><CorajeLogo height={200} /></span>
           </div>
 
           {/* Desktop nav */}
