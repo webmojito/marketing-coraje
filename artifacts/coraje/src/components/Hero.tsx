@@ -148,7 +148,7 @@ export function Hero() {
       id="home"
       aria-label="Hero CORAJE"
       className="min-h-[88dvh] md:min-h-[100dvh] pt-16 md:pt-20 pb-10 md:pb-0 flex items-center justify-center bg-black relative overflow-hidden"
-      style={{ contain: 'layout paint', scrollMarginTop: '128px' }}
+      style={{ contain: 'layout paint', scrollMarginTop: '64px' }}
     >
       {/* Starfield */}
       <canvas
@@ -197,7 +197,7 @@ export function Hero() {
         <h1
           className="font-extrabold leading-[1.08] tracking-tight text-white text-center"
           style={{
-            fontSize: 'clamp(1.55rem, 4.2vw, 3.4rem)',
+            fontSize: 'clamp(2rem, 5.5vw, 3.8rem)',
             animation: 'fadeIn 0.9s ease 0.1s both',
           }}
         >

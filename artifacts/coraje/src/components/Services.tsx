@@ -278,7 +278,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
   };
 
   return (
-    <section id="services" aria-label="Servizi di Digital Marketing offerti da CORAJE" className="py-16 md:py-24 bg-muted/30 scroll-mt-32 md:scroll-mt-56">
+    <section id="services" aria-label="Servizi di Digital Marketing offerti da CORAJE" className="py-16 md:py-24 bg-muted/30 scroll-mt-16 md:scroll-mt-20">
       <div className="container mx-auto px-4 max-w-6xl">
 
         {/* Header */}

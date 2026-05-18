@@ -112,12 +112,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-32 md:h-56 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <span className="md:hidden"><CorajeLogo height={120} /></span>
-            <span className="hidden md:block"><CorajeLogo height={200} /></span>
+            <span className="md:hidden"><CorajeLogo height={52} /></span>
+            <span className="hidden md:block"><CorajeLogo height={72} /></span>
           </div>
 
           {/* Desktop nav */}
@@ -246,8 +246,8 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex flex-col md:hidden" style={{ background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(16px)' }}>
 
-          {/* Header spacer */}
-          <div className="h-16" />
+          {/* Header spacer — match mobile navbar height */}
+          <div className="h-16 shrink-0" />
 
           {/* Scrollable content */}
           <div className="flex-1 overflow-y-auto px-5 pb-6">
