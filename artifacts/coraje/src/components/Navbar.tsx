@@ -115,7 +115,7 @@ export function Navbar() {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-24 md:h-28 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <a
@@ -124,8 +124,8 @@ export function Navbar() {
             className="flex items-center cursor-pointer shrink-0 no-underline"
             data-testid="nav-logo"
           >
-            <span className="md:hidden"><CorajeLogo height={68} /></span>
-            <span className="hidden md:block"><CorajeLogo height={88} /></span>
+            <span className="md:hidden"><CorajeLogo height={80} /></span>
+            <span className="hidden md:block"><CorajeLogo height={104} /></span>
           </a>
 
           {/* Desktop nav */}
