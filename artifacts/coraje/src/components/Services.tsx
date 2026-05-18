@@ -612,8 +612,9 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             {/* CTA */}
             <div className="mt-6 text-center">
               <a
-                href="#contact"
-                onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                href="https://wa.me/393457020270"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white transition-all duration-300 hover:scale-105 anim-pulse-glow"
                 style={{ background: c.hex, ['--glow-color' as string]: c.shadow }}
               >
