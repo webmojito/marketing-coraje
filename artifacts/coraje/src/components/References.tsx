@@ -149,7 +149,7 @@ export function References() {
                   </div>
                 </div>
                 <a
-                  href={linkedinUrl}
+                  href={linkedinRecommendationsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
