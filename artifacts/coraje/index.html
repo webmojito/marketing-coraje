@@ -494,72 +494,408 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-
-    <!-- GEO: Testo leggibile per crawler AI che non eseguono JavaScript -->
+    <!--
+      ╔══════════════════════════════════════════════════════════════════════╗
+      ║  STATIC CONTENT – visible in raw HTML source to all crawlers,       ║
+      ║  AI scrapers (GPTBot, ClaudeBot, Bingbot…) and no-JS browsers.      ║
+      ║  Hidden visually when JavaScript runs (the 'hidden' attribute).     ║
+      ║  Shown by the <noscript> CSS block when JS is disabled.             ║
+      ╚══════════════════════════════════════════════════════════════════════╝
+    -->
     <noscript>
+      <style>
+        #static-content { display: block !important; }
+        #root            { display: none  !important; }
+      </style>
+    </noscript>
+
+    <div id="static-content" hidden>
+
       <header>
-        <h2>CORAJE – Consulenza Digital Marketing &amp; Lead Generation B2B</h2>
-        <p>di <strong>Jessica Roccia</strong> | Pisa · Milano · Italia</p>
+        <nav aria-label="Navigazione principale">
+          <p><strong>CORAJE</strong> – Digital Marketing &amp; Lead Generation | <em>Jessica Roccia</em> – Pisa · Milano · Italia</p>
+          <ul>
+            <li><a href="#chi-e-coraje">Chi è CORAJE</a></li>
+            <li><a href="#story">La storia</a></li>
+            <li><a href="#services">Servizi</a></li>
+            <li><a href="#case-study">Case Study</a></li>
+            <li><a href="#cases">Referenze</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contatti</a></li>
+          </ul>
+        </nav>
       </header>
+
       <main>
-        <section>
+
+        <!-- ═══ HERO ═══ -->
+        <section id="home" aria-label="Presentazione CORAJE">
+          <h1>Strategie di lead generation per aziende che hanno il coraggio di crescere.</h1>
+          <p>Digital Marketing &amp; Lead Generation B2B – Pisa · Milano · Italia</p>
+          <p><a href="#contact">Parliamo di Strategia</a></p>
+        </section>
+
+        <!-- ═══ CHI È CORAJE ═══ -->
+        <section id="chi-e-coraje" aria-label="Chi è CORAJE">
           <h2>Chi è CORAJE</h2>
           <p>CORAJE è una realtà specializzata in <strong>lead generation</strong> e <strong>digital marketing per aziende B2B</strong> e attività locali B2C. Fondata da <strong>Jessica Roccia</strong>, aiuta team marketing e commerciali a costruire sistemi di acquisizione più efficaci attraverso strategia, advertising e marketing automation. Il nome viene dallo spagnolo "coraggio" e unisce "Cora" (radice di corazón) con "JE" (le iniziali di Jessica). Operativa a Pisa e Milano.</p>
         </section>
-        <section>
-          <h2>Chi è Jessica Roccia</h2>
-          <p>Jessica Roccia è una consulente freelance specializzata in <strong>digital marketing B2B</strong> e lead generation. Laureata in <strong>Marketing e Ricerche di mercato presso l'Università di Pisa</strong>, con <strong>Master in Digital Marketing presso PIN di Prato</strong> e <strong>specializzazione in Blockchain presso il Politecnico di Milano</strong>. Ha fondato CORAJE per portare coraggio e concretezza nelle strategie digitali delle PMI e delle aziende B2B italiane.</p>
+
+        <!-- ═══ STORIA / ABOUT ═══ -->
+        <section id="story" aria-label="Chi è Jessica Roccia e perché CORAJE" itemScope itemType="https://schema.org/AboutPage">
+          <h2>Chi è Jessica Roccia – Perché CORAJE</h2>
+          <p>Jessica Roccia è una consulente freelance specializzata in <strong>digital marketing B2B</strong> e lead generation. Laureata in <strong>Marketing e Ricerche di mercato all'Università di Pisa</strong>, con <strong>Master in Digital Marketing presso PIN di Prato</strong> e <strong>specializzazione in Blockchain al Politecnico di Milano</strong>. Ha fondato CORAJE per portare coraggio e concretezza nelle strategie digitali delle PMI e delle aziende B2B italiane.</p>
+          <p>CORAJE nasce dall'esigenza concreta di aziende B2B che fanno marketing ma non vedono risultati commerciali misurabili. La differenza sta nell'approccio: <strong>strategia prima degli strumenti</strong>, misurazione reale dei risultati, integrazione tra marketing e vendite. Ogni progetto parte da un'analisi della situazione attuale, degli obiettivi e del mercato target.</p>
+          <p>Perché "CORAJE"? In spagnolo significa coraggio. Ma poi si complica. La radice "Cora" viene da corazón – cuore – e "JE" sono le iniziali di Jessica. Un'identità costruita su misura per chi sceglie di crescere con determinazione.</p>
         </section>
-        <section>
-          <h2>Servizi di Digital Marketing B2B</h2>
-          <ul>
-            <li><strong>Lead Generation B2B</strong> - Acquisizione prospect qualificati, qualificazione MQL/SQL, demand generation, nurturing e social selling su LinkedIn. Strategia personalizzata per ridurre il costo per lead e aumentare i tassi di conversione.</li>
-            <li><strong>S-Marketing (Sales + Marketing Alignment)</strong> - Allineamento strategico tra marketing e vendite: definizione funnel condiviso, KPI comuni, SLA e ottimizzazione handover dei lead qualificati al team commerciale.</li>
-            <li><strong>Marketing Automation</strong> - Setup CRM, workflow automatizzati, lead nurturing, segmentazione avanzata per buyer persona, lead scoring e analisi conversioni per PMI e aziende B2B.</li>
-            <li><strong>Performance Marketing (LinkedIn Ads, Google Ads, Meta Ads)</strong> - Campagne pubblicitarie B2B orientate al ROI: strategia, gestione operativa, ottimizzazione CPL, ROAS e reporting dettagliato.</li>
-            <li><strong>Outbound Marketing &amp; Cold Outreach</strong> - Definizione target ICP, sequenze email outbound, LinkedIn outreach e cold calling strutturato su decision maker B2B (CEO, CMO, IT Manager, AD).</li>
-            <li><strong>Siti Web B2B orientati alla conversione</strong> - Progettazione e sviluppo siti web, landing page e funnel di acquisizione integrati, ottimizzati per generare lead qualificati.</li>
-          </ul>
+
+        <!-- ═══ SERVIZI ═══ -->
+        <section id="services" aria-label="Servizi di Digital Marketing CORAJE">
+          <h2>Servizi di Digital Marketing</h2>
+
+          <section aria-label="Servizi B2B per aziende">
+            <h3>Servizi B2B – Per Aziende &amp; Startup</h3>
+            <ul>
+              <li>
+                <article>
+                  <h4>Lead Generation B2B</h4>
+                  <p>Acquisizione prospect qualificati, qualificazione MQL/SQL, demand generation, nurturing e social selling su LinkedIn. Strategia personalizzata per ridurre il costo per lead e aumentare i tassi di conversione.</p>
+                  <ul>
+                    <li>Strategia LinkedIn Ads su decision maker (CEO, CMO, IT Manager)</li>
+                    <li>Qualificazione MQL/SQL e ottimizzazione del funnel commerciale</li>
+                    <li>Demand generation, social selling e nurturing avanzato</li>
+                    <li>KPI condivisi: CPL, conversion rate, pipeline generata</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>S-Marketing (Sales + Marketing Alignment)</h4>
+                  <p>Allineamento strategico tra marketing e vendite: definizione funnel condiviso, KPI comuni, SLA e ottimizzazione handover dei lead qualificati al team commerciale.</p>
+                  <ul>
+                    <li>Workshop di allineamento sales + marketing</li>
+                    <li>Definizione SLA, funnel condiviso e criteri di qualificazione lead</li>
+                    <li>Dashboard di monitoraggio integrata marketing-sales</li>
+                    <li>Riduzione del gap tra marketing qualified e sales qualified lead</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Marketing Automation</h4>
+                  <p>Setup CRM, workflow automatizzati, lead nurturing, segmentazione avanzata per buyer persona, lead scoring e analisi conversioni per PMI e aziende B2B.</p>
+                  <ul>
+                    <li>Setup e integrazione CRM (HubSpot, Salesforce, Pipedrive…)</li>
+                    <li>Workflow di nurturing automatizzati per ogni fase del funnel</li>
+                    <li>Lead scoring multi-step per prioritizzare i contatti più caldi</li>
+                    <li>Segmentazione avanzata per buyer persona e settore</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Performance Marketing (LinkedIn Ads, Google Ads, Meta Ads)</h4>
+                  <p>Campagne pubblicitarie B2B orientate al ROI: strategia, gestione operativa, ottimizzazione CPL, ROAS e reporting dettagliato.</p>
+                  <ul>
+                    <li>LinkedIn Ads: Sponsored Content, Message Ads, Lead Gen Forms</li>
+                    <li>Google Ads: Search, Display, Performance Max B2B</li>
+                    <li>Meta Ads per retargeting e brand awareness B2B</li>
+                    <li>Reporting mensile dettagliato con KPI misurabili</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Outbound Marketing &amp; Cold Outreach</h4>
+                  <p>Definizione target ICP, sequenze email outbound, LinkedIn outreach e cold calling strutturato su decision maker B2B (CEO, CMO, IT Manager, AD).</p>
+                  <ul>
+                    <li>Definizione ICP (Ideal Customer Profile) e targeting preciso</li>
+                    <li>Sequenze email outbound personalizzate e multicanale</li>
+                    <li>LinkedIn outreach automatizzato con supervisione umana</li>
+                    <li>Script e struttura per cold calling efficace</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Siti Web B2B orientati alla conversione</h4>
+                  <p>Progettazione e sviluppo siti web, landing page e funnel di acquisizione integrati, ottimizzati per generare lead qualificati.</p>
+                  <ul>
+                    <li>Analisi UX e architettura informativa orientata alla conversione</li>
+                    <li>Landing page ad alta conversione per campagne B2B</li>
+                    <li>Integrazione CRM, form e marketing automation</li>
+                    <li>Ottimizzazione SEO tecnica e on-page</li>
+                  </ul>
+                </article>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-label="Servizi B2C per attività locali">
+            <h3>Servizi B2C – Per Attività Locali</h3>
+            <p>Per ristoranti, parrucchieri, dentisti, palestre, artigiani, B&amp;B e altre attività locali: costruiamo la tua presenza digitale professionale, con una preview gratuita prima di qualsiasi impegno.</p>
+            <ul>
+              <li>
+                <article>
+                  <h4>Sito Web con Preview Gratuita</h4>
+                  <p>Prima lo vedi, poi decidi. Senza rischi. Realizziamo una bozza reale e navigabile del tuo sito in 24 ore. Nessun acconto, nessun impegno. Solo quando sei convinto, andiamo online.</p>
+                  <ul>
+                    <li>Preview gratuita e personalizzata in 24–48 ore</li>
+                    <li>Link privato per navigare il sito prima del lancio</li>
+                    <li>Progettazione UX/UI su misura per la tua attività</li>
+                    <li>Nessun costo anticipato: paghi solo se ti piace</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Visibilità su Google</h4>
+                  <p>Se non sei su Google, non esisti. Un sito professionale ottimizzato per essere trovato dai clienti locali che cercano esattamente quello che offri.</p>
+                  <ul>
+                    <li>SEO locale per comparire nelle ricerche di zona</li>
+                    <li>Google Business Profile configurato e ottimizzato</li>
+                    <li>Sito veloce e ottimizzato per smartphone</li>
+                    <li>Struttura pensata per convertire i visitatori in clienti</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Sponsorizzazione Contenuti</h4>
+                  <p>Raggiungi i tuoi clienti dove passano il tempo. Campagne pubblicitarie su Meta (Facebook e Instagram) e Google Ads pensate per portare clienti reali alla tua attività locale.</p>
+                  <ul>
+                    <li>Campagne Meta Ads su Facebook e Instagram geolocalizzate</li>
+                    <li>Google Ads: ricerca locale, display e Performance Max</li>
+                    <li>Creazione grafiche e contenuti per le inserzioni</li>
+                    <li>Monitoraggio budget, risultati e ottimizzazione continua</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Presenza Social Locale</h4>
+                  <p>I social sono importanti, ma non sono tuoi. Ti aiutiamo a usare i social come leva per portare traffico al sito – la tua casa digitale – senza dipendere dagli algoritmi.</p>
+                  <ul>
+                    <li>Strategia Instagram e Facebook per attività locali</li>
+                    <li>Contenuti che mostrano il vero valore del tuo lavoro</li>
+                    <li>Integrazione social nel sito per coerenza del brand</li>
+                    <li>Piano editoriale e gestione della community</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Restyling Sito Esistente</h4>
+                  <p>Un sito datato allontana i clienti. Se hai già un sito ma non ti rappresenta o non converte, lo modernizziamo mantenendo la tua identità.</p>
+                  <ul>
+                    <li>Analisi del sito attuale e dei competitor</li>
+                    <li>Redesign moderno e mobile-first</li>
+                    <li>Ottimizzazione velocità e performance</li>
+                    <li>Aggiornamento contenuti e testi strategici</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <h4>Prenotazioni &amp; Contatti Online</h4>
+                  <p>I tuoi clienti prenotano, tu lavori. Integriamo sistemi di prenotazione, form di contatto e chat WhatsApp direttamente nel sito.</p>
+                  <ul>
+                    <li>Sistema di prenotazione online integrato</li>
+                    <li>Form di contatto e richiesta preventivo</li>
+                    <li>Collegamento diretto WhatsApp Business</li>
+                    <li>Gestione orari, menu e servizi sempre aggiornati</li>
+                  </ul>
+                </article>
+              </li>
+            </ul>
+          </section>
         </section>
-        <section>
-          <h2>Perché scegliere CORAJE</h2>
-          <p>CORAJE nasce dall'esigenza concreta di aziende B2B che fanno marketing ma non vedono risultati commerciali misurabili. La differenza sta nell'approccio: strategia prima degli strumenti, misurazione reale dei risultati, integrazione tra marketing e vendite. Ogni progetto parte da un'analisi della situazione attuale, degli obiettivi e del mercato target.</p>
-        </section>
-        <section>
+
+        <!-- ═══ CASE STUDY ═══ -->
+        <section id="case-study" aria-label="Case study CORAJE – risultati concreti">
           <h2>Case Study e Risultati Concreti</h2>
+          <p>Risultati misurabili ottenuti con clienti reali, in settori diversi. Non promesse: numeri.</p>
           <ul>
-            <li><strong>Lead Generation B2B ERP</strong>: da 8.000 € di budget a 45.000 € di pipeline commerciale in 6 mesi tramite LinkedIn Ads mirate su decision maker e PMI. Campagna per multinazionale software ERP.</li>
-            <li><strong>Marketing Automation Cybersecurity</strong>: 8.500 record CRM standardizzati e segmentati per buyer persona (IT, CEO, AD). 92% database segmentato, -28% record non validi, 9 workflow di automazione implementati, funnel TOFU/MOFU/BOFU strutturato.</li>
-            <li><strong>Blockchain &amp; Green Tech - Altrefiamme</strong>: posizionamento del brand e storytelling per progetto di Digital Transformation nella filiera della biomassa legnosa. Tracciabilità Blockchain, IoT e Web3 presentato come case study al Master in Green Economy.</li>
+            <li>
+              <article>
+                <h3>Lead Generation B2B ERP – da 8.000 € di budget a 45.000 € di pipeline</h3>
+                <p>Strategia LinkedIn Ads su decision maker e PMI per una multinazionale software ERP. Obiettivo: generare lead altamente qualificati per il team sales. Risultato: 45.000 € di opportunità commerciali concrete partendo da 8.000 € di budget iniziale, in 6 mesi.</p>
+                <ul>
+                  <li>Campagna LinkedIn Ads su CEO, CFO e IT Manager di PMI italiane</li>
+                  <li>Lead scoring e qualificazione MQL/SQL integrata con il CRM</li>
+                  <li>Riduzione del CPL del 34% rispetto alle campagne precedenti</li>
+                  <li>Pipeline generata: 45.000 € in 6 mesi con 8.000 € di budget</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Marketing Automation Cybersecurity – 8.500 record trasformati in pipeline qualificata</h3>
+                <p>Sistema avanzato di marketing automation per un'azienda cybersecurity: pulizia e segmentazione CRM di 8.500 record per buyer persona (IT, CEO, AD), funnel TOFU/MOFU/BOFU e lead scoring multi-step.</p>
+                <ul>
+                  <li>92% del database segmentato per buyer persona</li>
+                  <li>–28% di record non validi eliminati dal CRM</li>
+                  <li>9 workflow di automazione implementati end-to-end</li>
+                  <li>Funnel strutturato TOFU/MOFU/BOFU con lead scoring</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Blockchain &amp; Green Tech – Altrefiamme: Digital Transformation nella filiera biomassa</h3>
+                <p>Posizionamento del brand e storytelling per un progetto di Digital Transformation nella filiera della biomassa legnosa. Tracciabilità Blockchain, IoT e Web3 presentato come case study al Master in Green Economy.</p>
+                <ul>
+                  <li>Strategia di brand positioning per mercato Green Tech</li>
+                  <li>Contenuti e storytelling per un pubblico istituzionale ed ESG</li>
+                  <li>Presentato come case study al Master in Green Economy</li>
+                  <li>Integrazione narrativa di Blockchain, IoT e sostenibilità</li>
+                </ul>
+              </article>
+            </li>
           </ul>
         </section>
-        <section>
+
+        <!-- ═══ REFERENZE ═══ -->
+        <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE">
+          <h2>Referenze Clienti</h2>
+          <p>Professionisti che hanno lavorato con Jessica Roccia condividono la loro esperienza.</p>
+          <ul>
+            <li>
+              <article>
+                <h3>Senior Digital Marketing – Settore IT</h3>
+                <blockquote>
+                  <p>"Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco – con sorriso, curiosità e grinta contagiosa."</p>
+                  <footer><cite>Senior Digital Marketing, Settore IT</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Product Manager – Settore Cybersecurity</h3>
+                <blockquote>
+                  <p>"In molti si definiscono 'marketer'. Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale – il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione."</p>
+                  <footer><cite>Product Manager, Settore Cybersecurity</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Marketing &amp; Communication Manager – Marketing Agency</h3>
+                <blockquote>
+                  <p>"Determinata, precisa e proattiva. Ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e analisi. Ha gestito progetti complessi con una padronanza che di solito si osserva in professionisti senior. La sua energia positiva e l'impegno nel perseguire l'eccellenza sono contagiosi."</p>
+                  <footer><cite>Marketing &amp; Communication Manager, Marketing Agency</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Marketing &amp; Sales Manager – Settore Finance</h3>
+                <blockquote>
+                  <p>"Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti."</p>
+                  <footer><cite>Marketing &amp; Sales Manager, Settore Finance</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+          </ul>
+          <p>Leggi tutte le referenze su <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/" rel="noopener noreferrer">LinkedIn</a>.</p>
+        </section>
+
+        <!-- ═══ FAQ ═══ -->
+        <section id="faq" aria-label="Domande frequenti sul Digital Marketing B2B e la Lead Generation" itemScope itemType="https://schema.org/FAQPage">
           <h2>Domande Frequenti</h2>
           <dl>
-            <dt>Quando un'azienda ha bisogno di una strategia di lead generation?</dt>
-            <dd>Quando il marketing genera attività ma non opportunità concrete. Se investi in campagne, contenuti o advertising senza riuscire a trasformare l'interesse in lead qualificati, probabilmente non ti manca effort: ti manca un sistema strutturato di lead generation.</dd>
-            <dt>Lavori solo con aziende B2B?</dt>
-            <dd>CORAJE nasce con un focus sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. Aiuto però anche piccole attività locali ad avere una presenza digitale professionale - con preview gratuita e senza impegno - per farsi trovare da nuovi clienti.</dd>
-            <dt>Quanto tempo serve per vedere risultati?</dt>
-            <dd>Dipende dal punto di partenza, dal mercato e dalla complessità del processo commerciale. In genere, una strategia ben costruita inizia a produrre insight e primi segnali concreti nei primi 30-90 giorni, ma la vera crescita arriva con ottimizzazione e continuità.</dd>
-            <dt>Come capire se CORAJE è il partner giusto?</dt>
-            <dd>Il modo migliore è una call di confronto: si parte dalla situazione attuale, si ragiona sugli obiettivi e si capisce se ha senso collaborare. Nessun impegno, nessuna pressione. L'obiettivo è trovare la soluzione giusta, anche se non sono io.</dd>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Quando un'azienda ha bisogno di una strategia di lead generation?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Quando il marketing genera attività ma non opportunità concrete. Se investi in campagne, contenuti o advertising senza riuscire a trasformare l'interesse in lead qualificati, probabilmente non ti manca effort: ti manca un sistema strutturato di lead generation.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Cosa fa una consulente di digital marketing B2B?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Una consulente di digital marketing B2B aiuta le aziende a progettare e ottimizzare strategie digitali orientate alla crescita, integrando attività come lead generation, advertising, funnel, CRM, marketing automation e supporto al processo commerciale.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">È davvero gratuita la preview del sito web per attività locali?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Sì, assolutamente. Realizziamo la bozza personalizzata senza alcun costo anticipato e senza alcun impegno da parte tua. Vogliamo che tu sia convinto del valore prima di spendere.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Dopo quanto tempo ricevo la preview?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Solitamente entro 24–48 ore lavorative dal primo contatto. Siamo molto veloci perché sappiamo che il tempo è denaro per la tua attività.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Cosa succede se la preview non mi piace?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Niente. Ci dici cosa non va e possiamo provare a modificarla, oppure semplicemente decidiamo di non procedere. Non ci sarà alcun costo per te.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Come capire se il mio marketing sta performando davvero?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Il marketing performa quando contribuisce concretamente alla crescita del business, non solo quando genera traffico o engagement. Se non sai da dove arrivano i lead, quanto ti costano o perché convertono (o non convertono), hai un problema di misurazione o di strategia.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Quanto tempo serve per vedere risultati da una strategia di lead generation?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Dipende dal punto di partenza, dal mercato e dalla complessità del processo commerciale. In genere, una strategia ben costruita inizia a produrre insight e primi segnali concreti nei primi 30–90 giorni, ma la vera crescita arriva con ottimizzazione e continuità.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Qual è la differenza tra fare advertising e avere una strategia di digital marketing?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">L'advertising è uno strumento. La strategia è il sistema che decide come, dove e perché usarlo. Fare campagne senza strategia significa investire budget senza una direzione chiara. Una strategia di digital marketing coordina canali, messaggi, funnel e obiettivi per generare risultati sostenibili.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Lavori solo con aziende B2B?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">CORAJE nasce con un focus particolare sul B2B e su contesti in cui il processo di vendita è complesso, consulenziale o ad alto valore. Aiuto però anche le piccole attività locali ad avere una presenza digitale professionale – con preview gratuita e senza impegno – per farsi trovare da nuovi clienti.</p>
+              </dd>
+            </div>
+            <div itemScope itemType="https://schema.org/Question">
+              <dt itemprop="name">Come capire se CORAJE è il partner giusto per la mia azienda?</dt>
+              <dd itemprop="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
+                <p itemprop="text">Con una chiamata strategica. Analizziamo insieme il tuo attuale processo di acquisizione clienti, gli obiettivi di crescita e le criticità del tuo marketing. Se c'è fit, costruiamo insieme un percorso. Se non c'è, te lo diremo con trasparenza.</p>
+              </dd>
+            </div>
           </dl>
         </section>
-        <section>
+
+        <!-- ═══ CONTATTI ═══ -->
+        <section id="contact" aria-label="Contatta Jessica Roccia – CORAJE">
           <h2>Contatti</h2>
           <address>
-            <p>CORAJE - <em>Jessica</em> Roccia</p>
+            <p><strong>CORAJE</strong> – <em>Jessica</em> Roccia, Consulente Digital Marketing B2B</p>
             <p>Pisa · Milano · Consulenza fisica o da remoto in tutta Italia</p>
             <p>Telefono / WhatsApp: <a href="tel:+393457020270">+39 345 7020270</a></p>
             <p>Email: <a href="mailto:&#106;&#101;&#115;&#115;&#105;&#99;&#97;&#46;&#114;&#111;&#99;&#99;&#105;&#97;&#64;&#99;&#111;&#114;&#97;&#106;&#101;&#46;&#105;&#116;">&#106;&#101;&#115;&#115;&#105;&#99;&#97;&#46;&#114;&#111;&#99;&#99;&#105;&#97;&#64;&#99;&#111;&#114;&#97;&#106;&#101;&#46;&#105;&#116;</a></p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager" rel="me">Jessica Roccia su LinkedIn</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager" rel="me noopener noreferrer">Jessica Roccia su LinkedIn</a></p>
+            <p>WhatsApp: <a href="https://wa.me/393457020270" rel="noopener noreferrer">Scrivimi su WhatsApp</a></p>
           </address>
         </section>
+
       </main>
-    </noscript>
+
+      <footer>
+        <p>&copy; 2026 CORAJE – <em>Jessica</em> Roccia. Tutti i diritti riservati. Pisa · Milano · Italia.</p>
+        <nav aria-label="Link utili">
+          <a href="https://www.iubenda.com/privacy-policy/93639896" rel="noopener noreferrer">Privacy Policy</a>
+          <a href="https://www.iubenda.com/privacy-policy/93639896/cookie-policy" rel="noopener noreferrer">Cookie Policy</a>
+          <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager" rel="me noopener noreferrer">LinkedIn</a>
+        </nav>
+      </footer>
+
+    </div><!-- /#static-content -->
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
     <script type="text/javascript">
 var _iub = _iub || [];
 _iub.csConfiguration = {
