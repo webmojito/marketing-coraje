@@ -86,7 +86,7 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
   const getScrollTop = (id: string): number | null => {
     const el = document.getElementById(id);
     if (!el) return null;
-    const navH = window.innerWidth >= 768 ? 128 : 64;
+    const navH = window.innerWidth >= 768 ? 224 : 128;
     // Walk offsetParent chain — works even when getBoundingClientRect is inaccurate
     let top = 0;
     let node: HTMLElement | null = el;
@@ -128,12 +128,12 @@ export function Navbar({ serviceMode, onServiceModeChange }: NavbarProps) {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-16 md:h-32 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-32 md:h-56 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo('home')} data-testid="nav-logo">
-            <span className="md:hidden"><CorajeLogo height={50} /></span>
-            <span className="hidden md:block"><CorajeLogo height={118} /></span>
+            <span className="md:hidden"><CorajeLogo height={120} /></span>
+            <span className="hidden md:block"><CorajeLogo height={200} /></span>
           </div>
 
           {/* Desktop nav */}
