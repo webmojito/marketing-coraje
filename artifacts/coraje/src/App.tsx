@@ -142,9 +142,11 @@ function App() {
             </div>
           </section>
 
-          <Suspense fallback={<SectionFallback />}>
-            <StoryMethod />
-          </Suspense>
+          <div className="mt-10 md:mt-16">
+            <Suspense fallback={<SectionFallback />}>
+              <StoryMethod />
+            </Suspense>
+          </div>
           <Suspense fallback={<SectionFallback />}>
             <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
           </Suspense>
