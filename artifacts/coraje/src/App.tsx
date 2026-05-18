@@ -142,6 +142,9 @@ function App() {
           </section>
 
           <Suspense fallback={<SectionFallback />}>
+            <Story />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
             <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
@@ -149,9 +152,6 @@ function App() {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <References />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Story />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <FAQ />
