@@ -173,9 +173,13 @@ function App() {
             </nav>
 
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-2">
+            <button
+              onClick={() => scrollToSection('home')}
+              className="flex items-center gap-2 cursor-pointer"
+              aria-label="Torna in cima"
+            >
               <CorajeLogo height={72} />
-            </div>
+            </button>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
