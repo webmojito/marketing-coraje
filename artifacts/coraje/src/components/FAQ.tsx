@@ -149,7 +149,7 @@ export function FAQ() {
           FAQ
         </p>
         <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-3 leading-tight">
-          Domande Frequenti – Lead Generation e Digital Marketing
+          Domande Frequenti – Lead Generation e Digital Marketing B2B e B2C
         </h2>
         <p className="text-center text-muted-foreground text-sm md:text-base mb-8 max-w-xl mx-auto">
           Risposte chiare per aziende che vogliono crescere e attività locali che vogliono farsi trovare online.
