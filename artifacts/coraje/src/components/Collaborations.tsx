@@ -1,4 +1,13 @@
-const PARTNERS = [
+interface Partner {
+  name: string;
+  url: string;
+  logo: string | null;
+  logoPng?: string;
+  monogram?: string | null;
+  darkCard?: boolean;
+}
+
+const PARTNERS: Partner[] = [
   {
     name: 'S-Marketing',
     url: 'https://s-marketing.it',
@@ -9,40 +18,32 @@ const PARTNERS = [
     name: 'Apuana SB',
     url: 'https://apuanasb.it/',
     logo: '/partner-apuana.svg',
-    monogram: null,
   },
   {
     name: 'Factorybook',
     url: 'https://www.factorybook.it/',
     logo: '/partner-factorybook.svg',
-    monogram: null,
-  },
-  {
-    name: 'Ecomate',
-    url: 'https://ecomate.eu/',
-    logo: '/partner-ecomate.svg',
-    monogram: null,
+    darkCard: true,
   },
   {
     name: 'Artigiano Digitale',
     url: 'https://artigianodigitale.tech/',
     logo: '/partner-artigianodigitale.webp',
     logoPng: '/partner-artigianodigitale.png',
-    monogram: null,
   },
   {
     name: 'Turini Rental',
     url: 'https://www.turinirentaldriver.it/',
     logo: '/partner-turini.webp',
     logoPng: '/partner-turini.png',
-    monogram: null,
   },
-] as const;
-
-type Partner = (typeof PARTNERS)[number];
+];
 
 function PartnerCard({ p }: { p: Partner }) {
   const isSvg = typeof p.logo === 'string' && p.logo.endsWith('.svg');
+  const cardBg = p.darkCard
+    ? 'rgba(20,22,40,0.95)'
+    : 'rgba(255,255,255,0.94)';
 
   return (
     <a
@@ -55,8 +56,8 @@ function PartnerCard({ p }: { p: Partner }) {
       <div
         className="relative flex items-center justify-center w-40 h-20 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105"
         style={{
-          background: 'rgba(255,255,255,0.94)',
-          borderColor: 'rgba(255,255,255,0.15)',
+          background: cardBg,
+          borderColor: p.darkCard ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.15)',
           boxShadow: '0 2px 16px rgba(0,0,0,0.3)',
         }}
       >
@@ -77,9 +78,9 @@ function PartnerCard({ p }: { p: Partner }) {
           />
         ) : (
           <picture>
-            {'logoPng' in p && <source srcSet={p.logo!} type="image/webp" />}
+            {p.logoPng && <source srcSet={p.logo!} type="image/webp" />}
             <img
-              src={'logoPng' in p ? (p as { logoPng: string }).logoPng : p.logo!}
+              src={p.logoPng ?? p.logo!}
               alt={p.name}
               loading="lazy"
               decoding="async"
