@@ -32,10 +32,11 @@ const PARTNERS: Partner[] = [
     logoPng: '/partner-artigianodigitale.png',
   },
   {
-    name: 'Turini Rental',
+    name: 'Turini Rental Driver',
     url: 'https://www.turinirentaldriver.it/',
     logo: '/partner-turini.webp',
     logoPng: '/partner-turini.png',
+    darkCard: true,
   },
 ];
 
