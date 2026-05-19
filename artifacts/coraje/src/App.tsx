@@ -7,6 +7,7 @@ import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const Collaborations = lazy(() => import('./components/Collaborations').then(m => ({ default: m.Collaborations })));
 const StoryMethod = lazy(() => import('./components/StoryMethod').then(m => ({ default: m.StoryMethod })));
 const Story      = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
 const Services   = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
@@ -149,6 +150,7 @@ function App() {
             <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
             <CaseStudies />
             <References />
+            <Collaborations />
             <Story />
             <FAQ />
             <Contact />

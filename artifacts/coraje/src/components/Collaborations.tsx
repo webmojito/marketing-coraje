@@ -1,0 +1,143 @@
+const PARTNERS = [
+  {
+    name: 'S-Marketing',
+    url: 'https://s-marketing.it',
+    logo: null,
+    monogram: 'S·M',
+  },
+  {
+    name: 'Apuana SB',
+    url: 'https://apuanasb.it/',
+    logo: '/partner-apuana.svg',
+    monogram: null,
+  },
+  {
+    name: 'Factorybook',
+    url: 'https://www.factorybook.it/',
+    logo: '/partner-factorybook.svg',
+    monogram: null,
+  },
+  {
+    name: 'Ecomate',
+    url: 'https://ecomate.eu/',
+    logo: '/partner-ecomate.svg',
+    monogram: null,
+  },
+  {
+    name: 'Artigiano Digitale',
+    url: 'https://artigianodigitale.tech/',
+    logo: '/partner-artigianodigitale.webp',
+    logoPng: '/partner-artigianodigitale.png',
+    monogram: null,
+  },
+  {
+    name: 'Turini Rental',
+    url: 'https://www.turinirentaldriver.it/',
+    logo: '/partner-turini.webp',
+    logoPng: '/partner-turini.png',
+    monogram: null,
+  },
+] as const;
+
+type Partner = (typeof PARTNERS)[number];
+
+function PartnerCard({ p }: { p: Partner }) {
+  const isSvg = typeof p.logo === 'string' && p.logo.endsWith('.svg');
+
+  return (
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={p.name}
+      className="group flex flex-col items-center gap-3 focus:outline-none"
+    >
+      <div
+        className="relative flex items-center justify-center w-40 h-20 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105"
+        style={{
+          background: 'rgba(255,255,255,0.94)',
+          borderColor: 'rgba(255,255,255,0.15)',
+          boxShadow: '0 2px 16px rgba(0,0,0,0.3)',
+        }}
+      >
+        {p.monogram ? (
+          <span
+            className="font-black text-2xl tracking-tight select-none"
+            style={{ color: '#FF007A', letterSpacing: '-0.04em' }}
+          >
+            {p.monogram}
+          </span>
+        ) : isSvg ? (
+          <img
+            src={p.logo!}
+            alt={p.name}
+            loading="lazy"
+            decoding="async"
+            className="w-[85%] h-[70%] object-contain"
+          />
+        ) : (
+          <picture>
+            {'logoPng' in p && <source srcSet={p.logo!} type="image/webp" />}
+            <img
+              src={'logoPng' in p ? (p as { logoPng: string }).logoPng : p.logo!}
+              alt={p.name}
+              loading="lazy"
+              decoding="async"
+              className="w-[90%] h-[75%] object-contain"
+            />
+          </picture>
+        )}
+
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"
+          style={{ boxShadow: 'inset 0 0 0 2px rgba(255,0,122,0.5)' }}
+        />
+      </div>
+
+      <span
+        className="text-xs font-semibold text-center leading-tight transition-colors duration-200 group-hover:text-white"
+        style={{ color: 'rgba(255,255,255,0.55)', maxWidth: 136 }}
+      >
+        {p.name}
+      </span>
+    </a>
+  );
+}
+
+export function Collaborations() {
+  return (
+    <section
+      id="collaborazioni"
+      aria-label="Collaborazioni e Partnership"
+      className="relative border-t overflow-hidden"
+      style={{
+        borderColor: 'rgba(255,255,255,0.06)',
+        background:
+          'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(157,0,255,0.05) 0%, transparent 60%), hsl(var(--background))',
+      }}
+    >
+      <div className="container mx-auto px-4 py-12 md:py-16 max-w-5xl">
+        <div className="text-center mb-10">
+          <p
+            className="text-xs font-bold uppercase tracking-widest mb-3"
+            style={{ color: '#E8A0FF' }}
+          >
+            Ecosistema
+          </p>
+          <h2 className="text-xl md:text-2xl font-bold text-white">
+            Collaborazioni &amp; Partnership
+          </h2>
+          <p className="text-gray-400 text-sm md:text-base mt-2 max-w-xl mx-auto">
+            Realtà con cui collaboro per portare valore concreto ai clienti.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-6 md:gap-8">
+          {PARTNERS.map(p => (
+            <PartnerCard key={p.name} p={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
