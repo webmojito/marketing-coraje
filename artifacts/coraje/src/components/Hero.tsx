@@ -81,7 +81,7 @@ export function Hero() {
       return;
     }
     canvas.style.display = '';
-    const ctx = canvas.getContext('2d', { willReadFrequently: false });
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
     const resize = () => {
