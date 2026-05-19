@@ -590,6 +590,18 @@ img[loading="lazy"] {
    so these override bg-background / bg-muted/* classes.
    ══════════════════════════════════════════════════════ */
 
+/* ── content-visibility: lazy-render below-fold sections ── */
+#chi-e-coraje,
+#story,
+#services,
+#case-study,
+#cases,
+#faq,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 700px;
+}
+
 /* Story — sottile nebula magenta angolo in alto a destra */
 #story {
   background:

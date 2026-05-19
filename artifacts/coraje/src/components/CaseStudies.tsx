@@ -139,7 +139,7 @@ function CaseModal({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
           className="relative shrink-0 md:w-5/12"
           style={{ height: 200, minHeight: 200 }}
         >
-          <img src={c.photo} alt={c.photoAlt} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: c.photoPosition ?? 'center' }} />
+          <img src={c.photo} alt={c.photoAlt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: c.photoPosition ?? 'center' }} />
           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,12,30,0.92) 38%, rgba(10,12,30,0.12) 100%)" }} />
           <div className="absolute bottom-4 left-4 right-4">
             <span

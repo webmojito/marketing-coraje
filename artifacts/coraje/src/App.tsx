@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { scrollToSection } from '@/lib/utils';
 import { Navbar } from './components/Navbar';
 import { CorajeLogo } from './components/CorajeLogo';
@@ -6,13 +6,14 @@ import { Hero } from './components/Hero';
 import { CursorGlow } from './components/CursorGlow';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { StoryMethod } from './components/StoryMethod';
-import { Story } from './components/Story';
-import { Services } from './components/Services';
-import { CaseStudies } from './components/CaseStudies';
-import { References } from './components/References';
-import { FAQ } from './components/FAQ';
-import { Contact } from './components/Contact';
+
+const StoryMethod = lazy(() => import('./components/StoryMethod').then(m => ({ default: m.StoryMethod })));
+const Story      = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
+const Services   = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
+const CaseStudies= lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
+const References = lazy(() => import('./components/References').then(m => ({ default: m.References })));
+const FAQ        = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
+const Contact    = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
 
 export type ServiceMode = 'b2b' | 'b2c';
 
@@ -117,7 +118,10 @@ function App() {
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
             <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)' }}>
-              <img src="/abstract-growth.png" alt="" width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.75 }} />
+              <picture>
+                <source srcSet="/abstract-growth.webp" type="image/webp" />
+                <img src="/abstract-growth.png" alt="" width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.75 }} />
+              </picture>
             </div>
             <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
               <p
@@ -138,15 +142,17 @@ function App() {
             </div>
           </section>
 
-          <div className="mt-10 md:mt-16">
-            <StoryMethod />
-          </div>
-          <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
-          <CaseStudies />
-          <References />
-          <Story />
-          <FAQ />
-          <Contact />
+          <Suspense fallback={null}>
+            <div className="mt-10 md:mt-16">
+              <StoryMethod />
+            </div>
+            <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
+            <CaseStudies />
+            <References />
+            <Story />
+            <FAQ />
+            <Contact />
+          </Suspense>
         </main>
 
         <footer className="bg-black text-white/50 py-12 border-t border-white/10">
