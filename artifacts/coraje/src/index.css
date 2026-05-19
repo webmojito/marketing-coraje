@@ -406,11 +406,11 @@ body.mobile-menu-open {
 
 /* ── Smooth section anchor offset for fixed navbar ── */
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 128px;
 }
 @media (min-width: 768px) {
   section[id] {
-    scroll-margin-top: 112px;
+    scroll-margin-top: 176px;
   }
 }
 

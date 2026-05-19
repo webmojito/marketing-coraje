@@ -115,7 +115,7 @@ export function Navbar() {
       />
 
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-        <div className="container mx-auto px-4 h-24 md:h-28 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-32 md:h-44 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <a
@@ -124,8 +124,8 @@ export function Navbar() {
             className="flex items-center cursor-pointer shrink-0 no-underline"
             data-testid="nav-logo"
           >
-            <span className="md:hidden"><CorajeLogo height={80} /></span>
-            <span className="hidden md:block"><CorajeLogo height={104} /></span>
+            <span className="md:hidden"><CorajeLogo height={115} /></span>
+            <span className="hidden md:block"><CorajeLogo height={162} /></span>
           </a>
 
           {/* Desktop nav */}
@@ -172,7 +172,7 @@ export function Navbar() {
           className="fixed inset-0 z-40 flex flex-col md:hidden"
           style={{ background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(16px)' }}
         >
-          <div className="h-16 shrink-0" />
+          <div className="h-32 shrink-0" />
 
           <div className="flex-1 overflow-y-auto px-5 pb-6">
             <p className="text-xs font-semibold uppercase tracking-widest mt-5 mb-3" style={{ color: 'rgba(255,255,255,0.65)' }}>
