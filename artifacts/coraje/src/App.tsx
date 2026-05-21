@@ -131,21 +131,20 @@ function App() {
 
               {/* Profile header */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10">
-                <picture
-                  className="w-24 h-24 rounded-full overflow-hidden shrink-0"
-                  style={{ boxShadow: '0 0 0 2.5px rgba(255,0,122,0.45)' }}
+                <div
+                  className="w-32 h-32 rounded-full overflow-hidden shrink-0"
+                  style={{ boxShadow: '0 0 0 3px rgba(255,0,122,0.50)' }}
                 >
-                  <source srcSet="/jessica.webp" type="image/webp" />
                   <img
-                    src="/jessica.png"
+                    src="/jessica.jpg"
                     alt="Jessica Roccia"
-                    width="96"
-                    height="96"
+                    width="128"
+                    height="128"
                     loading="eager"
                     decoding="async"
-                    className="w-24 h-24 object-cover object-top"
+                    className="w-full h-full object-cover object-top"
                   />
-                </picture>
+                </div>
                 <div>
                   <h2 className="text-2xl md:text-3xl font-black text-white mb-1">Jessica Roccia</h2>
                   <p
