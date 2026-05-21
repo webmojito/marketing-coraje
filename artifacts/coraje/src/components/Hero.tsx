@@ -241,6 +241,7 @@ export function Hero() {
         {/* CTA */}
         <div
           ref={btnWrapRef}
+          className="flex flex-col items-center gap-6"
           style={{
             transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)',
             animation: 'fadeIn 0.8s ease 0.9s both',
@@ -270,7 +271,7 @@ export function Hero() {
           </Button>
           <button
             onClick={() => scrollToSection('chi-e-coraje')}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 hover:gap-3"
+            className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 hover:gap-3"
             style={{ color: 'rgba(255,255,255,0.55)', letterSpacing: '0.04em' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.90)'; }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)'; }}
