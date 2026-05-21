@@ -125,9 +125,53 @@ function App() {
               </picture>
             </div>
             <div className="container mx-auto px-4 py-12 md:py-16 max-w-3xl relative">
-              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: '#E8A0FF' }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-8" style={{ color: '#E8A0FF' }}>
                 Scopri chi sono
               </p>
+
+              {/* Profile header */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10">
+                <picture>
+                  <source srcSet="/jessica.webp" type="image/webp" />
+                  <img
+                    src="/jessica.png"
+                    alt="Jessica Roccia"
+                    width="96"
+                    height="96"
+                    loading="eager"
+                    decoding="async"
+                    className="w-24 h-24 rounded-full object-cover object-top shrink-0 ring-2"
+                    style={{ '--tw-ring-color': 'rgba(255,0,122,0.40)' } as React.CSSProperties}
+                  />
+                </picture>
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-black text-white mb-1">Jessica Roccia</h2>
+                  <p
+                    className="text-sm md:text-base font-semibold mb-3"
+                    style={{ background: 'linear-gradient(90deg,#FF007A,#FF5E00,#9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
+                  >
+                    Digital Marketing Strategist &amp; Lead Generation Expert
+                  </p>
+                  <div className="space-y-2 text-gray-300 text-sm md:text-base leading-relaxed">
+                    <p>
+                      Laureata in Marketing e Ricerche di mercato presso la{' '}
+                      <a href="https://www.unipi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Pisa</a>
+                      , con Master in Digital Marketing presso{' '}
+                      <a href="https://www.pin.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">PIN di Prato</a>
+                      {' '}–{' '}
+                      <a href="https://www.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Firenze</a>
+                      {' '}e specializzazione in Blockchain presso il{' '}
+                      <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Politecnico di Milano</a>.
+                    </p>
+                    <p>
+                      Nella vita ho sempre avuto un problema: <strong className="text-white">la curiosità</strong>. Quella che ti porta a dire <em>"vediamo come funziona"</em> e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
+                    </p>
+                    <p>
+                      E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               {/* Education pills */}
               <div className="flex flex-wrap gap-2 mb-8">

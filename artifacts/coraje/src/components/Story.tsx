@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { scrollToSection } from '@/lib/utils';
 
 export function Story() {
   const [spainOpen, setSpainOpen] = useState(false);
-  const [jessicaOpen, setJessicaOpen] = useState(false);
   const [pronunciaOpen, setPronunciaOpen] = useState(false);
   const [speakerActive, setSpeakerActive] = useState(false);
 
@@ -139,42 +139,15 @@ export function Story() {
               <p className="text-foreground font-semibold mb-2">Ed è anche "Je": <em>Jessica</em>.</p>
               <p className="text-muted-foreground text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
               <button
-                onClick={() => { setJessicaOpen(o => !o); setSpainOpen(false); setPronunciaOpen(false); }}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
+                onClick={() => scrollToSection('chi-e-coraje')}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5 hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
               >
-                <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: jessicaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
+                <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0">
                   <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
                 </svg>
-                {!jessicaOpen && 'Scopri chi sono'}
+                Scopri chi sono
               </button>
-              {jessicaOpen && (
-                <div className="mt-4 pt-4 border-t space-y-3" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
-                  <div className="flex items-center gap-3">
-                    <picture>
-                      <source srcSet="/jessica.webp" type="image/webp" />
-                      <img src="/jessica.png" alt="Jessica Roccia" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover object-top ring-2 shrink-0" style={{ '--tw-ring-color': 'rgba(255,0,122,0.3)' } as React.CSSProperties} />
-                    </picture>
-                    <div>
-                      <p className="text-foreground font-bold text-sm"><em>Jessica</em> Roccia</p>
-                      <p className="text-xs gradient-text font-medium leading-snug">Digital Marketing Strategist & Lead Generation Expert</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3 text-muted-foreground text-sm leading-relaxed">
-                    <p>Laureata in Marketing e Ricerche di mercato presso la{' '}
-                      <a href="https://www.unipi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Pisa</a>
-                      , con Master in Digital Marketing presso{' '}
-                      <a href="https://www.pin.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">PIN di Prato</a>
-                      {' '}–{' '}
-                      <a href="https://www.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Firenze</a>
-                      {' '}e specializzazione in Blockchain presso il{' '}
-                      <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Politecnico di Milano</a>
-                      .</p>
-                    <p>Nella vita ho sempre avuto un problema: la curiosità. Quella che ti porta a dire "vediamo come funziona" e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.</p>
-                    <p>E sì, ho scelto il marketing perché è uno dei pochi linguaggi che unisce tutto questo: analisi e creatività, numeri e intuizione, strategia e relazione.</p>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
