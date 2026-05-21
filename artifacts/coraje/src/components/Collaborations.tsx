@@ -11,8 +11,7 @@ const PARTNERS: Partner[] = [
   {
     name: 'S-Marketing',
     url: 'https://s-marketing.it',
-    logo: '/partner-smarketing-nobg.png',
-    darkCard: true,
+    logo: '/partner-smarketing.png',
   },
   {
     name: 'Apuana SB',
