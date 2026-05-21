@@ -268,6 +268,19 @@ export function Hero() {
           >
             Parliamo di Strategia
           </Button>
+          <button
+            onClick={() => scrollToSection('chi-e-coraje')}
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 hover:gap-3"
+            style={{ color: 'rgba(255,255,255,0.55)', letterSpacing: '0.04em' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.90)'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)'; }}
+            data-testid="hero-chi-sono-cta"
+          >
+            Scopri chi sono
+            <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" aria-hidden="true">
+              <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
 

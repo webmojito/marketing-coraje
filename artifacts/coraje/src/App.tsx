@@ -115,7 +115,7 @@ function App() {
           <section
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
-            className="relative border-b overflow-hidden scroll-mt-16 md:scroll-mt-20"
+            className="relative border-b overflow-hidden"
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
             <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)' }}>
@@ -124,22 +124,109 @@ function App() {
                 <img src="/abstract-growth.png" alt="" width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ opacity: 0.75 }} />
               </picture>
             </div>
-            <div className="container mx-auto px-4 py-10 md:py-12 max-w-4xl">
-              <p
-                className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: '#E8A0FF' }}
+            <div className="container mx-auto px-4 py-12 md:py-16 max-w-3xl relative">
+              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: '#E8A0FF' }}>
+                Scopri chi sono
+              </p>
+
+              {/* Education pills */}
+              <div className="flex flex-wrap gap-2 mb-8">
+                {[
+                  'Università di Pisa — Marketing & Ricerche di Mercato',
+                  'Master Digital Marketing — PIN / Univ. Firenze',
+                  'Blockchain — Politecnico di Milano',
+                ].map(pill => (
+                  <span
+                    key={pill}
+                    className="text-xs font-semibold px-3 py-1 rounded-full border"
+                    style={{ color: '#E8A0FF', borderColor: 'rgba(232,160,255,0.30)', background: 'rgba(157,0,255,0.10)' }}
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+
+              {/* Bio */}
+              <div className="space-y-5 text-gray-300 text-base md:text-lg leading-relaxed mb-10">
+                <p>
+                  Nella vita ho sempre avuto un piccolo problema:{' '}
+                  <strong className="text-white">la curiosità</strong>.
+                  Quella che ti porta a chiederti <em>"come funziona davvero?"</em> e che, una domanda
+                  dopo l'altra, ti ritrova a ottimizzare campagne, funnel, CRM, Ads e, a volte, anche
+                  i processi delle aziende con cui lavori.
+                </p>
+                <p>
+                  Ho scelto il marketing perché è uno dei pochi mondi in cui{' '}
+                  <strong className="text-white">analisi e creatività convivono davvero</strong>:
+                  dati e intuizione, strategia e relazioni, performance e visione.
+                </p>
+                <p>
+                  Negli anni ho costruito il mio percorso lavorando a stretto contatto con{' '}
+                  <strong className="text-white">aziende tecnologiche, realtà B2B e startup innovative</strong>,
+                  sviluppando un approccio concreto, orientato alla crescita e al business.
+                </p>
+              </div>
+
+              {/* Divider */}
+              <div className="border-t mb-10" style={{ borderColor: 'rgba(255,0,122,0.18)' }} />
+
+              {/* Cosa faccio */}
+              <h2 className="text-xl md:text-2xl font-bold text-white mb-4">Cosa faccio</h2>
+              <div className="space-y-5 text-gray-300 text-base md:text-lg leading-relaxed mb-8">
+                <p>
+                  Sono una consulente marketing specializzata nello sviluppo di{' '}
+                  <strong className="text-white">strategie di crescita</strong> per aziende IT,
+                  Software House, Cybersecurity, startup e realtà B2B.
+                </p>
+                <p>
+                  Credo fortemente nel concetto di{' '}
+                  <strong className="text-white">SMarketing</strong>: un approccio integrato che
+                  unisce marketing e strategia commerciale per creare processi più efficaci,
+                  relazioni più solide e una crescita più strutturata.
+                </p>
+                <p>Per me fare SMarketing significa aiutare aziende e management a:</p>
+              </div>
+
+              <ul className="space-y-3 mb-10">
+                {[
+                  'Aumentare visibilità e fatturato',
+                  'Rafforzare il proprio posizionamento',
+                  'Generare opportunità di business più qualificate',
+                  'Integrare la sostenibilità nel modello aziendale trasformandola in un vantaggio competitivo reale',
+                ].map(item => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      className="mt-1 w-4 h-4 rounded-full shrink-0 flex items-center justify-center"
+                      style={{ background: 'rgba(255,0,122,0.15)', border: '1.5px solid rgba(255,0,122,0.50)' }}
+                    >
+                      <svg viewBox="0 0 10 10" className="w-2.5 h-2.5" fill="none">
+                        <path d="M2 5.5l2 2 4-4" stroke="#FF007A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                    <span className="text-gray-200 text-base leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* LinkedIn CTA */}
+              <a
+                href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full px-6 py-3 font-semibold text-sm transition-all duration-300 hover:scale-105 no-underline"
+                style={{
+                  background: 'rgba(10,102,194,0.15)',
+                  border: '1.5px solid rgba(10,102,194,0.50)',
+                  color: '#5BA4F5',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#0A66C2'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.15)'; (e.currentTarget as HTMLElement).style.color = '#5BA4F5'; }}
               >
-                Chi è CORAJE
-              </p>
-              <h2 className="text-xl md:text-2xl font-bold text-white leading-snug mb-3">
-                Una realtà specializzata in lead generation e digital marketing per aziende B2B e attività locali B2C.
-              </h2>
-              <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                Aiuto team marketing e commerciali a costruire sistemi di acquisizione più efficaci
-                attraverso <strong className="text-white">strategia</strong>,{' '}
-                <strong className="text-white">advertising</strong> e{' '}
-                <strong className="text-white">marketing automation</strong>.
-              </p>
+                <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                Connettiti con me su LinkedIn
+              </a>
             </div>
           </section>
 
