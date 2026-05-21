@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { X, Menu, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail, Building2 } from "lucide-react";
+import { X, Menu, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail, Building2, Home } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
 import { scrollToSection } from '@/lib/utils';
 
 const MOBILE_NAV = [
+  { id: 'home',       label: 'Home',            icon: Home,       color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
   { id: 'story',      label: 'Perché CoraJE?', icon: Zap,        color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
   { id: 'services',   label: 'Servizi',         icon: Building2,  color: '#00C2CB', bg: 'rgba(0,194,203,0.08)' },
   { id: 'case-study', label: 'Case Study',      icon: BookOpen,   color: '#FF5E00', bg: 'rgba(255,94,0,0.08)' },
@@ -13,6 +14,7 @@ const MOBILE_NAV = [
 ];
 
 const NAV_COLORS: Record<string, string> = {
+  home:        '#FF007A',
   story:       '#FF007A',
   services:    '#00C2CB',
   'case-study':'#FF5E00',
@@ -130,6 +132,7 @@ export function Navbar() {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1 font-medium">
+            {desktopLink('home',        'Home')}
             {desktopLink('story',       'Perché CoraJE?')}
             {desktopLink('services',    'Servizi')}
             {desktopLink('case-study',  'Case Study')}
