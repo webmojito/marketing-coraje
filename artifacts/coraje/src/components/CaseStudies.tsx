@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { X, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Hammer, Download } from "lucide-react";
+import { scrollToSection } from '@/lib/utils';
 
 /* ─── Types ─────────────────────────────────────────────────────── */
 interface CaseStudy {
@@ -507,18 +508,21 @@ export function CaseStudies() {
         {/* ── Siti in costruzione ── */}
         <WipSites />
 
-        {/* Attribution */}
-        <p className="text-center text-xs text-muted-foreground mt-6">
-          In collaborazione con il team di tecnici e sviluppatori di{" "}
-          <a
-            href="https://artigianodigitale.tech/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-foreground transition-colors"
+        {/* CTA anteprima */}
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={() => scrollToSection('contact')}
+            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-bold text-sm transition-all duration-300 hover:scale-105"
+            style={{ background: 'linear-gradient(135deg,#FF007A 0%,#9D00FF 100%)', color: '#fff', boxShadow: '0 4px 24px rgba(255,0,122,0.30)' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 36px rgba(255,0,122,0.55)'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(255,0,122,0.30)'; }}
           >
-            artigianodigitale.tech
-          </a>
-        </p>
+            Richiedi ora l&apos;anteprima gratuita del tuo sito web
+            <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </div>
 
       </div>
 
