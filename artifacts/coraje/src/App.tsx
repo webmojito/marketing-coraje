@@ -255,12 +255,10 @@ function App() {
                   Software House, Cybersecurity, startup e realtà B2B.
                 </p>
                 <p>
-                  Credo fortemente nel concetto di{' '}
-                  <strong className="text-white">SMarketing</strong>: un approccio integrato che
-                  unisce marketing e strategia commerciale per creare processi più efficaci,
-                  relazioni più solide e una crescita più strutturata.
+                  Negli anni ho costruito il mio percorso lavorando a stretto contatto con{' '}
+                  <strong className="text-white">realtà multinazionali, piccole e medie imprese</strong>{' '}
+                  e agenzie di marketing, sviluppando un approccio concreto, orientato alla crescita e al business.
                 </p>
-                <p>Per me fare SMarketing significa aiutare aziende e management a:</p>
               </div>
 
               <ul className="space-y-3 mb-10">
