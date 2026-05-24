@@ -225,27 +225,6 @@ function App() {
                 );
               })()}
 
-              {/* Bio */}
-              <div className="space-y-5 text-gray-300 text-base md:text-lg leading-relaxed mb-10">
-                <p>
-                  Nella vita ho sempre avuto un piccolo problema:{' '}
-                  <strong className="text-white">la curiosità</strong>.
-                  Quella che ti porta a chiederti <em>"come funziona davvero?"</em> e che, una domanda
-                  dopo l'altra, ti ritrova a ottimizzare campagne, funnel, CRM, Ads e, a volte, anche
-                  i processi delle aziende con cui lavori.
-                </p>
-                <p>
-                  Ho scelto il marketing perché è uno dei pochi mondi in cui{' '}
-                  <strong className="text-white">analisi e creatività convivono davvero</strong>:
-                  dati e intuizione, strategia e relazioni, performance e visione.
-                </p>
-                <p>
-                  Negli anni ho costruito il mio percorso lavorando a stretto contatto con{' '}
-                  <strong className="text-white">aziende tecnologiche, realtà B2B e startup innovative</strong>,
-                  sviluppando un approccio concreto, orientato alla crescita e al business.
-                </p>
-              </div>
-
               {/* LinkedIn CTA — before Cosa faccio */}
               <div className="mb-10">
                 <a
