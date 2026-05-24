@@ -20,6 +20,7 @@ export type ServiceMode = 'b2b' | 'b2c';
 
 function App() {
   const [serviceMode, setServiceMode] = useState<ServiceMode>('b2b');
+  const [hoveredEdu, setHoveredEdu] = useState<number | null>(null);
 
   /* ── Scroll-reveal IntersectionObserver ── */
   useEffect(() => {
@@ -175,21 +176,54 @@ function App() {
               </div>
 
               {/* Education pills */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                {[
-                  'Università di Pisa — Marketing & Ricerche di Mercato',
-                  'Master Digital Marketing — PIN / Univ. Firenze',
-                  'Blockchain — Politecnico di Milano',
-                ].map(pill => (
-                  <span
-                    key={pill}
-                    className="text-xs font-semibold px-3 py-1 rounded-full border"
-                    style={{ color: '#E8A0FF', borderColor: 'rgba(232,160,255,0.30)', background: 'rgba(157,0,255,0.10)' }}
-                  >
-                    {pill}
-                  </span>
-                ))}
-              </div>
+              {(() => {
+                const EDU = [
+                  { degree: 'Laurea triennale in Economia Aziendale', uni: 'Università di Pisa', url: 'https://www.unipi.it/', color: '#FF007A' },
+                  { degree: 'Programma Erasmus+ in Spagna', uni: 'Universidad de Cadiz', url: 'https://www.uca.es/', color: '#FF5E00' },
+                  { degree: 'Master in Digital Marketing', uni: 'Polo PIN di Prato, Università di Firenze', url: 'https://www.polopin.it/', color: '#9D00FF' },
+                  { degree: 'Laurea Magistrale in Marketing e Ricerche di Mercato', uni: 'Università di Pisa', url: 'https://www.unipi.it/', color: '#00C9FF' },
+                  { degree: 'Blockchain Program', uni: 'Politecnico di Milano', url: 'https://www.polimi.it/', color: '#FFD700' },
+                  { degree: 'Master in Green Economy e Digitalizzazione dei sistemi produttivi', uni: 'Università San Raffaele di Roma', url: 'https://www.unisr.it/', color: '#00D48A' },
+                ];
+                return (
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    {EDU.map((item, i) => {
+                      const hovered = hoveredEdu === i;
+                      return (
+                        <a
+                          key={i}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onMouseEnter={() => setHoveredEdu(i)}
+                          onMouseLeave={() => setHoveredEdu(null)}
+                          className="flex flex-col px-4 py-2.5 rounded-xl border transition-all duration-200 no-underline cursor-pointer"
+                          style={hovered
+                            ? { background: `${item.color}18`, borderColor: item.color, boxShadow: `0 0 12px ${item.color}33` }
+                            : { background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.12)' }
+                          }
+                        >
+                          <span
+                            className="text-xs font-medium leading-snug mb-0.5 transition-colors duration-200"
+                            style={{ color: hovered ? '#fff' : 'rgba(255,255,255,0.60)' }}
+                          >
+                            {item.degree}
+                          </span>
+                          <span
+                            className="text-sm font-bold leading-snug transition-colors duration-200 flex items-center gap-1"
+                            style={{ color: hovered ? item.color : 'rgba(255,255,255,0.85)' }}
+                          >
+                            {item.uni}
+                            <svg className="inline-block w-3 h-3 shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8">
+                              <path d="M2 10L10 2M10 2H5M10 2v5"/>
+                            </svg>
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
               {/* Bio */}
               <div className="space-y-5 text-gray-300 text-base md:text-lg leading-relaxed mb-10">
