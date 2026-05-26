@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { scrollToSection } from '@/lib/utils';
-import { CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck } from "lucide-react";
+import { CheckCircle2, ArrowRight, ChevronLeft, ChevronRight, Building2, Store, Utensils, Scissors, Stethoscope, Dumbbell, Hammer, Home, BedDouble, LayoutGrid, Code2, ShieldCheck, TrendingUp, FlaskConical, GraduationCap, Rocket, Target, Users2, Zap, BarChart3, Phone, Globe, Eye, Search, Megaphone, Share2, Wand2, CalendarCheck, Award, Lock } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import type { ComponentType, SVGProps, CSSProperties } from "react";
 
@@ -527,6 +527,50 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 { label: 'Farma',          Icon: FlaskConical },
                 { label: 'Formazione',     Icon: GraduationCap },
                 { label: 'Startup',        Icon: Rocket },
+              ].map(({ label, Icon }, i) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 py-5 px-3 transition-all duration-300 cursor-default anim-scale-in"
+                  style={{ animationDelay: `${0.24 + i * 0.07}s` }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = c.border;
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${c.shadow}`;
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = '';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '';
+                  }}
+                >
+                  <span
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ background: c.light }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: c.text }} />
+                  </span>
+                  <span className="text-xs font-semibold text-foreground text-center leading-tight">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* B2B certifications strip */}
+        {serviceMode === 'b2b' && (
+          <div className="mt-6 rounded-2xl border border-border bg-card px-6 md:px-10 py-7 anim-fade-up anim-fade-up-d2">
+            <p className="text-center font-bold text-foreground text-xl md:text-2xl mb-1">
+              Certificazioni
+            </p>
+            <p className="text-center text-muted-foreground text-sm mb-6">
+              Formazione continua sugli strumenti più avanzati del settore.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {[
+                { label: 'Google Ads',                     Icon: Target    },
+                { label: 'HubSpot Marketing Software',     Icon: Megaphone },
+                { label: 'Semrush',                        Icon: Search    },
+                { label: 'Conductor All-Star',             Icon: Award     },
+                { label: 'Cybersecurity MY DPO',           Icon: ShieldCheck },
+                { label: 'Corso Sophos',                   Icon: Lock      },
               ].map(({ label, Icon }, i) => (
                 <div
                   key={label}
