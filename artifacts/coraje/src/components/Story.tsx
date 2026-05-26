@@ -113,7 +113,7 @@ export function Story() {
               <p className="text-foreground font-semibold mb-2">La radice di <em>corazón</em></p>
               <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no).</p>
               <button
-                onClick={() => { setSpainOpen(o => !o); setJessicaOpen(false); setPronunciaOpen(false); }}
+                onClick={() => { setSpainOpen(o => !o); setPronunciaOpen(false); }}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
                 style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
               >
