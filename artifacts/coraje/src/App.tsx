@@ -12,7 +12,8 @@ const StoryMethod = lazy(() => import('./components/StoryMethod').then(m => ({ d
 const Story      = lazy(() => import('./components/Story').then(m => ({ default: m.Story })));
 const Services   = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
 const CaseStudies= lazy(() => import('./components/CaseStudies').then(m => ({ default: m.CaseStudies })));
-const References = lazy(() => import('./components/References').then(m => ({ default: m.References })));
+const References  = lazy(() => import('./components/References').then(m => ({ default: m.References })));
+const Assessment  = lazy(() => import('./components/Assessment').then(m => ({ default: m.Assessment })));
 const FAQ        = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
 const Contact    = lazy(() => import('./components/Contact').then(m => ({ default: m.Contact })));
 
@@ -305,6 +306,7 @@ function App() {
             <Services serviceMode={serviceMode} onServiceModeChange={setServiceMode} />
             <CaseStudies />
             <References />
+            <Assessment />
             <Collaborations />
             <Story />
             <FAQ />

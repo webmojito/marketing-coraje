@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Menu, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail, Building2, Home } from "lucide-react";
+import { X, Menu, ArrowRight, BookOpen, Star, HelpCircle, Zap, Mail, Building2, Home, ClipboardCheck } from "lucide-react";
 import { CorajeLogo } from './CorajeLogo';
 import { scrollToSection } from '@/lib/utils';
 
@@ -7,10 +7,11 @@ const MOBILE_NAV = [
   { id: 'home',       label: 'Home',            icon: Home,       color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
   { id: 'story',      label: 'Perché CoraJE?', icon: Zap,        color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
   { id: 'services',   label: 'Servizi',         icon: Building2,  color: '#00C2CB', bg: 'rgba(0,194,203,0.08)' },
-  { id: 'case-study', label: 'Case Study',      icon: BookOpen,   color: '#FF5E00', bg: 'rgba(255,94,0,0.08)' },
-  { id: 'cases',      label: 'Referenze',       icon: Star,       color: '#0A66C2', bg: 'rgba(10,102,194,0.08)' },
-  { id: 'faq',        label: 'FAQ',             icon: HelpCircle, color: '#9D00FF', bg: 'rgba(157,0,255,0.08)' },
-  { id: 'contact',    label: 'Contatti',        icon: Mail,       color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
+  { id: 'case-study',  label: 'Case Study',      icon: BookOpen,       color: '#FF5E00', bg: 'rgba(255,94,0,0.08)' },
+  { id: 'cases',       label: 'Referenze',       icon: Star,           color: '#0A66C2', bg: 'rgba(10,102,194,0.08)' },
+  { id: 'assessment',  label: 'Assessment',      icon: ClipboardCheck, color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
+  { id: 'faq',         label: 'FAQ',             icon: HelpCircle,     color: '#9D00FF', bg: 'rgba(157,0,255,0.08)' },
+  { id: 'contact',     label: 'Contatti',        icon: Mail,           color: '#FF007A', bg: 'rgba(255,0,122,0.08)' },
 ];
 
 const NAV_COLORS: Record<string, string> = {
@@ -19,6 +20,7 @@ const NAV_COLORS: Record<string, string> = {
   services:    '#00C2CB',
   'case-study':'#FF5E00',
   cases:       '#0A66C2',
+  assessment:  '#FF007A',
   faq:         '#9D00FF',
   contact:     '#FF007A',
 };
@@ -28,6 +30,7 @@ const NAV_BG: Record<string, string> = {
   services:    'rgba(0,194,203,0.12)',
   'case-study':'rgba(255,94,0,0.12)',
   cases:       'rgba(10,102,194,0.12)',
+  assessment:  'rgba(255,0,122,0.12)',
   faq:         'rgba(157,0,255,0.12)',
   contact:     'rgba(255,0,122,0.12)',
 };
@@ -61,7 +64,7 @@ export function Navbar() {
         rafId = 0;
         const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
         setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
-        const sections = ['home', 'story', 'services', 'case-study', 'cases', 'faq', 'contact'];
+        const sections = ['home', 'story', 'services', 'case-study', 'cases', 'assessment', 'faq', 'contact'];
         for (const section of sections) {
           const el = document.getElementById(section);
           if (el) {
@@ -137,6 +140,7 @@ export function Navbar() {
             {desktopLink('services',    'Servizi')}
             {desktopLink('case-study',  'Case Study')}
             {desktopLink('cases',       'Referenze')}
+            {desktopLink('assessment',  'Assessment')}
             {desktopLink('faq',         'FAQ')}
           </div>
 
