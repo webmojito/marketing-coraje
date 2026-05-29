@@ -282,41 +282,6 @@ function App() {
                 ))}
               </ul>
 
-              {/* Certifications */}
-              {(() => {
-                const CERTS = [
-                  { label: 'Google Ads' },
-                  { label: 'HubSpot Marketing Software' },
-                  { label: 'Semrush' },
-                  { label: 'Conductor All-Star' },
-                  { label: 'Cybersecurity MY DPO' },
-                  { label: 'Corso Sophos' },
-                ];
-                const COLORS = ['#FF007A','#FF5E00','#9D00FF','#00C9FF','#FFD700','#00D48A'];
-                return (
-                  <div className="mt-10 pt-8 border-t" style={{ borderColor: 'rgba(255,0,122,0.18)' }}>
-                    <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: '#E8A0FF' }}>
-                      Certificazioni
-                    </p>
-                    <div className="flex flex-wrap gap-2.5">
-                      {CERTS.map(({ label }, i) => (
-                        <span
-                          key={label}
-                          className="text-xs font-semibold px-3 py-1.5 rounded-full border"
-                          style={{
-                            color: COLORS[i],
-                            borderColor: `${COLORS[i]}44`,
-                            background: `${COLORS[i]}12`,
-                          }}
-                        >
-                          {label}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-
               {/* Case study CTA */}
               <button
                 onClick={() => scrollToSection('case-study')}
