@@ -372,7 +372,7 @@ function WipSites() {
           style={{ boxShadow: "0 4px 32px rgba(157,0,255,0.10)" }}
         >
           <div className="relative overflow-hidden" style={{ aspectRatio: "16/7" }}>
-            <picture>
+            <picture key={site.img}>
               <source srcSet={site.img.replace(/\.png$/, '.webp')} type="image/webp" />
               <img
                 key={site.img}
