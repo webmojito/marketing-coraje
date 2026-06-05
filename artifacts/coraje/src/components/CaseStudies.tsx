@@ -486,6 +486,16 @@ function SubLabel({ type, label }: { type: "b2b" | "b2c"; label: string }) {
 export function CaseStudies() {
   const [open, setOpen] = useState<CaseStudy | null>(null);
 
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const { id } = (e as CustomEvent<{ id: string }>).detail;
+      const found = [...B2B_CASES, ...B2C_CASES].find(c => c.id === id);
+      if (found) setOpen(found);
+    };
+    window.addEventListener('open-case-study', handler);
+    return () => window.removeEventListener('open-case-study', handler);
+  }, []);
+
   return (
     <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-16 md:scroll-mt-20">
       <div className="container mx-auto px-4 max-w-5xl">

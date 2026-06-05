@@ -213,6 +213,15 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
     setCIdx(Math.round(el.scrollLeft / cardW));
   };
 
+  const openCaseStudy = (id: string) => {
+    scrollToSection('case-study');
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('open-case-study', { detail: { id } }));
+    }, 700);
+  };
+
+  const MOST_REQUESTED_B2B = ['lead-gen', 's-marketing', 'automation'];
+
   const renderCard = (service: (typeof services)[0]) => {
     const ICONS = serviceMode === 'b2b' ? B2B_ICONS : B2C_ICONS;
     const ServiceIcon = ICONS[service.id];
@@ -233,11 +242,19 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
       >
         <div style={{ height: '3px', background: `linear-gradient(90deg, ${c.hex}, transparent 80%)` }} />
         <CardHeader className="pb-3">
-          {ServiceIcon && (
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 shrink-0" style={{ background: c.light }}>
-              <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
-            </div>
-          )}
+          <div className="flex items-start justify-between gap-2 mb-3">
+            {ServiceIcon && (
+              <div className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style={{ background: c.light }}>
+                <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
+              </div>
+            )}
+            {serviceMode === 'b2b' && MOST_REQUESTED_B2B.includes(service.id) && (
+              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shrink-0"
+                style={{ background: 'rgba(255,0,122,0.12)', border: '1px solid rgba(255,0,122,0.30)', color: '#FF007A' }}>
+                ★ Più richiesto
+              </span>
+            )}
+          </div>
           <CardTitle className="text-xl font-bold leading-snug">{service.title}</CardTitle>
           <CardDescription className="font-semibold mt-1.5" style={{ color: c.text }}>
             {service.tagline}
@@ -254,25 +271,73 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
             ))}
           </ul>
           <div className="mt-5 pt-4 border-t border-border">
-            <a
-              href="#contact"
-              onClick={e => { e.preventDefault(); scrollToSection('contact'); }}
-              className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
-              style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.background = c.hex;
-                (e.currentTarget as HTMLElement).style.color = '#fff';
-                (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.background = c.light;
-                (e.currentTarget as HTMLElement).style.color = c.text;
-                (e.currentTarget as HTMLElement).style.boxShadow = '';
-              }}
-            >
-              <span>Parliamone</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </a>
+            {service.id === 's-marketing' ? (
+              <button
+                className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
+                style={{ background: c.light, color: c.text, border: `1px solid ${c.border}`, cursor: 'default' }}
+              >
+                <span>Scopri l'approccio S-Marketing</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+            ) : service.id === 'lead-gen' ? (
+              <button
+                onClick={() => openCaseStudy('multinazionale')}
+                className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
+                style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.hex;
+                  (e.currentTarget as HTMLElement).style.color = '#fff';
+                  (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.light;
+                  (e.currentTarget as HTMLElement).style.color = c.text;
+                  (e.currentTarget as HTMLElement).style.boxShadow = '';
+                }}
+              >
+                <span>Dai un'occhiata al caso studio</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+            ) : service.id === 'automation' ? (
+              <button
+                onClick={() => openCaseStudy('cybersecurity')}
+                className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
+                style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.hex;
+                  (e.currentTarget as HTMLElement).style.color = '#fff';
+                  (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.light;
+                  (e.currentTarget as HTMLElement).style.color = c.text;
+                  (e.currentTarget as HTMLElement).style.boxShadow = '';
+                }}
+              >
+                <span>Dai un'occhiata al caso studio</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+            ) : (
+              <a
+                href="#contact"
+                onClick={e => { e.preventDefault(); scrollToSection('contact'); }}
+                className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200"
+                style={{ background: c.light, color: c.text, border: `1px solid ${c.border}` }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.hex;
+                  (e.currentTarget as HTMLElement).style.color = '#fff';
+                  (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 16px ${c.shadow}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = c.light;
+                  (e.currentTarget as HTMLElement).style.color = c.text;
+                  (e.currentTarget as HTMLElement).style.boxShadow = '';
+                }}
+              >
+                <span>Parliamone</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
+            )}
           </div>
         </CardContent>
       </Card>
