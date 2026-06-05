@@ -349,6 +349,7 @@ const PORTFOLIO_SITES = [
   { name: "SalsaFactory",         img: "/preview-salsafactory.png",    desc: "Scuola di ballo – landing page & promozioni",   wip: true,  url: "https://salsafactory.artigianodigitale.tech/" },
   { name: "Balloon Express",      img: "/preview-balloon-express.png", desc: "Allestimenti palloncini – Pontedera",            wip: true,  url: "https://balloonexpress-pontedera.artigianodigitale.tech/" },
   { name: "Apinath",              img: "/preview-apinath.png",         desc: "E-commerce miele di Sardegna",                  wip: true,  url: "https://apinath-miele.artigianodigitale.tech/" },
+  { name: "Pizzeria da Giammetta", img: "/preview-giammetta.png",      desc: "Pizza pugliese artigianale – Bientina",         wip: true,  url: "https://pizzeria-giammetta.artigianodigitale.tech/" },
 ];
 
 function WipSites() {
