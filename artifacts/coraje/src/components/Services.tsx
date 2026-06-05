@@ -214,10 +214,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
   };
 
   const openCaseStudy = (id: string) => {
-    scrollToSection('case-study');
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('open-case-study', { detail: { id } }));
-    }, 700);
+    window.dispatchEvent(new CustomEvent('open-case-study', { detail: { id } }));
   };
 
   const MOST_REQUESTED_B2B = ['lead-gen', 's-marketing', 'automation'];

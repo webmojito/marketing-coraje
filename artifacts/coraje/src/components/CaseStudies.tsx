@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Hammer, Download } from "lucide-react";
 import { scrollToSection } from '@/lib/utils';
 
@@ -515,47 +516,49 @@ export function CaseStudies() {
   }, []);
 
   return (
-    <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-16 md:scroll-mt-20">
-      <div className="container mx-auto px-4 max-w-5xl">
+    <>
+      <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-16 md:scroll-mt-20">
+        <div className="container mx-auto px-4 max-w-5xl">
 
-        {/* Header */}
-        <div className="text-center mb-12">
-          <p className="text-[#C2006A] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
-            Case Study: Lead Generation e Digital Marketing
-          </h2>
-          <p className="text-muted-foreground font-light text-lg max-w-xl mx-auto">
-            Strategie reali, clienti reali, risultati misurabili.
-          </p>
+          {/* Header */}
+          <div className="text-center mb-12">
+            <p className="text-[#C2006A] font-semibold uppercase tracking-widest text-sm mb-3">Risultati concreti</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4" data-testid="cases-title">
+              Case Study: Lead Generation e Digital Marketing
+            </h2>
+            <p className="text-muted-foreground font-light text-lg max-w-xl mx-auto">
+              Strategie reali, clienti reali, risultati misurabili.
+            </p>
+          </div>
+
+          {/* ── B2B ── */}
+          <SubLabel type="b2b" label="Aziende & Startup" />
+          <B2BMobileSlider onOpen={setOpen} />
+
+          {/* ── Siti in costruzione ── */}
+          <WipSites />
+
+          {/* CTA anteprima */}
+          <div className="flex justify-center mt-8">
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-bold text-sm transition-all duration-300 hover:scale-105"
+              style={{ background: 'linear-gradient(135deg,#FF007A 0%,#9D00FF 100%)', color: '#fff', boxShadow: '0 4px 24px rgba(255,0,122,0.30)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 36px rgba(255,0,122,0.55)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(255,0,122,0.30)'; }}
+            >
+              Richiedi ora l&apos;anteprima gratuita del tuo sito web
+              <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
         </div>
+      </section>
 
-        {/* ── B2B ── */}
-        <SubLabel type="b2b" label="Aziende & Startup" />
-        <B2BMobileSlider onOpen={setOpen} />
-
-        {/* ── Siti in costruzione ── */}
-        <WipSites />
-
-        {/* CTA anteprima */}
-        <div className="flex justify-center mt-8">
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-bold text-sm transition-all duration-300 hover:scale-105"
-            style={{ background: 'linear-gradient(135deg,#FF007A 0%,#9D00FF 100%)', color: '#fff', boxShadow: '0 4px 24px rgba(255,0,122,0.30)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 36px rgba(255,0,122,0.55)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(255,0,122,0.30)'; }}
-          >
-            Richiedi ora l&apos;anteprima gratuita del tuo sito web
-            <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        </div>
-
-      </div>
-
-      {/* Modal */}
-      {open && <CaseModal c={open} onClose={() => setOpen(null)} />}
-    </section>
+      {/* Modal – portal to document.body avoids fixed-position clipping by ancestor CSS */}
+      {open && createPortal(<CaseModal c={open} onClose={() => setOpen(null)} />, document.body)}
+    </>
   );
 }
