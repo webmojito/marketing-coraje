@@ -73,6 +73,23 @@ const B2B_CASES: CaseStudy[] = [
     testId: "case-card-b2b-2",
   },
   {
+    id: "smarketing-growth",
+    name: "S-Marketing & Growth Assessment",
+    tag: "S-MARKETING · CRM · PIPELINE GROWTH",
+    photo: "/abstract-pipeline.png",
+    photoAlt: "S-Marketing & Growth Assessment – trasformare il CRM in motore di pipeline – CORAJE",
+    photoPosition: "center 40%",
+    description:
+      "Trasformare il CRM da semplice database statico a un motore dinamico di generazione pipeline: standardizzazione dei dati, definizione di Buyer Personas strategiche (IT Manager e CIO) e integrazione di processi di S-Marketing per allineare Sales e Marketing.",
+    results: [
+      "Fondamenta (0-3 mesi): Data cleaning, segmentazione tecnica e definizione dei flussi di primo contatto.",
+      "Automazione (3-6 mesi): Workflow di Welcome e Nurturing, Lead Scoring per prioritizzare i prospect.",
+      "Allineamento (6-12 mesi): Passaggio certificato MQL→SQL e dashboard di monitoraggio condivise tra Sales e Marketing.",
+      "Scalabilità (12+ mesi): Campagne multicanale e ottimizzazione continua dei KPI di conversione per una crescita costante e misurabile.",
+    ],
+    testId: "case-card-b2b-4",
+  },
+  {
     id: "altrefiamme",
     name: "Altrefiamme – Biomassa Digitale",
     tag: "BLOCKCHAIN · GREEN TECH · STARTUP",
