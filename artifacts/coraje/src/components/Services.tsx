@@ -218,6 +218,7 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
   };
 
   const MOST_REQUESTED_B2B = ['lead-gen', 's-marketing', 'automation'];
+  const MOST_REQUESTED_B2C = ['preview', 'visibilita', 'sponsorizzazione'];
 
   const renderCard = (service: (typeof services)[0]) => {
     const ICONS = serviceMode === 'b2b' ? B2B_ICONS : B2C_ICONS;
@@ -245,7 +246,8 @@ export function Services({ serviceMode, onServiceModeChange }: ServicesProps) {
                 <ServiceIcon className="w-5 h-5" style={{ color: c.text }} />
               </div>
             )}
-            {serviceMode === 'b2b' && MOST_REQUESTED_B2B.includes(service.id) && (
+            {((serviceMode === 'b2b' && MOST_REQUESTED_B2B.includes(service.id)) ||
+              (serviceMode === 'b2c' && MOST_REQUESTED_B2C.includes(service.id))) && (
               <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shrink-0"
                 style={{ background: 'rgba(255,0,122,0.12)', border: '1px solid rgba(255,0,122,0.30)', color: '#FF007A' }}>
                 ★ Più richiesto
