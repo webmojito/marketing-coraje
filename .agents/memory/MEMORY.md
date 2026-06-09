@@ -1,0 +1,1 @@
+- [sr-only anchor navigation conflict](sr-only-anchor-navigation.md) — GEO sr-only block shares IDs with React sections; use getBoundingClientRect().width > 50, not offsetParent, to find the real element.
