@@ -409,7 +409,7 @@ function WipSites() {
             <div>
               <p className="font-bold text-foreground text-base leading-tight">{site.name}</p>
               <p className="text-muted-foreground text-xs mt-0.5">{site.desc}</p>
-              {site.url && (
+              {site.url && !site.wip && (
                 <a
                   href={site.url}
                   target="_blank"
@@ -417,7 +417,7 @@ function WipSites() {
                   className="inline-flex items-center gap-1 text-[11px] font-semibold mt-1 transition-colors"
                   style={{ color: "#b855ff" }}
                 >
-                  {site.wip ? "Visita l'anteprima" : "Visita il sito"} <ExternalLink className="w-3 h-3" />
+                  Visita il sito <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
