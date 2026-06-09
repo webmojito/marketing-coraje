@@ -1,9 +1,6 @@
 import { useState } from 'react';
-import { scrollToSection } from '@/lib/utils';
 
 export function Story() {
-  const [spainOpen, setSpainOpen] = useState(false);
-  const [pronunciaOpen, setPronunciaOpen] = useState(false);
   const [speakerActive, setSpeakerActive] = useState(false);
 
   function pronounceCoraje() {
@@ -46,59 +43,44 @@ export function Story() {
           <div className="p-6 text-center">
             <p className="text-foreground font-semibold mb-1">Un nome spagnolo, un cuore italiano.</p>
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">La convinzione che il coraggio sia l'unica strategia che non va mai fuori moda.</p>
-            <button
-              onClick={() => setPronunciaOpen(o => !o)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
-              style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
-            >
-              <svg
-                viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0"
-                style={{ transform: pronunciaOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
+            <div className="mt-4 pt-4 border-t space-y-3 text-center" style={{ borderColor: 'rgba(255,0,122,0.2)' }}>
+              <p
+                className="text-4xl md:text-5xl font-black tracking-tight leading-none"
+                style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
               >
-                <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
-              </svg>
-              {!pronunciaOpen && 'Scopri come si pronuncia'}
-            </button>
-            {pronunciaOpen && (
-              <div className="mt-4 pt-4 border-t space-y-3 text-center" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
-                <p
-                  className="text-4xl md:text-5xl font-black tracking-tight leading-none"
-                  style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
+                CORAJE
+              </p>
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-muted-foreground text-xs font-mono tracking-widest">/ ko · ˈra · xe /</span>
+                <button
+                  onClick={pronounceCoraje}
+                  title="Ascolta la pronuncia in spagnolo"
+                  className="inline-flex items-center justify-center w-7 h-7 rounded-full transition-all shrink-0"
+                  style={{
+                    border: speakerActive ? '1px solid rgba(255,0,122,0.7)' : '1px solid rgba(157,0,255,0.35)',
+                    background: speakerActive ? 'rgba(255,0,122,0.12)' : 'rgba(157,0,255,0.06)',
+                    boxShadow: speakerActive ? '0 0 14px rgba(255,0,122,0.5), 0 0 28px rgba(157,0,255,0.25)' : 'none',
+                    transition: 'all 0.25s ease',
+                  }}
                 >
-                  CORAJE
-                </p>
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-muted-foreground text-xs font-mono tracking-widest">/ ko · ˈra · xe /</span>
-                  <button
-                    onClick={pronounceCoraje}
-                    title="Ascolta la pronuncia in spagnolo"
-                    className="inline-flex items-center justify-center w-7 h-7 rounded-full transition-all shrink-0"
-                    style={{
-                      border: speakerActive ? '1px solid rgba(255,0,122,0.7)' : '1px solid rgba(157,0,255,0.35)',
-                      background: speakerActive ? 'rgba(255,0,122,0.12)' : 'rgba(157,0,255,0.06)',
-                      boxShadow: speakerActive ? '0 0 14px rgba(255,0,122,0.5), 0 0 28px rgba(157,0,255,0.25)' : 'none',
-                      transition: 'all 0.25s ease',
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-                      <defs>
-                        <linearGradient id="speakerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#FF007A" />
-                          <stop offset="100%" stopColor="#9D00FF" />
-                        </linearGradient>
-                      </defs>
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="url(#speakerGrad)" fill="none"/>
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="url(#speakerGrad)"/>
-                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="url(#speakerGrad)"/>
-                    </svg>
-                  </button>
-                </div>
-                <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
-                  <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
-                  <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
-                </div>
+                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
+                    <defs>
+                      <linearGradient id="speakerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#FF007A" />
+                        <stop offset="100%" stopColor="#9D00FF" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="url(#speakerGrad)" fill="none"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="url(#speakerGrad)"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="url(#speakerGrad)"/>
+                  </svg>
+                </button>
               </div>
-            )}
+              <div className="space-y-2 text-muted-foreground text-sm leading-relaxed">
+                <p>No, non è un errore di battitura. E no, non è un nome scelto "perché suonava bene".</p>
+                <p>In spagnolo significa <span className="gradient-text font-semibold">coraggio</span>. E fin qui ci siamo. Ma poi si complica (come tutte le cose interessanti).</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -112,22 +94,10 @@ export function Story() {
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Co·ra</span>
               <p className="text-foreground font-semibold mb-2">La radice di <em>corazón</em></p>
               <p className="text-muted-foreground text-sm leading-relaxed">Perché nel digital marketing, prima o poi, ci metti sempre il cuore (anche quando dici di no).</p>
-              <button
-                onClick={() => { setSpainOpen(o => !o); setPronunciaOpen(false); }}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5"
-                style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
-              >
-                <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0" style={{ transform: spainOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>
-                  <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
-                </svg>
-                {!spainOpen && 'Scopri una curiosità'}
-              </button>
-              {spainOpen && (
-                <div className="mt-4 pt-4 border-t text-sm text-muted-foreground leading-relaxed space-y-1" style={{ borderColor: 'rgba(255,0,122,0.2)', animation: 'fadeIn 0.3s ease' }}>
-                  <p className="text-foreground font-medium text-xs">E sì, anche un po' di Spagna.</p>
-                  <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
-                </div>
-              )}
+              <div className="mt-4 pt-4 border-t text-sm text-muted-foreground leading-relaxed space-y-1" style={{ borderColor: 'rgba(255,0,122,0.2)' }}>
+                <p className="text-foreground font-medium text-xs">E sì, anche un po' di Spagna.</p>
+                <p>Ho vissuto vicino a Siviglia e dal quel giorno ho deciso che una parte della mia vita avrebbe avuto sangria inclusa.</p>
+              </div>
             </div>
           </div>
 
@@ -138,16 +108,6 @@ export function Story() {
               <span className="text-3xl font-black block mb-3 leading-none" style={{ background: 'linear-gradient(90deg, #FF007A, #FF5E00, #9D00FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>JE</span>
               <p className="text-foreground font-semibold mb-2">Ed è anche "Je": <em>Jessica</em>.</p>
               <p className="text-muted-foreground text-sm leading-relaxed">Credo che dietro ogni strategia efficace ci siano le persone e che l'empatia non sia solo un valore aggiunto, ma la base per raggiungere qualsiasi traguardo.</p>
-              <button
-                onClick={() => scrollToSection('chi-e-coraje')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold transition-all rounded-full px-3 py-1.5 hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#FF007A,#9D00FF)', color: '#fff' }}
-              >
-                <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0">
-                  <path d="M8 10.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 9.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 10.5z"/>
-                </svg>
-                Scopri chi sono
-              </button>
             </div>
           </div>
 
