@@ -559,18 +559,27 @@
       ╔══════════════════════════════════════════════════════════════════════╗
       ║  STATIC CONTENT – visible in raw HTML source to all crawlers,       ║
       ║  AI scrapers (GPTBot, ClaudeBot, Bingbot…) and no-JS browsers.      ║
-      ║  Hidden visually when JavaScript runs (the 'hidden' attribute).     ║
+      ║  Hidden visually for JS browsers via sr-only CSS (inline script).   ║
       ║  Shown by the <noscript> CSS block when JS is disabled.             ║
       ╚══════════════════════════════════════════════════════════════════════╝
     -->
     <noscript>
       <style>
-        #static-content { display: block !important; }
+        #static-content { all: revert !important; display: block !important; position: static !important;
+                          width: auto !important; height: auto !important; overflow: visible !important;
+                          clip: unset !important; clip-path: none !important; white-space: normal !important; }
         #root            { display: none  !important; }
       </style>
     </noscript>
 
-    <div id="static-content" hidden>
+    <!--
+      Inline script hides #static-content visually for JS-enabled browsers (sr-only pattern).
+      LLM scrapers and GEO tools that read raw HTML without executing JS will see the full text below.
+      No-JS browsers fall back to the <noscript> CSS above which reverts to visible layout.
+    -->
+    <script>(function(){var s=document.createElement('style');s.textContent='#static-content{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}';document.head.appendChild(s);})();</script>
+
+    <div id="static-content">
 
       <header>
         <nav aria-label="Navigazione principale">
@@ -819,46 +828,82 @@
         <!-- ═══ REFERENZE ═══ -->
         <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE">
           <h2>Referenze Clienti</h2>
-          <p>Professionisti che hanno lavorato con Jessica Roccia condividono la loro esperienza.</p>
+          <p>Professionisti e clienti che hanno lavorato con Jessica Roccia di CORAJE condividono la loro esperienza.</p>
           <ul>
             <li>
               <article>
-                <h3>Senior Digital Marketing – Settore IT</h3>
+                <h3>Serena – Senior Digital Marketing Specialist</h3>
                 <blockquote>
-                  <p>"Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco – con sorriso, curiosità e grinta contagiosa."</p>
-                  <footer><cite>Senior Digital Marketing, Settore IT</cite></footer>
+                  <p>"Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco – con sorriso, curiosità e grinta contagiosa."</p>
+                  <footer><cite>Serena, Senior Digital Marketing Specialist</cite></footer>
                 </blockquote>
               </article>
             </li>
             <li>
               <article>
-                <h3>Product Manager – Settore Cybersecurity</h3>
+                <h3>Luca – R&amp;D Manager &amp; AI (Settore Cybersecurity)</h3>
                 <blockquote>
-                  <p>"In molti si definiscono 'marketer'. Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale – il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione."</p>
-                  <footer><cite>Product Manager, Settore Cybersecurity</cite></footer>
+                  <p>"In molti si definiscono 'marketer'. Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi trova sempre il punto centrale – il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione. Io lo rifarei senza pensarci due volte."</p>
+                  <footer><cite>Luca, R&amp;D Manager &amp; AI</cite></footer>
                 </blockquote>
               </article>
             </li>
             <li>
               <article>
-                <h3>Marketing &amp; Communication Manager – Marketing Agency</h3>
+                <h3>Erika Pieretti – Recensione Google</h3>
                 <blockquote>
-                  <p>"Determinata, precisa e proattiva. Ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e analisi. Ha gestito progetti complessi con una padronanza che di solito si osserva in professionisti senior. La sua energia positiva e l'impegno nel perseguire l'eccellenza sono contagiosi."</p>
-                  <footer><cite>Marketing &amp; Communication Manager, Marketing Agency</cite></footer>
+                  <p>"Ho avuto il piacere di affidarmi a Jessica durante l'avvio della mia attività e il suo supporto è stato prezioso. Grazie alle sue consulenze ho potuto definire meglio la mia offerta, organizzare la comunicazione e promuovere la mia attività in modo efficace. Ciò che la contraddistingue è la sua grande bontà umana: è sempre pronta ad aiutare, ascoltare e spiegare ogni cosa in modo chiaro e comprensibile, facendoti sentire supportata in ogni fase del percorso. 5 stelle meritatissime!"</p>
+                  <footer><cite>Erika Pieretti – Google Review ★★★★★</cite></footer>
                 </blockquote>
               </article>
             </li>
             <li>
               <article>
-                <h3>Marketing &amp; Sales Manager – Settore Finance</h3>
+                <h3>Marcello Candelise – Recensione Google</h3>
                 <blockquote>
-                  <p>"Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti."</p>
-                  <footer><cite>Marketing &amp; Sales Manager, Settore Finance</cite></footer>
+                  <p>"Jessica ha creato il mio profilo su Google curando ogni dettaglio: indirizzi, numero di telefono, contatto WhatsApp e fotografie della mia attività di insegnante di Tennis e Padel. È stata puntuale, precisa e chiarissima in ogni spiegazione. Grazie al suo lavoro ho già ricevuto diversi contatti da persone interessate. 5 stelle più che meritate."</p>
+                  <footer><cite>Marcello Candelise – Google Review ★★★★★</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Luca Ciappei – Recensione Google</h3>
+                <blockquote>
+                  <p>"Ho lavorato con Jessica per attività di lead generation e si è dimostrata da subito molto precisa e organizzata. Ha un approccio strutturato, segue ogni fase del lavoro con attenzione e non lascia nulla al caso. Ho apprezzato molto anche la sua empatia verso il cliente. Consigliatissima sia come persona che come professionista!"</p>
+                  <footer><cite>Luca Ciappei – Google Review ★★★★★</cite></footer>
+                </blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h3>Radhe – Product Development</h3>
+                <blockquote>
+                  <p>"Jessica è una di quelle persone che dà il meglio di sé di fronte a obiettivi ambiziosi da raggiungere in maniera proattiva. È aggiornata sulle ultime tecnologie e possiede una creatività fuori dal comune e una dedizione totale. La caratteristica che più mi ha colpito è la sua integrità assoluta: Jessica è una persona di una sincerità e trasparenza rare. È stato un vero privilegio collaborare con lei."</p>
+                  <footer><cite>Radhe, Product Development</cite></footer>
                 </blockquote>
               </article>
             </li>
           </ul>
-          <p>Leggi tutte le referenze su <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/" rel="noopener noreferrer">LinkedIn</a>.</p>
+          <p>Leggi tutte le referenze su <a href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/" rel="noopener noreferrer">LinkedIn</a> e su <a href="https://share.google/CUhmbWgvoM8pm9lzo" rel="noopener noreferrer">Google Reviews</a>.</p>
+        </section>
+
+        <!-- ═══ COLLABORAZIONI ═══ -->
+        <section id="collaborazioni" aria-label="Collaborazioni e Partnership CORAJE">
+          <h2>Collaborazioni &amp; Partnership</h2>
+          <p>Realtà con cui CORAJE collabora per portare valore concreto ai clienti:</p>
+          <ul>
+            <li><a href="https://s-marketing.it" rel="noopener noreferrer">S-Marketing</a> – Agenzia marketing digitale</li>
+            <li><a href="https://apuanasb.it/" rel="noopener noreferrer">Apuana SB</a> – Startup &amp; Business</li>
+            <li><a href="https://www.factorybook.it/" rel="noopener noreferrer">Factorybook</a> – Digital solutions</li>
+            <li><a href="https://artigianodigitale.tech/" rel="noopener noreferrer">Artigiano Digitale</a> – Digitalizzazione PMI</li>
+            <li><a href="https://www.turinirentaldriver.it/" rel="noopener noreferrer">Turini Rental Driver</a> – Noleggio con conducente</li>
+            <li><a href="https://www.facebook.com/salsafactoryitalia/" rel="noopener noreferrer">Salsafactory</a> – Scuola di ballo</li>
+            <li><a href="https://www.8puntozero.it/" rel="noopener noreferrer">Associazione 8puntozero</a> – Associazione sportiva</li>
+            <li><a href="https://ristorante-marrakech-altopascio.it/" rel="noopener noreferrer">Ristorante Marrakech</a> – Ristorazione</li>
+            <li><a href="https://www.chaletipoggetti.com/" rel="noopener noreferrer">Chalet i Poggetti</a> – Stabilimento balneare</li>
+            <li><a href="https://www.seisicura.com/" rel="noopener noreferrer">Sei Sicura Urban</a> – Sicurezza personale</li>
+          </ul>
         </section>
 
         <!-- ═══ FAQ ═══ -->
