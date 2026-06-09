@@ -59,7 +59,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-label="Contatta Jessica Roccia – CORAJE" className="py-14 md:py-24 bg-background scroll-mt-16 md:scroll-mt-20">
+    <section id="contact" aria-label="Contatta Jessica Roccia – CORAJE" className="py-14 md:py-24 bg-background scroll-mt-32 md:scroll-mt-44">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
 

@@ -141,7 +141,7 @@ export function FAQ() {
     <section
       id="faq"
       aria-label="Domande frequenti sul Digital Marketing B2B, B2C e la Lead Generation"
-      className="py-14 md:py-24 bg-background scroll-mt-16 md:scroll-mt-20"
+      className="py-14 md:py-24 bg-background scroll-mt-32 md:scroll-mt-44"
     >
       <div className="container mx-auto px-4 max-w-3xl">
 

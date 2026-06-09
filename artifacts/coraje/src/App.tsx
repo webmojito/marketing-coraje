@@ -116,7 +116,7 @@ function App() {
           <section
             id="chi-e-coraje"
             aria-label="Chi è CORAJE"
-            className="relative border-b overflow-hidden"
+            className="relative border-b overflow-hidden scroll-mt-32 md:scroll-mt-44"
             style={{ borderColor: 'rgba(255,0,122,0.12)', background: 'rgba(255,0,122,0.04)' }}
           >
             <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:block pointer-events-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 45%)' }}>

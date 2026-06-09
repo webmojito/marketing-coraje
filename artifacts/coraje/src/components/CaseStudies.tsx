@@ -499,7 +499,7 @@ export function CaseStudies() {
 
   return (
     <>
-      <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-16 md:scroll-mt-20">
+      <section id="case-study" aria-label="Case study CORAJE – risultati concreti" className="py-16 md:py-24 bg-muted/20 scroll-mt-32 md:scroll-mt-44">
         <div className="container mx-auto px-4 max-w-5xl">
 
           {/* Header */}
