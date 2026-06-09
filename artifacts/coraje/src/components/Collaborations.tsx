@@ -39,17 +39,13 @@ const PARTNERS: Partner[] = [
   },
   {
     name: 'Salsafactory',
-    url: 'https://www.salsafactory.it/',
-    logo: null,
-    monogram: 'SF',
-    darkCard: true,
+    url: 'https://www.facebook.com/salsafactoryitalia/',
+    logo: '/logo-salsafactory.png',
   },
   {
     name: 'Associazione 8puntozero',
     url: 'https://www.8puntozero.it/',
-    logo: null,
-    monogram: '8.0',
-    darkCard: true,
+    logo: '/logo-8puntozero.png',
   },
 ];
 
