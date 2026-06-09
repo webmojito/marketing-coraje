@@ -52,6 +52,11 @@ const PARTNERS: Partner[] = [
     url: 'https://ristorante-marrakech-altopascio.it/',
     logo: '/logo-marrakech.jpeg',
   },
+  {
+    name: 'Chalet i Poggetti',
+    url: 'https://www.chaletipoggetti.com/',
+    logo: '/logo-chalet-poggetti.png',
+  },
 ];
 
 function PartnerCard({ p }: { p: Partner }) {
