@@ -278,8 +278,10 @@ export function References() {
             href={GOOGLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
+            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all duration-200"
             style={{ color: '#FBBC05', background: 'rgba(251,188,5,0.10)', border: '1.5px solid rgba(251,188,5,0.30)' }}
+            onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background = '#FBBC05'; el.style.color = '#1a1a1a'; el.style.borderColor = '#FBBC05'; }}
+            onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.background = 'rgba(251,188,5,0.10)'; el.style.color = '#FBBC05'; el.style.borderColor = 'rgba(251,188,5,0.30)'; }}
             data-testid="google-reviews-link"
           >
             <GoogleIcon />
@@ -290,8 +292,10 @@ export function References() {
             href={LI_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
+            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all duration-200"
             style={{ color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1.5px solid rgba(10,102,194,0.30)' }}
+            onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background = '#0A66C2'; el.style.color = '#fff'; el.style.borderColor = '#0A66C2'; }}
+            onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.background = 'rgba(10,102,194,0.10)'; el.style.color = '#0A66C2'; el.style.borderColor = 'rgba(10,102,194,0.30)'; }}
             data-testid="linkedin-profile-link"
           >
             <LI_ICON />
