@@ -74,22 +74,22 @@ const LINKEDIN_POSTS = [
 
 const GOOGLE_REVIEWS = [
   {
-    name: "Marco T.",
-    initials: "MT",
-    color: "#4285F4",
-    text: "Jessica ha trasformato completamente la nostra strategia di lead generation. In pochi mesi abbiamo visto risultati concreti: lead qualificati, pipeline cresciuta e un approccio davvero data-driven. Professionalità e competenza fuori dal comune.",
-  },
-  {
-    name: "Giulia R.",
-    initials: "GR",
+    name: "Erika Pieretti",
+    initials: "E",
     color: "#EA4335",
-    text: "Finalmente qualcuno che parla di marketing con concretezza e non con parole vuote. Ha capito subito le nostre esigenze B2B e ha costruito una strategia su misura. I risultati hanno superato le aspettative. Consigliatissima.",
+    text: "Ho avuto il piacere di affidarmi a Jessica durante l'avvio della mia attività e il suo supporto è stato prezioso. Grazie alle sue consulenze marketing ho potuto definire meglio la mia offerta, organizzare la mia comunicazione e promuovere la mia attività in modo più efficace. Jessica è una professionista preparata, disponibile e molto concreta, capace di fornire consigli pratici e strategie realmente utili. Oltre alle sue competenze professionali, ciò che la contraddistingue è la sua grande bontà umana: è sempre pronta ad aiutare, ad ascoltare e a spiegare ogni cosa in modo chiaro e comprensibile, facendoti sentire supportata in ogni fase del percorso. La consiglio a chiunque stia avviando un progetto o voglia dare una spinta al proprio business. 5 stelle meritatissime!",
   },
   {
-    name: "Andrea M.",
-    initials: "AM",
-    color: "#34A853",
-    text: "Collaborare con CORAJE è stata una delle scelte migliori per la nostra azienda. Jessica unisce visione strategica, competenza tecnica e un'attenzione ai dettagli che fa davvero la differenza. Il nostro CRM non era mai stato così efficace.",
+    name: "Marcello Candelise",
+    initials: "MC",
+    color: "#4285F4",
+    text: "Jessica ha creato il mio profilo personale su Google curando ogni dettaglio: indirizzi, numero di telefono, contatto WhatsApp e fotografie della mia attività di insegnante di Tennis e Padel. È stata puntuale, precisa e chiarissima in ogni spiegazione. Sempre pronta a consigliarmi e a integrare nuovo materiale. Grazie al suo lavoro ho già ricevuto diversi contatti da persone interessate. Pertanto ho dato il suo contatto ad una mia collega di racchetta che aveva analoghe necessità. Insomma se cercate una consulente seria per la vostra visibilità su Google, social ecc. Jessica è la persona onesta e giusta che vi potrà consigliare. 5 stelle più che meritate.",
+  },
+  {
+    name: "Luca Ciappei",
+    initials: "L",
+    color: "#673AB7",
+    text: "Ho lavorato con Jessica per attività di lead generation e si è dimostrata da subito molto precisa e organizzata. Ha un approccio strutturato, segue ogni fase del lavoro con attenzione e non lascia nulla al caso. Ho apprezzato molto anche la sua empatia verso il cliente. Consigliatissima sia come persona che come professionista!",
   },
 ];
 
