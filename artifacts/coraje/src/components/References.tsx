@@ -1,40 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Monitor, ShieldCheck, Megaphone, TrendingUp, type LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const references: { id: number; role: string; sector: string; highlight: string; text: string; icon: LucideIcon }[] = [
-  {
-    id: 1,
-    role: "Senior Digital Marketing",
-    sector: "Settore IT",
-    icon: Monitor,
-    highlight: "Unisce strategia e creatività con risultati davvero tangibili.",
-    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco - con sorriso, curiosità e grinta contagiosa.",
-  },
-  {
-    id: 2,
-    role: "Product Manager",
-    sector: "Settore Cybersecurity",
-    icon: ShieldCheck,
-    highlight: "Lavorare con Jessica è un enorme privilegio.",
-    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive. Nei contesti più complessi trova sempre il punto centrale - il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione.",
-  },
-  {
-    id: 3,
-    role: "Marketing & Communication Manager",
-    sector: "Marketing Agency",
-    icon: Megaphone,
-    highlight: "Una maturità professionale che trascende i suoi anni.",
-    text: "Determinata, precisa e proattiva. Ha costantemente dimostrato una straordinaria capacità di adattarsi alle sfide moderne del marketing digitale, combinando creatività e analisi. Ha gestito progetti complessi con una padronanza che di solito si osserva in professionisti senior. La sua energia positiva e l'impegno nel perseguire l'eccellenza sono contagiosi e hanno migliorato l'ambiente di lavoro per tutti noi.",
-  },
-  {
-    id: 4,
-    role: "Marketing & Sales Manager",
-    sector: "Settore Finance",
-    icon: TrendingUp,
-    highlight: "Il suo stile diventa un vero e proprio marchio visivo e comunicativo.",
-    text: "Posso dire senza esitazione che è la collega ideale. Unisce una visione strategica chiara a una forte attenzione ai dati, proponendo soluzioni orientate alla performance e alla lead generation. Le sue analisi sono sempre approfondite e data-driven, ma ciò che la distingue davvero è la creatività e la capacità di dare un'identità riconoscibile ai progetti - coerente e distintiva, in grado di rafforzare il posizionamento del brand.",
-  },
-];
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
@@ -73,8 +39,8 @@ const LINKEDIN_POSTS = [
 ];
 
 type Review =
-  | { source: 'google'; name: string; initials: string; color: string; text: string }
-  | { source: 'linkedin'; name: string; initials: string; color: string; jobTitle: string; text: string };
+  | { source: 'google'; name: string; initials: string; color: string; highlight: string; text: string }
+  | { source: 'linkedin'; name: string; initials: string; color: string; highlight: string; jobTitle: string; text: string };
 
 const ALL_REVIEWS: Review[] = [
   {
@@ -82,45 +48,51 @@ const ALL_REVIEWS: Review[] = [
     name: "Erika Pieretti",
     initials: "E",
     color: "#EA4335",
-    text: "Ho avuto il piacere di affidarmi a Jessica durante l'avvio della mia attività e il suo supporto è stato prezioso. Grazie alle sue consulenze marketing ho potuto definire meglio la mia offerta, organizzare la mia comunicazione e promuovere la mia attività in modo più efficace. Jessica è una professionista preparata, disponibile e molto concreta, capace di fornire consigli pratici e strategie realmente utili. Oltre alle sue competenze professionali, ciò che la contraddistingue è la sua grande bontà umana: è sempre pronta ad aiutare, ad ascoltare e a spiegare ogni cosa in modo chiaro e comprensibile, facendoti sentire supportata in ogni fase del percorso. La consiglio a chiunque stia avviando un progetto o voglia dare una spinta al proprio business. 5 stelle meritatissime!",
+    highlight: "Una professionista preparata, disponibile e molto concreta.",
+    text: "Ho avuto il piacere di affidarmi a Jessica durante l'avvio della mia attività e il suo supporto è stato prezioso. Grazie alle sue consulenze ho potuto definire meglio la mia offerta, organizzare la comunicazione e promuovere la mia attività in modo efficace. Ciò che la contraddistingue è la sua grande bontà umana: è sempre pronta ad aiutare, ascoltare e spiegare ogni cosa in modo chiaro e comprensibile, facendoti sentire supportata in ogni fase del percorso. 5 stelle meritatissime!",
   },
   {
     source: 'linkedin',
     name: "Luca",
     initials: "L",
     color: "#0A66C2",
+    highlight: "Lavorare con Jessica è un enorme privilegio.",
     jobTitle: "R&D Manager & AI",
-    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Ho avuto la fortuna di lavorare con Jessica su molti progetti e posso dire con certezza che lei appartiene a quella seconda categoria. Ridurre ciò che fa al ruolo di \"Digital Marketing Strategist\" sarebbe semplicemente sbagliato. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Lavora con qualcosa di più profondo: la vera scienza del marketing. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio. Io lo rifarei senza pensarci due volte.",
+    text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Jessica è a tutti gli effetti una vera Marketing Manager: ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Nei contesti più complessi trova sempre il punto centrale — il valore reale di un prodotto e la strategia Go-To-Market che lo porta al mercato. Professioniste così sono rare: intelligenti, veloci, strategiche e concrete nell'esecuzione. Io lo rifarei senza pensarci due volte.",
   },
   {
     source: 'google',
     name: "Marcello Candelise",
     initials: "MC",
     color: "#4285F4",
-    text: "Jessica ha creato il mio profilo personale su Google curando ogni dettaglio: indirizzi, numero di telefono, contatto WhatsApp e fotografie della mia attività di insegnante di Tennis e Padel. È stata puntuale, precisa e chiarissima in ogni spiegazione. Sempre pronta a consigliarmi e a integrare nuovo materiale. Grazie al suo lavoro ho già ricevuto diversi contatti da persone interessate. Pertanto ho dato il suo contatto ad una mia collega di racchetta che aveva analoghe necessità. Insomma se cercate una consulente seria per la vostra visibilità su Google, social ecc. Jessica è la persona onesta e giusta che vi potrà consigliare. 5 stelle più che meritate.",
+    highlight: "Jessica è la persona onesta e giusta che vi potrà consigliare.",
+    text: "Jessica ha creato il mio profilo su Google curando ogni dettaglio: indirizzi, numero di telefono, contatto WhatsApp e fotografie della mia attività di insegnante di Tennis e Padel. È stata puntuale, precisa e chiarissima in ogni spiegazione. Grazie al suo lavoro ho già ricevuto diversi contatti da persone interessate e ho dato il suo contatto a una mia collega di racchetta che aveva analoghe necessità. 5 stelle più che meritate.",
   },
   {
     source: 'linkedin',
     name: "Serena",
     initials: "S",
     color: "#0A66C2",
+    highlight: "Unisce strategia e creatività con risultati davvero tangibili.",
     jobTitle: "Senior Digital Marketing Specialist",
-    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare in una collega: entusiasmo, creatività e una forte concretezza negli obiettivi. Nel campo del digital marketing, Jessica è un vero punto di riferimento: esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco. È la classica persona che non si ferma mai davanti a una sfida, ma la affronta con sorriso, curiosità e grinta contagiosa. In poche parole, una professionista straordinaria e una persona che ti entra nel cuore.",
+    text: "Ho avuto la fortuna di lavorare con Jessica, una professionista che racchiude tutto ciò che si può desiderare: entusiasmo, creatività e una forte concretezza negli obiettivi. Esperta in lead generation, creazione di contenuti e adv, riesce sempre a unire strategia e creatività con risultati tangibili. Quello che più la distingue è la sua energia inesauribile e la costante voglia di imparare, sperimentare e mettersi in gioco — con sorriso, curiosità e grinta contagiosa.",
   },
   {
     source: 'google',
     name: "Luca Ciappei",
     initials: "LC",
     color: "#673AB7",
-    text: "Ho lavorato con Jessica per attività di lead generation e si è dimostrata da subito molto precisa e organizzata. Ha un approccio strutturato, segue ogni fase del lavoro con attenzione e non lascia nulla al caso. Ho apprezzato molto anche la sua empatia verso il cliente. Consigliatissima sia come persona che come professionista!",
+    highlight: "Consigliatissima sia come persona che come professionista!",
+    text: "Ho lavorato con Jessica per attività di lead generation e si è dimostrata da subito molto precisa e organizzata. Ha un approccio strutturato, segue ogni fase del lavoro con attenzione e non lascia nulla al caso. Ho apprezzato molto anche la sua empatia verso il cliente.",
   },
   {
     source: 'linkedin',
     name: "Radhe",
     initials: "R",
     color: "#0A66C2",
+    highlight: "Una professionista straordinaria, dalla sincerità e trasparenza rare.",
     jobTitle: "Product Development",
-    text: "Secondo me Jessica è una professionista straordinaria, una di quelle persone che dà il meglio di sé di fronte a obiettivi ambiziosi da raggiungere in maniera proattiva. È aggiornata sulle ultime tecnologie e possiede una creatività fuori dal comune e una dedizione totale. Ma la caratteristica che più mi ha colpito è la sua integrità assoluta: Jessica è una persona di una sincerità e trasparenza rare. È stato un vero privilegio collaborare con lei e la raccomando vivamente a chiunque cerchi un valore aggiunto nel proprio team.",
+    text: "Jessica è una di quelle persone che dà il meglio di sé di fronte a obiettivi ambiziosi da raggiungere in maniera proattiva. È aggiornata sulle ultime tecnologie e possiede una creatività fuori dal comune e una dedizione totale. La caratteristica che più mi ha colpito è la sua integrità assoluta: Jessica è una persona di una sincerità e trasparenza rare. È stato un vero privilegio collaborare con lei.",
   },
 ];
 
@@ -146,150 +118,6 @@ const GoogleStars = () => (
 const LI_URL = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-lead-generation/details/recommendations/?detailScreenTabIndex=0";
 const GOOGLE_URL = "https://share.google/CUhmbWgvoM8pm9lzo";
 
-function ReviewsSection() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const total = ALL_REVIEWS.length;
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setActive(a => (a + 1) % total), 5500);
-    return () => clearInterval(t);
-  }, [paused, total]);
-
-  const review = ALL_REVIEWS[active];
-  const isGoogle = review.source === 'google';
-
-  const accentBar = isGoogle
-    ? 'linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853)'
-    : 'linear-gradient(90deg, #0A66C2, #0077B5, #00A0DC)';
-
-  const borderColor = isGoogle ? 'rgba(251,188,5,0.20)' : 'rgba(10,102,194,0.25)';
-  const glowColor = isGoogle ? 'rgba(251,188,5,0.06)' : 'rgba(10,102,194,0.08)';
-  const dotActive = isGoogle ? '#FBBC05' : '#0A66C2';
-
-  return (
-    <div className="mt-14 md:mt-18">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Recensioni e referenze</h3>
-      </div>
-
-      {/* Card */}
-      <div
-        className="relative rounded-3xl overflow-hidden max-w-2xl mx-auto"
-        style={{
-          background: 'linear-gradient(135deg, #1a1f2e 0%, #23293a 100%)',
-          border: `1px solid ${borderColor}`,
-          boxShadow: `0 0 40px ${glowColor}, 0 16px 48px rgba(0,0,0,0.35)`,
-          transition: 'border-color 0.4s, box-shadow 0.4s',
-        }}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        {/* Top accent */}
-        <div className="h-1 w-full" style={{ background: accentBar, transition: 'background 0.4s' }} />
-
-        <div key={active} className="p-6 md:p-10" style={{ animation: 'slideInFromRight 0.45s cubic-bezier(0.16,1,0.3,1) both' }}>
-          {/* Reviewer */}
-          <div className="flex items-center gap-3 mb-5">
-            <div
-              className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm"
-              style={{ background: review.color }}
-            >
-              {review.initials}
-            </div>
-            <div>
-              <p className="text-white font-semibold text-sm">{review.name}</p>
-              {isGoogle
-                ? <GoogleStars />
-                : <p className="text-gray-400 text-xs mt-0.5">{(review as Extract<Review, { source: 'linkedin' }>).jobTitle}</p>
-              }
-            </div>
-            <div className="ml-auto shrink-0">
-              {isGoogle ? <GoogleIcon /> : <LI_ICON />}
-            </div>
-          </div>
-
-          {/* Review text */}
-          <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-            "{review.text}"
-          </p>
-
-          {/* Footer */}
-          <div className="mt-5 pt-4 border-t flex items-center justify-between" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
-            {isGoogle ? (
-              <a
-                href={GOOGLE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
-                style={{ color: '#fff', background: 'rgba(66,133,244,0.18)', border: '1px solid rgba(66,133,244,0.35)' }}
-              >
-                <GoogleIcon />
-                Verificata su Google
-              </a>
-            ) : (
-              <a
-                href={LI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
-                style={{ color: '#fff', background: 'rgba(10,102,194,0.18)', border: '1px solid rgba(10,102,194,0.35)' }}
-              >
-                <LI_ICON />
-                Verificata su LinkedIn
-              </a>
-            )}
-
-            {/* Dots */}
-            <div className="flex gap-1.5 items-center">
-              {ALL_REVIEWS.map((r, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActive(i)}
-                  aria-label={`Testimonianza ${i + 1}`}
-                  className="rounded-full transition-all duration-300"
-                  style={{
-                    width: i === active ? 20 : 8,
-                    height: 8,
-                    background: i === active ? dotActive : 'rgba(255,255,255,0.18)',
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* CTAs */}
-      <div className="flex flex-wrap justify-center gap-3 mt-6">
-        <a
-          href={GOOGLE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
-          style={{ color: '#FBBC05', background: 'rgba(251,188,5,0.10)', border: '1.5px solid rgba(251,188,5,0.30)' }}
-        >
-          <GoogleIcon />
-          Recensioni Google
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3"><path d="M2 10L10 2M10 2H5M10 2v5"/></svg>
-        </a>
-        <a
-          href={LI_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
-          style={{ color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1.5px solid rgba(10,102,194,0.30)' }}
-        >
-          <LI_ICON />
-          Referenze LinkedIn
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3"><path d="M2 10L10 2M10 2H5M10 2v5"/></svg>
-        </a>
-      </div>
-    </div>
-  );
-}
 
 function LinkedInPostsSection() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -379,8 +207,6 @@ function LinkedInPostsSection() {
 }
 
 export function References() {
-  const linkedinUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
-  const linkedinRecommendationsUrl = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager/details/recommendations/";
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
@@ -388,13 +214,13 @@ export function References() {
 
   const prev = useCallback(() => {
     setDirection('prev');
-    setCurrent(c => (c - 1 + references.length) % references.length);
+    setCurrent(c => (c - 1 + ALL_REVIEWS.length) % ALL_REVIEWS.length);
     setAnimKey(k => k + 1);
   }, []);
 
   const next = useCallback(() => {
     setDirection('next');
-    setCurrent(c => (c + 1) % references.length);
+    setCurrent(c => (c + 1) % ALL_REVIEWS.length);
     setAnimKey(k => k + 1);
   }, []);
 
@@ -404,8 +230,8 @@ export function References() {
     return () => clearInterval(t);
   }, [paused, next]);
 
-  const ref = references[current];
-  const SectorIcon = ref.icon;
+  const rev = ALL_REVIEWS[current];
+  const isGoogle = rev.source === 'google';
 
   return (
     <section id="cases" aria-label="Referenze e testimonianze clienti CORAJE" className="py-16 md:py-24 bg-background scroll-mt-32 md:scroll-mt-44">
@@ -434,7 +260,7 @@ export function References() {
               border: '1px solid rgba(255,0,122,0.18)',
               boxShadow: '0 0 60px rgba(255,0,122,0.08), 0 20px 60px rgba(0,0,0,0.4)',
             }}
-            data-testid={`reference-card-${ref.id}`}
+            data-testid="reference-card"
           >
             {/* Top accent bar */}
             <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #FF007A 0%, #FF5E00 50%, #9D00FF 100%)' }} />
@@ -463,43 +289,62 @@ export function References() {
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                 </svg>
                 <p className="text-white text-xl md:text-2xl font-bold leading-snug tracking-tight" style={{ fontStyle: 'italic' }}>
-                  {ref.highlight}
+                  {rev.highlight}
                 </p>
               </div>
 
               {/* Full text */}
               <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed border-l-2 pl-4" style={{ borderColor: 'rgba(255,0,122,0.3)' }}>
-                {ref.text}
+                {rev.text}
               </p>
 
-              {/* Footer: role + LinkedIn */}
+              {/* Footer: avatar + name + badge */}
               <div className="flex items-center justify-between flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #FF007A 0%, #9D00FF 100%)', boxShadow: '0 0 16px rgba(255,0,122,0.35)' }}>
-                    <SectorIcon className="w-5 h-5 text-white" strokeWidth={1.75} />
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-sm"
+                    style={{ background: rev.color, boxShadow: `0 0 14px ${rev.color}55` }}
+                  >
+                    {rev.initials}
                   </div>
                   <div>
-                    <p className="font-semibold text-white text-sm">{ref.role}</p>
-                    <p className="text-gray-500 text-xs">{ref.sector}</p>
+                    <p className="font-semibold text-white text-sm">{rev.name}</p>
+                    {isGoogle
+                      ? <div className="flex gap-0.5 mt-0.5">{[...Array(5)].map((_, i) => <svg key={i} viewBox="0 0 20 20" className="w-3.5 h-3.5" fill="#FBBC05"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>)}</div>
+                      : <p className="text-gray-500 text-xs">{(rev as Extract<Review, { source: 'linkedin' }>).jobTitle}</p>
+                    }
                   </div>
                 </div>
-                <a
-                  href={linkedinRecommendationsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
-                  style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
-                  data-testid={`reference-linkedin-${ref.id}`}
-                >
-                  <LinkedInIcon />
-                  Verificata su LinkedIn
-                </a>
+                {isGoogle ? (
+                  <a
+                    href={GOOGLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+                    style={{ color: '#fff', background: 'rgba(251,188,5,0.18)', border: '1px solid rgba(251,188,5,0.4)', boxShadow: '0 0 10px rgba(251,188,5,0.2)' }}
+                    data-testid="reference-badge-google"
+                  >
+                    <GoogleIcon />
+                    Verificata su Google
+                  </a>
+                ) : (
+                  <a
+                    href={LI_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+                    style={{ color: '#fff', background: '#0A66C2', boxShadow: '0 0 12px rgba(10,102,194,0.4)' }}
+                    data-testid="reference-badge-linkedin"
+                  >
+                    <LinkedInIcon />
+                    Verificata su LinkedIn
+                  </a>
+                )}
               </div>
             </div>
 
             {/* Navigation controls — inside the card */}
-            {references.length > 1 && (
+            {ALL_REVIEWS.length > 1 && (
               <div className="relative z-10 flex items-center justify-between px-6 md:px-12 pb-6 gap-4">
                 <button
                   onClick={prev}
@@ -510,7 +355,7 @@ export function References() {
                 </button>
 
                 <div className="flex gap-2 items-center">
-                  {references.map((_, i) => (
+                  {ALL_REVIEWS.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => { setDirection(i > current ? 'next' : 'prev'); setCurrent(i); setAnimKey(k => k + 1); setPaused(true); }}
@@ -536,21 +381,33 @@ export function References() {
           </div>
         </div>
 
-        {/* LinkedIn CTA */}
-        <div className="flex justify-center mt-10">
+        {/* CTAs */}
+        <div className="flex flex-wrap justify-center gap-3 mt-10">
           <a
-            href={linkedinRecommendationsUrl}
+            href={GOOGLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#0A66C2] hover:text-[#0A66C2]/80 bg-[#0A66C2]/8 hover:bg-[#0A66C2]/15 border border-[#0A66C2]/20 rounded-full px-5 py-2.5 transition-all"
+            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
+            style={{ color: '#FBBC05', background: 'rgba(251,188,5,0.10)', border: '1.5px solid rgba(251,188,5,0.30)' }}
+            data-testid="google-reviews-link"
+          >
+            <GoogleIcon />
+            Recensioni Google
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3"><path d="M2 10L10 2M10 2H5M10 2v5"/></svg>
+          </a>
+          <a
+            href={LI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
+            style={{ color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1.5px solid rgba(10,102,194,0.30)' }}
             data-testid="linkedin-profile-link"
           >
-            <LinkedInIcon />
-            Leggi tutte le referenze su LinkedIn
+            <LI_ICON />
+            Referenze LinkedIn
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3"><path d="M2 10L10 2M10 2H5M10 2v5"/></svg>
           </a>
         </div>
-
-        <ReviewsSection />
 
         <LinkedInPostsSection />
 
