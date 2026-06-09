@@ -14,29 +14,6 @@ const LI_ICON = () => (
   </svg>
 );
 
-const LINKEDIN_POSTS = [
-  {
-    url: "https://www.linkedin.com/posts/jessica-roccia-digital-marketing-manager_venerd%C3%AC-scorso-sono-stata-da-clickable-share-7464228870045745152-d3Ov/",
-    tag: "Event",
-    tagColor: "#FF007A",
-    title: "Da Clickable: networking, AI e marketing del futuro",
-    excerpt: "Venerdì scorso sono stata ospite di un evento straordinario. Tanti spunti su come l'AI sta cambiando il nostro modo di fare marketing e generare lead.",
-  },
-  {
-    url: "https://www.linkedin.com/posts/jessica-roccia-digital-marketing-manager_blockchain-ugcPost-7460025848646135808-IvGv/",
-    tag: "Blockchain",
-    tagColor: "#9D00FF",
-    title: "Blockchain & Marketing: tracciabilità come vantaggio competitivo",
-    excerpt: "Come la tecnologia blockchain può diventare un asset di marketing per le aziende che vogliono differenziarsi e costruire fiducia nel mercato.",
-  },
-  {
-    url: "https://www.linkedin.com/posts/jessica-roccia-digital-marketing-manager_techdrinks-ugcPost-7450833699748798464-YXGp/",
-    tag: "TechDrinks",
-    tagColor: "#FF5E00",
-    title: "TechDrinks: connettere il mondo tech e il marketing",
-    excerpt: "Networking tra professionisti tech, startup e marketer. Perché le idee migliori nascono sempre quando persone diverse si incontrano.",
-  },
-];
 
 type Review =
   | { source: 'google'; name: string; initials: string; color: string; highlight: string; text: string }
@@ -119,92 +96,6 @@ const LI_URL = "https://www.linkedin.com/in/jessica-roccia-digital-marketing-lea
 const GOOGLE_URL = "https://share.google/CUhmbWgvoM8pm9lzo";
 
 
-function LinkedInPostsSection() {
-  const [hovered, setHovered] = useState<number | null>(null);
-
-  return (
-    <div className="mt-16 md:mt-20">
-      <div className="text-center mb-10">
-        <p className="font-semibold uppercase tracking-widest text-sm mb-3 flex items-center justify-center gap-2" style={{ color: '#0A66C2' }}>
-          <LI_ICON />
-          Dal mio LinkedIn
-        </p>
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Post recenti</h3>
-        <p className="text-gray-400 text-base max-w-lg mx-auto">
-          Aggiornamenti, riflessioni e progetti dal mio feed professionale.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {LINKEDIN_POSTS.map((post, i) => (
-          <a
-            key={i}
-            href={post.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => setHovered(i)}
-            onMouseLeave={() => setHovered(null)}
-            className="group rounded-2xl flex flex-col no-underline transition-all duration-300"
-            style={{
-              background: hovered === i
-                ? `linear-gradient(135deg, ${post.tagColor}14 0%, #1a1f2e 100%)`
-                : 'linear-gradient(135deg, #1a1f2e 0%, #23293a 100%)',
-              border: `1px solid ${hovered === i ? post.tagColor + '55' : 'rgba(255,255,255,0.08)'}`,
-              boxShadow: hovered === i ? `0 8px 32px ${post.tagColor}22` : '0 4px 20px rgba(0,0,0,0.2)',
-            }}
-          >
-            {/* Top bar */}
-            <div
-              className="h-1 w-full rounded-t-2xl transition-all duration-300"
-              style={{ background: hovered === i ? post.tagColor : 'rgba(255,255,255,0.08)' }}
-            />
-
-            <div className="flex flex-col gap-3 p-5 flex-1">
-              {/* Tag */}
-              <span
-                className="self-start text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
-                style={{ color: post.tagColor, background: post.tagColor + '18', border: `1px solid ${post.tagColor}33` }}
-              >
-                {post.tag}
-              </span>
-
-              {/* Title */}
-              <h4 className="text-white font-bold text-base leading-snug">{post.title}</h4>
-
-              {/* Excerpt */}
-              <p className="text-gray-400 text-sm leading-relaxed flex-1">{post.excerpt}</p>
-
-              {/* Footer */}
-              <div
-                className="flex items-center gap-2 text-xs font-semibold mt-2 transition-colors duration-200"
-                style={{ color: hovered === i ? post.tagColor : 'rgba(255,255,255,0.40)' }}
-              >
-                <LI_ICON />
-                Leggi su LinkedIn
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3">
-                  <path d="M2 10L10 2M10 2H5M10 2v5"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
-
-      <div className="flex justify-center mt-8">
-        <a
-          href="https://www.linkedin.com/in/jessica-roccia-digital-marketing-manager"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
-          style={{ color: '#5BA4F5', background: 'rgba(10,102,194,0.12)', border: '1.5px solid rgba(10,102,194,0.35)' }}
-        >
-          <LI_ICON />
-          Segui su LinkedIn
-        </a>
-      </div>
-    </div>
-  );
-}
 
 export function References() {
   const [current, setCurrent] = useState(0);
@@ -409,7 +300,6 @@ export function References() {
           </a>
         </div>
 
-        <LinkedInPostsSection />
 
       </div>
     </section>

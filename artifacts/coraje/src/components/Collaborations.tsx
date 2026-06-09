@@ -37,17 +37,20 @@ const PARTNERS: Partner[] = [
   {
     name: 'Salsafactory',
     url: 'https://www.facebook.com/salsafactoryitalia/',
-    logo: '/logo-salsafactory.png',
+    logo: '/logo-salsafactory-nobg.png',
+    darkBg: true,
   },
   {
     name: 'Associazione 8puntozero',
     url: 'https://www.8puntozero.it/',
-    logo: '/logo-8puntozero.png',
+    logo: '/logo-8puntozero-nobg.png',
+    darkBg: true,
   },
   {
     name: 'Ristorante Marrakech',
     url: 'https://ristorante-marrakech-altopascio.it/',
-    logo: '/logo-marrakech.jpeg',
+    logo: '/logo-marrakech-nobg.png',
+    darkBg: true,
   },
   {
     name: 'Chalet i Poggetti',
@@ -57,7 +60,8 @@ const PARTNERS: Partner[] = [
   {
     name: 'Sei Sicura Urban',
     url: 'https://www.seisicura.com/',
-    logo: '/logo-seisicura.png',
+    logo: '/logo-seisicura-nobg.png',
+    darkBg: true,
   },
 ];
 
