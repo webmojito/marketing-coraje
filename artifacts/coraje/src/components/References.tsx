@@ -172,12 +172,7 @@ function ReviewsSection() {
     <div className="mt-14 md:mt-18">
       {/* Header */}
       <div className="text-center mb-8">
-        <p className="font-semibold uppercase tracking-widest text-sm mb-3 flex items-center justify-center gap-2" style={{ color: '#FBBC05' }}>
-          <GoogleIcon />
-          Recensioni &amp; Referenze
-        </p>
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Cosa dicono clienti e colleghi</h3>
-        <p className="text-gray-400 text-sm">Google · LinkedIn — {total} testimonianze</p>
+        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Recensioni e referenze</h3>
       </div>
 
       {/* Card */}
