@@ -80,7 +80,9 @@ export function Navbar() {
 
   const goTo = (id: string) => {
     setMobileOpen(false);
-    scrollToSection(id);
+    /* Wait one frame for the menu to unmount and overflow:hidden
+       to be removed from <body> before scrolling */
+    setTimeout(() => scrollToSection(id), 50);
   };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
