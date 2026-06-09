@@ -47,7 +47,7 @@ export function PageLoader() {
           height={260}
           decoding="sync"
           style={{
-            width: 'clamp(300px, 56vw, 560px)',
+            width: 'clamp(340px, 68vw, 780px)',
             height: 'auto',
             display: 'block',
             marginBottom: 30,
