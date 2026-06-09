@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="transparent"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%"   stop-color="#FF007A"/>
+      <stop offset="100%" stop-color="#9D00FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark background – fills the full square so Google's circle crop has clean edges -->
+  <rect width="100" height="100" fill="#0d0d1a"/>
+
+  <!--
+    "C" shape: arc with center (50,50), radius 30, stroke-width 14.
+    Terminals at ±30° → opening ~60° wide on the right side.
+    Bottom terminal: (76, 65)  →  arc (clockwise, long way)  →  Top terminal: (76, 35)
+    Outer edge sits at radius 37 from center → 13 px padding on each side (13 %)
+    Google crops favicons at ~47 % of width → this never clips the "C".
+  -->
+  <path d="M 76 65 A 30 30 0 1 1 76 35"
+        stroke="url(#grad)"
+        stroke-width="14"
+        fill="none"
+        stroke-linecap="round"/>
+</svg>
