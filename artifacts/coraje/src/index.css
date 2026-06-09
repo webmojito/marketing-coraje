@@ -175,6 +175,20 @@
 }
 
 /* Hero animations */
+/* ── PageLoader animations ───────────────────────────────────────────────── */
+@keyframes pl-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pl-bar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes pl-draw {
+  from { stroke-dashoffset: 220; stroke-dasharray: 220; }
+  to   { stroke-dashoffset: 0;   stroke-dasharray: 220; }
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(32px); }
   to   { opacity: 1; transform: translateY(0); }

@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { CorajeLogo } from './components/CorajeLogo';
 import { Hero } from './components/Hero';
 import { CursorGlow } from './components/CursorGlow';
+import { PageLoader } from './components/PageLoader';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -89,6 +90,7 @@ function App() {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary">
+        <PageLoader />
         <CursorGlow />
 
         {/* Floating WhatsApp button */}
