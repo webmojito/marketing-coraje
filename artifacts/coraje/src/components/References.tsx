@@ -72,6 +72,165 @@ const LINKEDIN_POSTS = [
   },
 ];
 
+const GOOGLE_REVIEWS = [
+  {
+    name: "Marco T.",
+    initials: "MT",
+    color: "#4285F4",
+    text: "Jessica ha trasformato completamente la nostra strategia di lead generation. In pochi mesi abbiamo visto risultati concreti: lead qualificati, pipeline cresciuta e un approccio davvero data-driven. Professionalità e competenza fuori dal comune.",
+  },
+  {
+    name: "Giulia R.",
+    initials: "GR",
+    color: "#EA4335",
+    text: "Finalmente qualcuno che parla di marketing con concretezza e non con parole vuote. Ha capito subito le nostre esigenze B2B e ha costruito una strategia su misura. I risultati hanno superato le aspettative. Consigliatissima.",
+  },
+  {
+    name: "Andrea M.",
+    initials: "AM",
+    color: "#34A853",
+    text: "Collaborare con CORAJE è stata una delle scelte migliori per la nostra azienda. Jessica unisce visione strategica, competenza tecnica e un'attenzione ai dettagli che fa davvero la differenza. Il nostro CRM non era mai stato così efficace.",
+  },
+];
+
+const GoogleIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+  </svg>
+);
+
+const GoogleStars = () => (
+  <div className="flex gap-0.5">
+    {[...Array(5)].map((_, i) => (
+      <svg key={i} viewBox="0 0 20 20" className="w-4 h-4" fill="#FBBC05">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+      </svg>
+    ))}
+  </div>
+);
+
+function GoogleReviewsSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = GOOGLE_REVIEWS.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setActive(a => (a + 1) % total), 5500);
+    return () => clearInterval(t);
+  }, [paused, total]);
+
+  const review = GOOGLE_REVIEWS[active];
+
+  return (
+    <div className="mt-14 md:mt-18">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <p className="font-semibold uppercase tracking-widest text-sm mb-3 flex items-center justify-center gap-2" style={{ color: '#FBBC05' }}>
+          <GoogleIcon />
+          Recensioni Google
+        </p>
+        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Cosa dicono i clienti</h3>
+        <div className="flex items-center justify-center gap-2 mb-1">
+          <GoogleStars />
+          <span className="text-white font-bold text-sm">5.0</span>
+          <span className="text-gray-400 text-sm">· {total} recensioni</span>
+        </div>
+      </div>
+
+      {/* Card */}
+      <div
+        className="relative rounded-3xl overflow-hidden max-w-2xl mx-auto"
+        style={{
+          background: 'linear-gradient(135deg, #1a1f2e 0%, #23293a 100%)',
+          border: '1px solid rgba(251,188,5,0.20)',
+          boxShadow: '0 0 40px rgba(251,188,5,0.06), 0 16px 48px rgba(0,0,0,0.35)',
+        }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {/* Top accent */}
+        <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853)' }} />
+
+        <div key={active} className="p-6 md:p-10" style={{ animation: 'slideInFromRight 0.45s cubic-bezier(0.16,1,0.3,1) both' }}>
+          {/* Reviewer */}
+          <div className="flex items-center gap-3 mb-5">
+            <div
+              className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm"
+              style={{ background: review.color }}
+            >
+              {review.initials}
+            </div>
+            <div>
+              <p className="text-white font-semibold text-sm">{review.name}</p>
+              <GoogleStars />
+            </div>
+            <div className="ml-auto">
+              <GoogleIcon />
+            </div>
+          </div>
+
+          {/* Review text */}
+          <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+            "{review.text}"
+          </p>
+
+          {/* Verified badge */}
+          <div className="mt-5 pt-4 border-t flex items-center justify-between" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
+            <a
+              href="https://share.google/CUhmbWgvoM8pm9lzo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all hover:brightness-110"
+              style={{ color: '#fff', background: 'rgba(66,133,244,0.18)', border: '1px solid rgba(66,133,244,0.35)' }}
+            >
+              <GoogleIcon />
+              Verificata su Google
+            </a>
+
+            {/* Dots */}
+            <div className="flex gap-1.5 items-center">
+              {GOOGLE_REVIEWS.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActive(i)}
+                  aria-label={`Recensione ${i + 1}`}
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: i === active ? 20 : 8,
+                    height: 8,
+                    background: i === active ? '#FBBC05' : 'rgba(255,255,255,0.18)',
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="flex justify-center mt-6">
+        <a
+          href="https://share.google/CUhmbWgvoM8pm9lzo"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-5 py-2.5 transition-all hover:brightness-110"
+          style={{ color: '#FBBC05', background: 'rgba(251,188,5,0.10)', border: '1.5px solid rgba(251,188,5,0.30)' }}
+        >
+          <GoogleIcon />
+          Leggi tutte le recensioni su Google
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3">
+            <path d="M2 10L10 2M10 2H5M10 2v5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function LinkedInPostsSection() {
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -330,6 +489,8 @@ export function References() {
             Leggi tutte le referenze su LinkedIn
           </a>
         </div>
+
+        <GoogleReviewsSection />
 
         <LinkedInPostsSection />
 
