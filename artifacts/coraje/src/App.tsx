@@ -156,14 +156,7 @@ function App() {
                   </p>
                   <div className="space-y-2 text-gray-300 text-sm md:text-base leading-relaxed">
                     <p>
-                      Laureata in Marketing e Ricerche di mercato presso la{' '}
-                      <a href="https://www.unipi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Pisa</a>
-                      , con Master in Digital Marketing presso{' '}
-                      <a href="https://www.pin.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">PIN di Prato</a>
-                      {' '}–{' '}
-                      <a href="https://www.unifi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Università di Firenze</a>
-                      {' '}e specializzazione in Blockchain presso il{' '}
-                      <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Politecnico di Milano</a>.
+                      Laureata in Marketing e Ricerche di Mercato con una specializzazione in Digital Marketing e Lead Generation per Aziende B2B.
                     </p>
                     <p>
                       Nella vita ho sempre avuto un problema: <strong className="text-white">la curiosità</strong>. Quella che ti porta a dire <em>"vediamo come funziona"</em> e poi si ritrova a ottimizzare campagne, funnel, CRM, Ads e anche un po' la vita degli altri.
