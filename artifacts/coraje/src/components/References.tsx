@@ -89,7 +89,7 @@ const ALL_REVIEWS: Review[] = [
     name: "Luca",
     initials: "L",
     color: "#0A66C2",
-    jobTitle: "R&D Manager & AI · HiSolution MSP MSSP",
+    jobTitle: "R&D Manager & AI",
     text: "In molti si definiscono \"marketer\". Ma poche persone capiscono davvero il marketing. Ho avuto la fortuna di lavorare con Jessica su molti progetti e posso dire con certezza che lei appartiene a quella seconda categoria. Ridurre ciò che fa al ruolo di \"Digital Marketing Strategist\" sarebbe semplicemente sbagliato. Jessica è a tutti gli effetti una vera Marketing Manager, capace di governare il marketing nella sua interezza. Lavora con qualcosa di più profondo: la vera scienza del marketing. Ha una capacità rara di comprendere prodotti, mercati e dinamiche competitive con una velocità e una lucidità che ho visto in pochissime persone. Professioniste così sono rare: intelligenti, veloci, strategiche e allo stesso tempo estremamente concrete nell'esecuzione. Se cercate qualcuno che non si limiti a fare marketing, ma che lo comprenda davvero, lavorare con Jessica è un enorme privilegio. Io lo rifarei senza pensarci due volte.",
   },
   {
@@ -119,7 +119,7 @@ const ALL_REVIEWS: Review[] = [
     name: "Radhe",
     initials: "R",
     color: "#0A66C2",
-    jobTitle: "Product Development · HiSolution",
+    jobTitle: "Product Development",
     text: "Secondo me Jessica è una professionista straordinaria, una di quelle persone che dà il meglio di sé di fronte a obiettivi ambiziosi da raggiungere in maniera proattiva. È aggiornata sulle ultime tecnologie e possiede una creatività fuori dal comune e una dedizione totale. Ma la caratteristica che più mi ha colpito è la sua integrità assoluta: Jessica è una persona di una sincerità e trasparenza rare. È stato un vero privilegio collaborare con lei e la raccomando vivamente a chiunque cerchi un valore aggiunto nel proprio team.",
   },
 ];
