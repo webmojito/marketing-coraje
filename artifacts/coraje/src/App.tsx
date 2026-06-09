@@ -407,7 +407,7 @@ function App() {
             </div>
 
               <p className="text-sm text-center md:text-right" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                &copy; {new Date().getFullYear()} CORAJE. Tutti i diritti riservati.
+                &copy; {new Date().getFullYear()} CORAJE. Tutti i diritti riservati. &nbsp;·&nbsp; P.IVA 02543040501
               </p>
             </div>
           </div>
