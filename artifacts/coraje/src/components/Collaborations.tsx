@@ -47,6 +47,11 @@ const PARTNERS: Partner[] = [
     url: 'https://www.8puntozero.it/',
     logo: '/logo-8puntozero.png',
   },
+  {
+    name: 'Ristorante Marrakech',
+    url: 'https://ristorante-marrakech-altopascio.it/',
+    logo: '/logo-marrakech.jpeg',
+  },
 ];
 
 function PartnerCard({ p }: { p: Partner }) {
