@@ -37,6 +37,20 @@ const PARTNERS: Partner[] = [
     logoPng: '/partner-turini.png',
     darkCard: true,
   },
+  {
+    name: 'Salsafactory',
+    url: 'https://www.salsafactory.it/',
+    logo: null,
+    monogram: 'SF',
+    darkCard: true,
+  },
+  {
+    name: 'Associazione 8puntozero',
+    url: 'https://www.8puntozero.it/',
+    logo: null,
+    monogram: '8.0',
+    darkCard: true,
+  },
 ];
 
 function PartnerCard({ p }: { p: Partner }) {
