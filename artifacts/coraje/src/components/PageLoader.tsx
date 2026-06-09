@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Full-screen splash screen shown on initial page load.
- * Renders a black overlay with the CORAJE logo and an animated gradient
- * progress bar, then fades out after ~1.5 s and unmounts.
+ * Full-screen splash shown on initial page load.
+ * Uses the CORAJE brand logo image, a gradient progress bar, then fades out.
  */
 export function PageLoader() {
   const [phase, setPhase] = useState<'in' | 'visible' | 'out' | 'done'>('in');
 
   useEffect(() => {
-    /* 80 ms → 'visible' (tiny delay so the 'in' fade has already started) */
     const t0 = setTimeout(() => setPhase('visible'), 80);
-    /* 1 500 ms → begin fade-out */
-    const t1 = setTimeout(() => setPhase('out'),  1500);
-    /* 2 050 ms → unmount */
-    const t2 = setTimeout(() => setPhase('done'), 2050);
+    const t1 = setTimeout(() => setPhase('out'),  1600);
+    const t2 = setTimeout(() => setPhase('done'), 2150);
     return () => { clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
@@ -35,69 +31,34 @@ export function PageLoader() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 0,
         opacity,
         transition: `opacity ${duration} ease`,
         pointerEvents: phase === 'out' ? 'none' : 'auto',
         userSelect: 'none',
       }}
     >
-      {/* ── "C" mark — same SVG as the favicon, scaled up ── */}
-      <svg
-        viewBox="0 0 100 100"
-        width={68}
-        height={68}
-        style={{ marginBottom: 18, overflow: 'visible' }}
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="pl-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stopColor="#FF007A" />
-            <stop offset="100%" stopColor="#9D00FF" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M 76 65 A 30 30 0 1 1 76 35"
-          stroke="url(#pl-grad)"
-          strokeWidth="14"
-          fill="none"
-          strokeLinecap="round"
-          style={{ animation: 'pl-draw 0.9s ease 0.05s both' }}
+      {/* ── Brand logo ── */}
+      <picture style={{ animation: 'pl-fade-up 0.65s ease 0.1s both' }}>
+        <source srcSet="/coraje-splash-logo-transparent.webp" type="image/webp" />
+        <img
+          src="/coraje-splash-logo-transparent.png"
+          alt="CORAJE – Strategia · Creatività · Risultati"
+          width={1584}
+          height={260}
+          decoding="sync"
+          style={{
+            width: 'clamp(300px, 56vw, 560px)',
+            height: 'auto',
+            display: 'block',
+            marginBottom: 30,
+          }}
         />
-      </svg>
-
-      {/* ── Wordmark ── */}
-      <div style={{ textAlign: 'center', fontFamily: 'inherit', lineHeight: 1 }}>
-        <div
-          style={{
-            color: '#fff',
-            fontSize: 26,
-            fontWeight: 800,
-            letterSpacing: '0.38em',
-            animation: 'pl-fade-up 0.6s ease 0.2s both',
-          }}
-        >
-          CORAJE
-        </div>
-        <div
-          style={{
-            color: 'rgba(255,255,255,0.40)',
-            fontSize: 9,
-            fontWeight: 600,
-            letterSpacing: '0.22em',
-            marginTop: 7,
-            animation: 'pl-fade-up 0.6s ease 0.38s both',
-          }}
-        >
-          DIGITAL MARKETING &amp; LEAD GENERATION
-        </div>
-      </div>
+      </picture>
 
       {/* ── Progress bar ── */}
       <div
         style={{
-          marginTop: 26,
-          width: 148,
+          width: 'clamp(200px, 38vw, 380px)',
           height: 2,
           background: 'rgba(255,255,255,0.10)',
           borderRadius: 2,
@@ -112,7 +73,7 @@ export function PageLoader() {
             background: 'linear-gradient(90deg, #FF007A 0%, #9D00FF 55%, #FF5E00 100%)',
             borderRadius: 2,
             transformOrigin: 'left center',
-            animation: 'pl-bar 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both',
+            animation: 'pl-bar 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both',
           }}
         />
       </div>
