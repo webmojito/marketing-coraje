@@ -5,6 +5,8 @@ interface Partner {
   logoPng?: string;
   monogram?: string | null;
   darkCard?: boolean;
+  square?: boolean;
+  imgSize?: string;
 }
 
 const PARTNERS: Partner[] = [
@@ -41,21 +43,28 @@ const PARTNERS: Partner[] = [
     name: 'Salsafactory',
     url: 'https://www.facebook.com/salsafactoryitalia/',
     logo: '/logo-salsafactory.png',
+    square: true,
+    imgSize: '82%',
   },
   {
     name: 'Associazione 8puntozero',
     url: 'https://www.8puntozero.it/',
     logo: '/logo-8puntozero.png',
+    square: true,
+    imgSize: '80%',
   },
   {
     name: 'Ristorante Marrakech',
     url: 'https://ristorante-marrakech-altopascio.it/',
     logo: '/logo-marrakech.jpeg',
+    imgSize: '92%',
   },
   {
     name: 'Chalet i Poggetti',
     url: 'https://www.chaletipoggetti.com/',
     logo: '/logo-chalet-poggetti.png',
+    square: true,
+    imgSize: '78%',
   },
 ];
 
@@ -64,6 +73,10 @@ function PartnerCard({ p }: { p: Partner }) {
   const cardBg = p.darkCard
     ? 'rgba(20,22,40,0.95)'
     : 'rgba(255,255,255,0.94)';
+  const cardClass = p.square
+    ? 'relative flex items-center justify-center w-24 h-24 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105'
+    : 'relative flex items-center justify-center w-40 h-20 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105';
+  const imgSize = p.imgSize ?? (isSvg ? '85%' : '90%');
 
   return (
     <a
@@ -74,7 +87,7 @@ function PartnerCard({ p }: { p: Partner }) {
       className="group flex flex-col items-center gap-3 focus:outline-none"
     >
       <div
-        className="relative flex items-center justify-center w-40 h-20 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105"
+        className={cardClass}
         style={{
           background: cardBg,
           borderColor: p.darkCard ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.15)',
@@ -94,7 +107,7 @@ function PartnerCard({ p }: { p: Partner }) {
             alt={p.name}
             loading="lazy"
             decoding="async"
-            className="w-[85%] h-[70%] object-contain"
+            style={{ width: imgSize, height: imgSize, objectFit: 'contain' }}
           />
         ) : (
           <picture>
@@ -104,7 +117,7 @@ function PartnerCard({ p }: { p: Partner }) {
               alt={p.name}
               loading="lazy"
               decoding="async"
-              className="w-[90%] h-[75%] object-contain"
+              style={{ width: imgSize, height: imgSize, objectFit: 'contain' }}
             />
           </picture>
         )}
