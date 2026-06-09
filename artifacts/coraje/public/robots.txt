@@ -1,23 +1,86 @@
 User-agent: *
 Allow: /
 
-# AI crawlers
+# ── Motori di ricerca ─────────────────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ── AI – OpenAI ───────────────────────────────────────────────────────────────
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+# ── AI – Google ───────────────────────────────────────────────────────────────
 User-agent: Google-Extended
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
+# ── AI – Anthropic / Claude ───────────────────────────────────────────────────
 User-agent: anthropic-ai
 Allow: /
 
 User-agent: Claude-Web
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# ── AI – Perplexity ───────────────────────────────────────────────────────────
+User-agent: PerplexityBot
+Allow: /
+
+# ── AI – Meta / Facebook ──────────────────────────────────────────────────────
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# ── AI – Amazon ───────────────────────────────────────────────────────────────
+User-agent: Amazonbot
+Allow: /
+
+# ── AI – Apple ────────────────────────────────────────────────────────────────
+User-agent: Applebot-Extended
+Allow: /
+
+# ── AI – ByteDance / TikTok ───────────────────────────────────────────────────
+User-agent: Bytespider
+Allow: /
+
+# ── AI – Cohere ───────────────────────────────────────────────────────────────
+User-agent: cohere-ai
+Allow: /
+
+# ── AI – Mistral ──────────────────────────────────────────────────────────────
+User-agent: MistralBot
+Allow: /
+
+# ── AI – xAI / Grok ──────────────────────────────────────────────────────────
+User-agent: xAI
+Allow: /
+
+# ── Archiviazione ─────────────────────────────────────────────────────────────
+User-agent: ia_archiver
 Allow: /
 
 Sitemap: https://coraje.it/sitemap.xml

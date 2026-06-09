@@ -36,6 +36,7 @@ function cacheHeadersMiddleware(): Connect.NextHandleFunction {
       res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
     } else if (url.endsWith('.html') || url === '/' || url === '') {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('X-Robots-Tag', 'index, follow, max-snippet:-1, max-image-preview:large');
     }
     next();
   };
