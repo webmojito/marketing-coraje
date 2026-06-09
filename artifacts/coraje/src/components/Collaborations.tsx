@@ -66,6 +66,12 @@ const PARTNERS: Partner[] = [
     square: true,
     imgSize: '78%',
   },
+  {
+    name: 'Sei Sicura Urban',
+    url: 'https://www.seisicura.com/',
+    logo: '/logo-seisicura.png',
+    imgSize: '88%',
+  },
 ];
 
 function PartnerCard({ p }: { p: Partner }) {
