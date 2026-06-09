@@ -1,19 +1,16 @@
 interface Partner {
   name: string;
   url: string;
-  logo: string | null;
+  logo: string;
   logoPng?: string;
-  monogram?: string | null;
-  darkCard?: boolean;
-  square?: boolean;
-  imgSize?: string;
+  darkBg?: boolean;
 }
 
 const PARTNERS: Partner[] = [
   {
     name: 'S-Marketing',
     url: 'https://s-marketing.it',
-    logo: '/partner-smarketing.png',
+    logo: '/partner-smarketing-nobg.png',
   },
   {
     name: 'Apuana SB',
@@ -24,65 +21,48 @@ const PARTNERS: Partner[] = [
     name: 'Factorybook',
     url: 'https://www.factorybook.it/',
     logo: '/partner-factorybook.svg',
-    darkCard: true,
+    darkBg: true,
   },
   {
     name: 'Artigiano Digitale',
     url: 'https://artigianodigitale.tech/',
-    logo: '/partner-artigianodigitale.webp',
-    logoPng: '/partner-artigianodigitale.png',
+    logo: '/partner-artigianodigitale.png',
   },
   {
     name: 'Turini Rental Driver',
     url: 'https://www.turinirentaldriver.it/',
-    logo: '/partner-turini.webp',
-    logoPng: '/partner-turini.png',
-    darkCard: true,
+    logo: '/partner-turini.png',
+    darkBg: true,
   },
   {
     name: 'Salsafactory',
     url: 'https://www.facebook.com/salsafactoryitalia/',
     logo: '/logo-salsafactory.png',
-    square: true,
-    imgSize: '82%',
   },
   {
     name: 'Associazione 8puntozero',
     url: 'https://www.8puntozero.it/',
     logo: '/logo-8puntozero.png',
-    square: true,
-    imgSize: '80%',
   },
   {
     name: 'Ristorante Marrakech',
     url: 'https://ristorante-marrakech-altopascio.it/',
     logo: '/logo-marrakech.jpeg',
-    imgSize: '92%',
   },
   {
     name: 'Chalet i Poggetti',
     url: 'https://www.chaletipoggetti.com/',
     logo: '/logo-chalet-poggetti.png',
-    square: true,
-    imgSize: '78%',
   },
   {
     name: 'Sei Sicura Urban',
     url: 'https://www.seisicura.com/',
     logo: '/logo-seisicura.png',
-    imgSize: '88%',
   },
 ];
 
 function PartnerCard({ p }: { p: Partner }) {
-  const isSvg = typeof p.logo === 'string' && p.logo.endsWith('.svg');
-  const cardBg = p.darkCard
-    ? 'rgba(20,22,40,0.95)'
-    : 'rgba(255,255,255,0.94)';
-  const cardClass = p.square
-    ? 'relative flex items-center justify-center w-24 h-24 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105'
-    : 'relative flex items-center justify-center w-40 h-20 rounded-xl overflow-hidden border transition-all duration-300 group-hover:scale-105';
-  const imgSize = p.imgSize ?? (isSvg ? '85%' : '90%');
+  const isSvg = p.logo.endsWith('.svg');
 
   return (
     <a
@@ -90,53 +70,50 @@ function PartnerCard({ p }: { p: Partner }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={p.name}
-      className="group flex flex-col items-center gap-3 focus:outline-none"
+      className="group flex flex-col items-center gap-2.5 focus:outline-none"
     >
+      {/* Card — uniform size for every partner */}
       <div
-        className={cardClass}
+        className="relative flex items-center justify-center rounded-2xl overflow-hidden transition-all duration-300 group-hover:scale-105"
         style={{
-          background: cardBg,
-          borderColor: p.darkCard ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.15)',
-          boxShadow: '0 2px 16px rgba(0,0,0,0.3)',
+          width: 128,
+          height: 96,
+          background: p.darkBg
+            ? 'rgba(16,18,38,0.95)'
+            : 'rgba(255,255,255,0.93)',
+          border: `1px solid ${p.darkBg ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+          boxShadow: '0 4px 20px rgba(0,0,0,0.35)',
+          padding: '14px 16px',
         }}
       >
-        {p.monogram ? (
-          <span
-            className="font-black text-2xl tracking-tight select-none"
-            style={{ color: '#FF007A', letterSpacing: '-0.04em' }}
-          >
-            {p.monogram}
-          </span>
-        ) : isSvg ? (
+        {isSvg ? (
           <img
-            src={p.logo!}
+            src={p.logo}
             alt={p.name}
             loading="lazy"
             decoding="async"
-            style={{ width: imgSize, height: imgSize, objectFit: 'contain' }}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
         ) : (
-          <picture>
-            {p.logoPng && <source srcSet={p.logo!} type="image/webp" />}
-            <img
-              src={p.logoPng ?? p.logo!}
-              alt={p.name}
-              loading="lazy"
-              decoding="async"
-              style={{ width: imgSize, height: imgSize, objectFit: 'contain' }}
-            />
-          </picture>
+          <img
+            src={p.logo}
+            alt={p.name}
+            loading="lazy"
+            decoding="async"
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
         )}
 
+        {/* Magenta hover ring */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"
-          style={{ boxShadow: 'inset 0 0 0 2px rgba(255,0,122,0.5)' }}
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"
+          style={{ boxShadow: 'inset 0 0 0 2px rgba(255,0,122,0.55)' }}
         />
       </div>
 
       <span
         className="text-xs font-semibold text-center leading-tight transition-colors duration-200 group-hover:text-white"
-        style={{ color: 'rgba(255,255,255,0.55)', maxWidth: 136 }}
+        style={{ color: 'rgba(255,255,255,0.5)', maxWidth: 120 }}
       >
         {p.name}
       </span>
