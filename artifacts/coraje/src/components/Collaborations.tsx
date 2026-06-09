@@ -1,8 +1,8 @@
 interface Partner {
   name: string;
   url: string;
-  logo: string;
-  logoPng?: string;
+  logo: string;      /* WebP or SVG — primary */
+  logoPng?: string;  /* PNG fallback for browsers without WebP */
   darkBg?: boolean;
 }
 
@@ -10,7 +10,8 @@ const PARTNERS: Partner[] = [
   {
     name: 'S-Marketing',
     url: 'https://s-marketing.it',
-    logo: '/partner-smarketing-nobg.png',
+    logo: '/partner-smarketing-nobg.webp',
+    logoPng: '/partner-smarketing-nobg.png',
   },
   {
     name: 'Apuana SB',
@@ -31,36 +32,42 @@ const PARTNERS: Partner[] = [
   {
     name: 'Turini Rental Driver',
     url: 'https://www.turinirentaldriver.it/',
-    logo: '/partner-turini.png',
+    logo: '/partner-turini.webp',
+    logoPng: '/partner-turini.png',
     darkBg: true,
   },
   {
     name: 'Salsafactory',
     url: 'https://www.facebook.com/salsafactoryitalia/',
-    logo: '/logo-salsafactory-nobg.png',
+    logo: '/logo-salsafactory-nobg.webp',
+    logoPng: '/logo-salsafactory-nobg.png',
     darkBg: true,
   },
   {
     name: 'Associazione 8puntozero',
     url: 'https://www.8puntozero.it/',
-    logo: '/logo-8puntozero-nobg.png',
+    logo: '/logo-8puntozero-nobg.webp',
+    logoPng: '/logo-8puntozero-nobg.png',
     darkBg: true,
   },
   {
     name: 'Ristorante Marrakech',
     url: 'https://ristorante-marrakech-altopascio.it/',
-    logo: '/logo-marrakech-nobg.png',
+    logo: '/logo-marrakech-nobg.webp',
+    logoPng: '/logo-marrakech-nobg.png',
     darkBg: true,
   },
   {
     name: 'Chalet i Poggetti',
     url: 'https://www.chaletipoggetti.com/',
-    logo: '/logo-chalet-poggetti.png',
+    logo: '/logo-chalet-poggetti.webp',
+    logoPng: '/logo-chalet-poggetti.png',
   },
   {
     name: 'Sei Sicura Urban',
     url: 'https://www.seisicura.com/',
-    logo: '/logo-seisicura-nobg.png',
+    logo: '/logo-seisicura-nobg.webp',
+    logoPng: '/logo-seisicura-nobg.png',
     darkBg: true,
   },
 ];
@@ -76,7 +83,6 @@ function PartnerCard({ p }: { p: Partner }) {
       aria-label={p.name}
       className="group flex flex-col items-center gap-2.5 focus:outline-none"
     >
-      {/* Card — uniform size for every partner */}
       <div
         className="relative flex items-center justify-center rounded-2xl overflow-hidden transition-all duration-300 group-hover:scale-105"
         style={{
@@ -98,6 +104,17 @@ function PartnerCard({ p }: { p: Partner }) {
             decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
+        ) : p.logoPng ? (
+          <picture>
+            <source srcSet={p.logo} type="image/webp" />
+            <img
+              src={p.logoPng}
+              alt={p.name}
+              loading="lazy"
+              decoding="async"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
+          </picture>
         ) : (
           <img
             src={p.logo}

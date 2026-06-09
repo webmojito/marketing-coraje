@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { scrollToSection } from '@/lib/utils';
 
-const NUM_STARS        = 200;
-const NUM_STARS_MOBILE = 60;
-const BASE_SPEED       = 3.5;
+const NUM_STARS = 200;
+const BASE_SPEED = 3.5;
 
 type Star = { x: number; y: number; z: number; pz: number };
 function mkStar(W: number, H: number): Star {
@@ -14,35 +13,36 @@ function mkStar(W: number, H: number): Star {
 const SUBTITLE = "DIGITAL MARKETING & LEAD GENERATION";
 
 export function Hero() {
-  const canvasRef   = useRef<HTMLCanvasElement>(null);
-  const starsRef    = useRef<Star[]>([]);
-  const frameRef    = useRef(0);
-  const mouseRef    = useRef({ x: 0, y: 0 });
-  const smoothRef   = useRef({ x: 0, y: 0 });
-  const btnRef      = useRef<HTMLButtonElement>(null);
+  const canvasRef    = useRef<HTMLCanvasElement>(null);
+  const starsRef     = useRef<Star[]>([]);
+  const frameRef     = useRef(0);
+  const mouseRef     = useRef({ x: 0, y: 0 });
+  const smoothRef    = useRef({ x: 0, y: 0 });
+  const btnRef       = useRef<HTMLButtonElement>(null);
+  const orb1Ref      = useRef<HTMLDivElement>(null);
+  const orb2Ref      = useRef<HTMLDivElement>(null);
+  const contentRef   = useRef<HTMLDivElement>(null);
+  const btnWrapRef   = useRef<HTMLDivElement>(null);
+  const subtitleRef  = useRef<HTMLSpanElement>(null);
+  const cursorRef    = useRef<HTMLSpanElement>(null);
 
-  /* DOM refs — updated directly to avoid re-renders */
-  const orb1Ref     = useRef<HTMLDivElement>(null);
-  const orb2Ref     = useRef<HTMLDivElement>(null);
-  const contentRef  = useRef<HTMLDivElement>(null);
-  const btnWrapRef  = useRef<HTMLDivElement>(null);
-
-  const [isMobile, setIsMobile] = useState(false);
-  const [typeIdx,  setTypeIdx]  = useState(0);
+  /* Synchronous initial check avoids desktop animation flash on mobile */
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [btnHover, setBtnHover] = useState(false);
   const reducedMotion = useRef(
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
-  /* ── Mobile detection ── */
+  /* ── Mobile detection (keep in sync on resize) ── */
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
+    window.addEventListener('resize', check, { passive: true });
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* ── Mouse + magnetic button — direct DOM update, no setState ── */
+  /* ── Mouse + magnetic button — direct DOM, no setState ── */
   useEffect(() => {
     if (isMobile || reducedMotion.current) return;
     const onMove = (e: MouseEvent) => {
@@ -50,7 +50,6 @@ export function Hero() {
         x: (e.clientX / window.innerWidth  - 0.5) * 2,
         y: (e.clientY / window.innerHeight - 0.5) * 2,
       };
-      /* Magnetic CTA */
       const btn = btnRef.current;
       if (btn && btnWrapRef.current) {
         const r = btn.getBoundingClientRect();
@@ -67,21 +66,15 @@ export function Hero() {
     return () => window.removeEventListener('mousemove', onMove);
   }, [isMobile]);
 
-  /* ── Starfield canvas ── */
+  /* ── Starfield canvas (desktop only) ── */
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    // Skip canvas animation entirely on mobile — saves RAF loop + GPU paint
-    if (isMobile) {
-      canvas.style.display = 'none';
-      return;
-    }
-    if (reducedMotion.current) {
-      canvas.style.display = 'none';
+    if (!canvas || isMobile || reducedMotion.current) {
+      if (canvas) canvas.style.display = 'none';
       return;
     }
     canvas.style.display = '';
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const resize = () => {
@@ -98,16 +91,12 @@ export function Hero() {
       s.x += (m.x - s.x) * 0.04;
       s.y += (m.y - s.y) * 0.04;
 
-      /* Tilt + orbs — direct DOM, zero re-renders */
-      if (!isMobile && !reducedMotion.current) {
-        const tX = s.y * -5, tY = s.x * 5;
-        if (contentRef.current)
-          contentRef.current.style.transform = `rotateX(${tX}deg) rotateY(${tY}deg)`;
-        if (orb1Ref.current)
-          orb1Ref.current.style.transform = `translate(${s.x*-28}px,${s.y*-28}px)`;
-        if (orb2Ref.current)
-          orb2Ref.current.style.transform = `translate(${s.x*28}px,${s.y*28}px)`;
-      }
+      if (contentRef.current)
+        contentRef.current.style.transform = `rotateX(${s.y*-5}deg) rotateY(${s.x*5}deg)`;
+      if (orb1Ref.current)
+        orb1Ref.current.style.transform = `translate(${s.x*-28}px,${s.y*-28}px)`;
+      if (orb2Ref.current)
+        orb2Ref.current.style.transform = `translate(${s.x*28}px,${s.y*28}px)`;
 
       ctx.fillStyle = 'rgba(0,0,0,0.26)';
       ctx.fillRect(0, 0, W, H);
@@ -131,18 +120,28 @@ export function Hero() {
     return () => { cancelAnimationFrame(frameRef.current); window.removeEventListener('resize', resize); };
   }, [isMobile]);
 
-  /* ── Typewriter ── */
+  /* ── Typewriter — direct DOM, zero re-renders ── */
   useEffect(() => {
-    if (typeIdx >= SUBTITLE.length) return;
-    const t = setTimeout(() => setTypeIdx(i => i+1), typeIdx === 0 ? 250 : 30 + Math.random()*18);
-    return () => clearTimeout(t);
-  }, [typeIdx]);
+    const el = subtitleRef.current;
+    const cursor = cursorRef.current;
+    if (!el) return;
+    let i = 0;
+    let tid: ReturnType<typeof setTimeout>;
+    function type() {
+      el!.textContent = SUBTITLE.slice(0, i);
+      if (cursor) cursor.style.opacity = i < SUBTITLE.length ? '1' : '0';
+      if (i <= SUBTITLE.length) {
+        i++;
+        tid = setTimeout(type, i === 1 ? 300 : 28 + Math.random() * 18);
+      }
+    }
+    tid = setTimeout(type, 400);
+    return () => clearTimeout(tid);
+  }, []);
 
   const scrollToContact = () => scrollToSection('contact');
-
-  /* Orb blur: minimal, very subtle */
-  const orbBlur = isMobile ? '120px' : '260px';
-  const orbOpacity = isMobile ? 0.10 : 0.14;
+  const orbBlur    = isMobile ? '100px' : '260px';
+  const orbOpacity = isMobile ? 0.08   : 0.14;
 
   return (
     <section
@@ -151,14 +150,15 @@ export function Hero() {
       className="min-h-[88dvh] md:min-h-[100dvh] pt-16 md:pt-20 pb-10 md:pb-0 flex items-center justify-center bg-black relative overflow-hidden"
       style={{ contain: 'layout paint', scrollMarginTop: '64px' }}
     >
-      {/* Starfield */}
+      {/* Starfield — rendered only on desktop */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full z-0"
         aria-hidden="true"
+        style={{ display: isMobile ? 'none' : undefined }}
       />
 
-      {/* Nebula orbs — very subtle for minimal look */}
+      {/* Nebula orbs */}
       <div className="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
         <div
           ref={orb1Ref}
@@ -166,8 +166,8 @@ export function Hero() {
           style={{
             filter: `blur(${orbBlur})`,
             opacity: orbOpacity,
-            animation: reducedMotion.current ? 'none' : 'hero-orb-1 12s ease-in-out infinite',
-            willChange: 'transform',
+            animation: (isMobile || reducedMotion.current) ? 'none' : 'hero-orb-1 12s ease-in-out infinite',
+            willChange: isMobile ? 'auto' : 'transform',
           }}
         />
         <div
@@ -176,13 +176,13 @@ export function Hero() {
           style={{
             filter: `blur(${orbBlur})`,
             opacity: orbOpacity,
-            animation: reducedMotion.current ? 'none' : 'hero-orb-2 15s ease-in-out infinite',
-            willChange: 'transform',
+            animation: (isMobile || reducedMotion.current) ? 'none' : 'hero-orb-2 15s ease-in-out infinite',
+            willChange: isMobile ? 'auto' : 'transform',
           }}
         />
       </div>
 
-      {/* Vignette — stronger for minimal feel */}
+      {/* Vignette */}
       <div
         className="absolute inset-0 z-[4] pointer-events-none"
         aria-hidden="true"
@@ -194,12 +194,12 @@ export function Hero() {
         ref={contentRef}
         className="container mx-auto px-6 z-10 flex flex-col items-center text-center text-white relative gap-6 md:gap-8"
       >
-        {/* Hero headline */}
+        {/* Hero headline — no animation delay → instant LCP */}
         <h1
           className="font-extrabold leading-[1.08] tracking-tight text-white text-center"
           style={{
             fontSize: 'clamp(2rem, 5.5vw, 3.8rem)',
-            animation: 'fadeIn 0.9s ease 0.1s both',
+            animation: isMobile ? 'none' : 'fadeIn 0.7s ease forwards',
           }}
         >
           Strategie di lead generation<br />
@@ -218,8 +218,8 @@ export function Hero() {
           di crescere.
         </h1>
 
-        {/* Typewriter tagline */}
-        <div style={{ animation: 'fadeIn 0.8s ease 0.5s both', opacity: 0 }}>
+        {/* Typewriter tagline — direct DOM, zero re-renders */}
+        <div style={{ animation: isMobile ? 'none' : 'fadeIn 0.8s ease 0.4s forwards', opacity: isMobile ? 1 : 0 }}>
           <span
             className="inline-flex flex-wrap items-center gap-2 text-[0.62rem] md:text-xs font-semibold tracking-[0.18em] md:tracking-[0.26em] uppercase justify-center"
             style={{ color:'rgba(255,255,255,0.50)' }}
@@ -233,8 +233,8 @@ export function Hero() {
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
               <polyline points="16 7 22 7 22 13" />
             </svg>
-            {SUBTITLE.slice(0, typeIdx)}
-            {typeIdx < SUBTITLE.length && <span className="hero-cursor" aria-hidden="true">|</span>}
+            <span ref={subtitleRef} aria-live="off" />
+            <span ref={cursorRef} className="hero-cursor" aria-hidden="true" style={{ opacity: 0 }}>|</span>
           </span>
         </div>
 
@@ -244,8 +244,8 @@ export function Hero() {
           className="flex flex-col items-center gap-6"
           style={{
             transition:'transform 0.35s cubic-bezier(0.22,1,0.36,1)',
-            animation: 'fadeIn 0.8s ease 0.9s both',
-            opacity: 0,
+            animation: isMobile ? 'none' : 'fadeIn 0.8s ease 0.7s forwards',
+            opacity: isMobile ? 1 : 0,
           }}
         >
           <Button
@@ -291,7 +291,6 @@ export function Hero() {
           onClick={() => scrollToSection('chi-e-coraje')}
           aria-label="Scorri verso il basso"
           className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1"
-          style={{ animation: 'fadeIn 0.8s ease 2s both', opacity: 0 }}
         >
           <span className="text-[9px] font-semibold tracking-[0.20em] uppercase" style={{ color: 'rgba(255,255,255,0.35)' }}>Scopri</span>
           <svg

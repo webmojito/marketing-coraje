@@ -50,6 +50,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 
+    <!-- ═══ Preload critical above-fold resources ═══ -->
+    <!-- jessica.jpg: LCP candidate in "Chi è CORAJE" (first scroll section) -->
+    <link rel="preload" as="image" href="/jessica.jpg" fetchpriority="high" />
+
     <!-- ═══ Fonts – non-blocking (print trick eliminates render-blocking) ═══ -->
     <link rel="dns-prefetch" href="//fonts.googleapis.com" />
     <link rel="dns-prefetch" href="//fonts.gstatic.com" />
