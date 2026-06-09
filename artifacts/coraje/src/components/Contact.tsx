@@ -256,7 +256,8 @@ export function Contact() {
                 </div>
 
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  I campi contrassegnati con <span style={{ color: '#FF007A' }}>*</span> sono obbligatori. Compilando il modulo dichiari di aver letto e accettato la Privacy Policy.
+                  I campi contrassegnati con <span style={{ color: '#FF007A' }}>*</span> sono obbligatori. Compilando il modulo dichiari di aver letto e accettato la{' '}
+                  <a href="https://www.iubenda.com/privacy-policy/93639896" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#FF007A] transition-colors">Privacy Policy</a>.
                 </p>
 
                 {error && (
