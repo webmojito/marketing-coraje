@@ -83,4 +83,4 @@ Allow: /
 User-agent: ia_archiver
 Allow: /
 
-Sitemap: https://coraje.it/sitemap.xml
+Sitemap: https://coraje-smarketing.it/sitemap.xml

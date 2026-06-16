@@ -111,7 +111,7 @@ router.post("/email/contact", async (req, res) => {
             <!-- Footer -->
             <tr>
               <td style="background:#f7f8fa;padding:20px 40px;border-top:1px solid #e2e8f0">
-                <p style="margin:0;font-size:12px;color:#a0aec0">Questa email è stata generata automaticamente dal sito <strong>coraje.it</strong></p>
+                <p style="margin:0;font-size:12px;color:#a0aec0">Questa email è stata generata automaticamente dal sito <strong>coraje-smarketing.it</strong></p>
               </td>
             </tr>
 

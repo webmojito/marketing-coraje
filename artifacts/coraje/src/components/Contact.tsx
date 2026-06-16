@@ -14,7 +14,7 @@ interface FormState {
 }
 
 const EMPTY: FormState = { nome: '', cognome: '', email: '', cellulare: '', azienda: '', aiuto: '' };
-const SUBJECT_PREFIX = 'Richiesta di contatto dal sito coraje.it da';
+const SUBJECT_PREFIX = 'Richiesta di contatto dal sito coraje-smarketing.it da';
 
 function Required() {
   return <span aria-hidden="true" style={{ color: '#FF007A' }}> *</span>;
