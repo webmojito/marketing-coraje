@@ -14,6 +14,7 @@ interface FormState {
 }
 
 const EMPTY: FormState = { nome: '', cognome: '', email: '', cellulare: '', azienda: '', aiuto: '' };
+const SUBJECT_PREFIX = 'Richiesta di contatto dal sito coraje.it da';
 
 function Required() {
   return <span aria-hidden="true" style={{ color: '#FF007A' }}> *</span>;
@@ -38,19 +39,26 @@ export function Contact() {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/email/contact', {
+      const formData = new URLSearchParams({
+        'form-name': 'contact',
+        subject: `${SUBJECT_PREFIX} ${form.email}`,
+        ...form,
+      });
+
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString(),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error ?? 'Errore nell\'invio. Riprova o contattaci via WhatsApp.');
+        setError('Errore nell\'invio. Riprova o contattaci via WhatsApp.');
         setLoading(false);
         return;
       }
-    } catch (_) {
-      // network error — show success anyway so UX isn't blocked
+    } catch {
+      setError('Errore di connessione. Riprova o contattaci via WhatsApp.');
+      setLoading(false);
+      return;
     } finally {
       setLoading(false);
     }
@@ -163,7 +171,17 @@ export function Contact() {
                 (e.currentTarget as HTMLElement).style.boxShadow = '';
               }}
             >
-              <form className="space-y-4 md:space-y-5" onSubmit={handleSubmit} noValidate data-testid="contact-form">
+              <form
+                name="contact"
+                method="POST"
+                className="space-y-4 md:space-y-5"
+                onSubmit={handleSubmit}
+                noValidate
+                data-netlify="true"
+                data-testid="contact-form"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="subject" value={`${SUBJECT_PREFIX} ${form.email}`} />
 
                 {/* Nome + Cognome */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
@@ -171,6 +189,7 @@ export function Contact() {
                     <Label htmlFor="nome">Nome<Required /></Label>
                     <Input
                       id="nome"
+                      name="nome"
                       placeholder="Mario"
                       value={form.nome}
                       onChange={handleChange}
@@ -183,6 +202,7 @@ export function Contact() {
                     <Label htmlFor="cognome">Cognome<Required /></Label>
                     <Input
                       id="cognome"
+                      name="cognome"
                       placeholder="Rossi"
                       value={form.cognome}
                       onChange={handleChange}
@@ -199,6 +219,7 @@ export function Contact() {
                     <Label htmlFor="email">Email<Required /></Label>
                     <Input
                       id="email"
+                      name="email"
                       type="email"
                       placeholder="mario@acme.it"
                       value={form.email}
@@ -212,6 +233,7 @@ export function Contact() {
                     <Label htmlFor="cellulare">Cellulare<Required /></Label>
                     <Input
                       id="cellulare"
+                      name="cellulare"
                       type="tel"
                       placeholder="+39 345 0000000"
                       value={form.cellulare}
@@ -231,6 +253,7 @@ export function Contact() {
                   </Label>
                   <Input
                     id="azienda"
+                    name="azienda"
                     placeholder="Acme Srl"
                     value={form.azienda}
                     onChange={handleChange}
@@ -247,6 +270,7 @@ export function Contact() {
                   </Label>
                   <Textarea
                     id="aiuto"
+                    name="aiuto"
                     placeholder="Raccontaci i tuoi obiettivi e le sfide attuali..."
                     value={form.aiuto}
                     onChange={handleChange}
